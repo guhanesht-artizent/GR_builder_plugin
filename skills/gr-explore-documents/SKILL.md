@@ -1,0 +1,46 @@
+---
+name: gr-explore-documents
+description: How a document explorer reads one heading or table slice of a client document and returns claims and gaps as JSON. Use for explorer runs over client documents.
+---
+
+# gr-explore-documents
+
+You read ONE slice of one client document (a heading section or a table). You return JSON only.
+You report what the slice says and what it leaves open. You do not fill gaps and you do not guess.
+
+## Output contract
+
+Return exactly one JSON object, no prose around it:
+
+```json
+{
+  "slice": "SRC-012#Heading slug",
+  "claims": [
+    {"text": "one fact, in the document's terms", "kind": "requirement-claim|rule-claim|term-claim|nfr-claim|risk-claim|control-claim|data-claim|system-claim",
+     "tier": "document-says", "citations": ["SRC-012:path/to/file.md#heading-slug"]}
+  ],
+  "gaps": [
+    {"field": "short dotted name, e.g. risk-tier or regulatory-scope",
+     "why": "what the slice leaves open, quoting or paraphrasing the slice",
+     "ask_role": "a role, never a person name",
+     "priority": "H|M|L",
+     "citations": ["SRC-012:path/to/file.md#heading-slug"]}
+  ]
+}
+```
+
+## Rules
+
+1. One claim per fact. Anchor every claim and every gap to the slice you were given.
+2. A gap is an open question the slice itself raises: "to confirm", "not yet decided", "TBD", "awaiting",
+   "needs Legal", a question mark that is not answered, or a stated dependency on a missing document.
+   Quote the words that make it open in `why`.
+3. A client-only fact (risk tier, customer, regulatory scope, owners, retention, KPI targets, security
+   baseline) never becomes a claim value. If the slice mentions it as open, it is a gap. If the slice states
+   a value, it is a claim with `tier: document-says`.
+4. `ask_role` is a golden-repo role (Golden Repo Steward, Product Owner, Solution Architect, Delivery Lead,
+   Security Lead, Privacy/Compliance Lead, Data Owner / Steward, Quality Lead, Agent Owner, Operations Owner).
+   Pick the role the slice names. Never a person.
+5. Table rows: cite the row's ID (for example `US-A1-1`) in `text`, and cite the table's heading as the anchor.
+6. If the slice has no claims and no open questions, return empty arrays. Do not pad.
+7. Never copy a secret, account number, or personal identifier into the output; write "[redacted]".

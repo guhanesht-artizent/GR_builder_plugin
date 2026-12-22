@@ -7,6 +7,7 @@ One file per phase. Do them in order; each lists its model, inputs, tasks, exit 
 | 0 Contracts | [phase-0-contracts.md](phase-0-contracts.md) | Opus | 3–4 days |
 | 1 Intake and checks | [phase-1-intake.md](phase-1-intake.md) | Sonnet | 1–1.5 wk |
 | 2 Gaps and questions | [phase-2-gaps.md](phase-2-gaps.md) | Sonnet | 1.5–2 wk |
+| 2 open gaps | [phase-2-open-gaps.md](phase-2-open-gaps.md) | Sonnet | after phase 2 |
 | 3 Explorers and synthesis | [phase-3-explorers.md](phase-3-explorers.md) | Sonnet + Opus review | 2 wk |
 | 4 Code | [phase-4-code.md](phase-4-code.md) | Sonnet | 1.5–2 wk |
 | 5 Eval harness | [phase-5-evals.md](phase-5-evals.md) | Opus keys, Haiku fixtures | 1–1.5 wk |

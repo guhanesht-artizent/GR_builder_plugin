@@ -532,3 +532,16 @@ def repo_reachable(url: str, timeout: int = 15) -> bool:
 
 def today() -> str:
     return dt.date.today().isoformat()
+
+
+# --------------------------------------------------------------------------- stubs
+
+AWAITING_BANNER_RE = re.compile(r"^\s*(?:>\s*)?\**\s*awaiting source\b", re.I | re.M)
+
+
+def is_stub(fm: "FrontMatter") -> bool:
+    """A stub: `provenance: stub`, or a banner line that starts "Awaiting source" (a placeholder that
+    names the missing source). Prose that only mentions the phrase does not count."""
+    if isinstance(fm.data, dict) and fm.data.get("provenance") == "stub":
+        return True
+    return bool(AWAITING_BANNER_RE.search(fm.body))

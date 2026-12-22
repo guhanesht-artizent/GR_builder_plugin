@@ -29,3 +29,12 @@ def good_doc(tmp: Path, name: str = "document.md") -> Path:
     p = tmp / name
     p.write_text((FIX / "inputs" / "good" / "document.md").read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
     return p
+
+
+def copy_sample(tmp: Path) -> Path:
+    """A throwaway copy of ../sample_golden_repo, so tests that write never touch the sample."""
+    import shutil
+    from conftest import SAMPLE
+    dst = tmp / "sample"
+    shutil.copytree(SAMPLE, dst, ignore=shutil.ignore_patterns(".git", "__pycache__", "ledger"))
+    return dst
