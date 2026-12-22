@@ -1,0 +1,60 @@
+# Expected lint results (error codes) per fixture. 100% must match.
+known_ids:
+- US-A1-1
+- US-A1-2
+- OI-004
+- UC-01
+known_questions:
+- Q-SEC-01
+- Q-SEC-02
+- Q-DAT-01
+good:
+- answers.md
+- decision.md
+- document.md
+- reference.md
+bad:
+  answers-bad-heading.md:
+  - bad-question-id
+  answers-dup-q.md:
+  - dup-question
+  answers-empty.md:
+  - empty-answer
+  answers-unknown-q.md:
+  - unknown-question
+  answers-wrong-area.md:
+  - question-pack-mismatch
+  decision-affects-free-text.md:
+  - affects-not-id
+  decision-bad-status.md:
+  - bad-value
+  decision-missing-section.md:
+  - missing-section
+  decision-unknown-affects.md:
+  - unknown-affects
+  document-bad-date.md:
+  - bad-date
+  document-dup-id.md:
+  - dup-id
+  document-empty-id.md:
+  - empty-id
+  document-missing-field.md:
+  - missing-field
+  document-no-front-matter.md:
+  - no-front-matter
+  document-no-id-column.md:
+  - no-id-column
+  document-ragged-row.md:
+  - ragged-row
+  document-two-tables.md:
+  - multi-table-heading
+  document-unknown-field.md:
+  - unknown-field
+  reference-bad-url.md:
+  - bad-value
+  reference-empty.md:
+  - empty-snapshot
+  reference-pinnable.md:
+  - bad-value
+  unknown-source-type.md:
+  - bad-source-type
