@@ -1,0 +1,27 @@
+{
+  "id": "ref-03",
+  "skill": "gr-explore-references",
+  "slice": {
+    "source_id": "SRC-033",
+    "path": "inputs/crossroads-layers.md",
+    "heading": "Layers",
+    "text": "## Layers\n\nL6 is the digital-channel integration product for transient data. Core connectivity is a separate gateway product that fronts 40+ cores.\n"
+  },
+  "expected": {
+    "claims": [
+      {
+        "kind": "system-claim",
+        "text": "L6 is the digital-channel integration product for transient data.",
+        "tier": "reference",
+        "citations": ["SRC-033:inputs/crossroads-layers.md#layers"]
+      },
+      {
+        "kind": "system-claim",
+        "text": "Core connectivity is a separate gateway product that fronts 40+ cores.",
+        "tier": "reference",
+        "citations": ["SRC-033:inputs/crossroads-layers.md#layers"]
+      }
+    ],
+    "gaps": []
+  }
+}

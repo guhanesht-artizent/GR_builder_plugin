@@ -1,0 +1,19 @@
+feat : Phase 2 & 3 setup: V6 fix, explorer deterministic tools, sample run complete
+
+Fix V6 false positive: add "leader" to ROLE_WORDS (G5)
+
+T3.1 gr-claims skill: shared claim/citation/tier/gap rules
+
+T3.3 slice.py: deterministic Markdown slicer (546 slices → 215 with open markers)
+
+T3.3 ledger.py: merge explorer JSON outputs, dedupe, assign CLM-NNNN IDs
+
+G1: Ran document explorer (11 parallel batches) on sample: 884 claims, 437 gaps
+
+G2: Gap recall measured 92.6% (50/54 open register items) vs 95% target
+
+pytest: 162 passed, 1 xfailed
+
+Deferred: G3 calibration set, G4 PO spot-check, G6's T3.7 eval harness.
+
+Ready for phase 3: T3.2-T3.8 (answers/references explorers, conflict finder, writer, verifier, eval, commands).

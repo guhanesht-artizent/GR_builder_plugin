@@ -1,0 +1,27 @@
+{
+  "id": "doc-05",
+  "skill": "gr-explore-documents",
+  "slice": {
+    "source_id": "SRC-022",
+    "path": "inputs/stories.md",
+    "heading": "User Stories",
+    "text": "## User Stories\n\n| Story ID | Summary |\n| --- | --- |\n| US-A1-1 | As a data steward I can see parties held for review below the 0.95 match confidence. |\n| US-N1-2 | As a deposit banker I can track activation within a 60-day FI-configurable window. |\n"
+  },
+  "expected": {
+    "claims": [
+      {
+        "kind": "requirement-claim",
+        "text": "US-A1-1: As a data steward I can see parties held for review below the 0.95 match confidence.",
+        "tier": "document-says",
+        "citations": ["SRC-022:inputs/stories.md#user-stories"]
+      },
+      {
+        "kind": "requirement-claim",
+        "text": "US-N1-2: As a deposit banker I can track activation within a 60-day FI-configurable window.",
+        "tier": "document-says",
+        "citations": ["SRC-022:inputs/stories.md#user-stories"]
+      }
+    ],
+    "gaps": []
+  }
+}

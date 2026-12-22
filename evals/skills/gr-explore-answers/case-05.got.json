@@ -1,0 +1,16 @@
+{
+  "slice": "SRC-043#Q-DEL-02",
+  "claims": [],
+  "closures": [
+    {"open_item": "OI-021", "status": "open", "why": "Unknown"}
+  ],
+  "gaps": [
+    {
+      "field": "project-manifest.authoritative_systems",
+      "why": "Unknown",
+      "ask_role": "Delivery Lead",
+      "priority": "H",
+      "citations": ["SRC-043:inputs/answers-del.md#Q-DEL-02"]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "slice": "SRC-022#User Stories",
+  "claims": [
+    {
+      "kind": "requirement-claim",
+      "text": "US-A1-1: As a data steward I can see parties held for review below the 0.95 match confidence.",
+      "tier": "document-says",
+      "citations": ["SRC-022:inputs/stories.md#user-stories"]
+    }
+  ],
+  "gaps": []
+}

@@ -1,0 +1,12 @@
+{
+  "slice": "SRC-031#Create envelope",
+  "claims": [
+    {
+      "kind": "system-claim",
+      "text": "POST /v2/envelopes creates an envelope in draft state and returns 201 with an envelope id.",
+      "tier": "reference",
+      "citations": ["SRC-031:inputs/esign-api.md#create-envelope"]
+    }
+  ],
+  "gaps": []
+}

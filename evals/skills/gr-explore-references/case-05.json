@@ -1,0 +1,27 @@
+{
+  "id": "ref-05",
+  "skill": "gr-explore-references",
+  "slice": {
+    "source_id": "SRC-035",
+    "path": "inputs/datava-readme.md",
+    "heading": "Read model",
+    "text": "## Read model\n\nDatava is the canonical read model. Downstream ABS products reuse it under product-specific names.\n"
+  },
+  "expected": {
+    "claims": [
+      {
+        "kind": "data-claim",
+        "text": "Datava is the canonical read model.",
+        "tier": "reference",
+        "citations": ["SRC-035:inputs/datava-readme.md#read-model"]
+      },
+      {
+        "kind": "data-claim",
+        "text": "Downstream ABS products reuse the Datava read model under product-specific names.",
+        "tier": "reference",
+        "citations": ["SRC-035:inputs/datava-readme.md#read-model"]
+      }
+    ],
+    "gaps": []
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "ref-01",
+  "skill": "gr-explore-references",
+  "slice": {
+    "source_id": "SRC-031",
+    "path": "inputs/esign-api.md",
+    "heading": "Create envelope",
+    "text": "## Create envelope\n\nPOST /v2/envelopes creates an envelope in draft state. Returns 201 with an envelope id.\n"
+  },
+  "expected": {
+    "claims": [
+      {
+        "kind": "system-claim",
+        "text": "POST /v2/envelopes creates an envelope in draft state.",
+        "tier": "reference",
+        "citations": ["SRC-031:inputs/esign-api.md#create-envelope"]
+      },
+      {
+        "kind": "system-claim",
+        "text": "POST /v2/envelopes returns 201 with an envelope id.",
+        "tier": "reference",
+        "citations": ["SRC-031:inputs/esign-api.md#create-envelope"]
+      }
+    ],
+    "gaps": []
+  }
+}

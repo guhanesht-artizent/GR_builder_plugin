@@ -1,0 +1,27 @@
+{
+  "id": "doc-02",
+  "skill": "gr-explore-documents",
+  "slice": {
+    "source_id": "SRC-015",
+    "path": "inputs/glossary.md",
+    "heading": "Domain concepts",
+    "text": "## Domain concepts\n\n**Financial relationship** means the set of parties the FI treats as one relationship for outreach; the product UI never says \"household\".\n**Situation** is a time-bounded context that can open or close without ending the relationship.\n"
+  },
+  "expected": {
+    "claims": [
+      {
+        "kind": "term-claim",
+        "text": "Financial relationship means the set of parties the FI treats as one relationship for outreach; the product UI never says \"household\".",
+        "tier": "document-says",
+        "citations": ["SRC-015:inputs/glossary.md#domain-concepts"]
+      },
+      {
+        "kind": "term-claim",
+        "text": "Situation is a time-bounded context that can open or close without ending the relationship.",
+        "tier": "document-says",
+        "citations": ["SRC-015:inputs/glossary.md#domain-concepts"]
+      }
+    ],
+    "gaps": []
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "ans-01",
+  "skill": "gr-explore-answers",
+  "slice": {
+    "source_id": "SRC-040",
+    "path": "inputs/answers-sec.md",
+    "heading": "Q-SEC-01",
+    "text": "## Q-SEC-01\n\nRisk tier is high. Basis: customer financial data and credit decisions in scope.\n",
+    "open_items": ["OI-004"],
+    "gaps": ["GAP-004"]
+  },
+  "expected": {
+    "claims": [
+      {
+        "kind": "decision-claim",
+        "text": "Risk tier is high. Basis: customer financial data and credit decisions in scope.",
+        "tier": "decision",
+        "citations": ["SRC-040:inputs/answers-sec.md#Q-SEC-01"]
+      }
+    ],
+    "closures": [
+      {
+        "open_item": "OI-004",
+        "status": "closed",
+        "why": "Risk tier is high. Basis: customer financial data and credit decisions in scope."
+      }
+    ],
+    "gaps": []
+  }
+}

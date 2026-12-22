@@ -1,0 +1,15 @@
+{
+  "slice": "SRC-040#Q-SEC-01",
+  "claims": [
+    {
+      "kind": "decision-claim",
+      "text": "Risk tier is high. Basis: customer financial data and credit decisions in scope.",
+      "tier": "document-says",
+      "citations": ["SRC-040:inputs/answers-sec.md#Q-SEC-01"]
+    }
+  ],
+  "closures": [
+    {"open_item": "OI-004", "status": "closed", "why": "Risk tier is high. Basis: customer financial data and credit decisions in scope."}
+  ],
+  "gaps": []
+}

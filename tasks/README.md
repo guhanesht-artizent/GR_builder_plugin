@@ -9,6 +9,7 @@ One file per phase. Do them in order; each lists its model, inputs, tasks, exit 
 | 2 Gaps and questions | [phase-2-gaps.md](phase-2-gaps.md) | Sonnet | 1.5–2 wk |
 | 2 open gaps | [phase-2-open-gaps.md](phase-2-open-gaps.md) | Sonnet | after phase 2 |
 | 3 Explorers and synthesis | [phase-3-explorers.md](phase-3-explorers.md) | Sonnet + Opus review | 2 wk |
+| 3 open gaps | [phase-3-open-gaps.md](phase-3-open-gaps.md) | Sonnet | after phase 3 Opus review |
 | 4 Code | [phase-4-code.md](phase-4-code.md) | Sonnet | 1.5–2 wk |
 | 5 Eval harness | [phase-5-evals.md](phase-5-evals.md) | Opus keys, Haiku fixtures | 1–1.5 wk |
 | 6 TCE pilot | [phase-6-pilot.md](phase-6-pilot.md) | per runtime routing | 2 wk + client |

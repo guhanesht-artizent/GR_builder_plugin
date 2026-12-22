@@ -1,0 +1,20 @@
+{
+  "slice": "SRC-020#Availability",
+  "claims": [
+    {
+      "kind": "nfr-claim",
+      "text": "Interactive banker views must remain available during core batch windows; degraded read-only mode is acceptable for at most 15 minutes.",
+      "tier": "document-says",
+      "citations": ["SRC-020:inputs/nfr.md#availability"]
+    }
+  ],
+  "gaps": [
+    {
+      "field": "kpi-targets",
+      "why": "KPI targets for adoption remain TBD.",
+      "ask_role": "Product Owner",
+      "priority": "M",
+      "citations": ["SRC-020:inputs/nfr.md#availability"]
+    }
+  ]
+}

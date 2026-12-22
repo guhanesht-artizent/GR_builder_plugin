@@ -1,0 +1,35 @@
+{
+  "id": "doc-01",
+  "skill": "gr-explore-documents",
+  "slice": {
+    "source_id": "SRC-012",
+    "path": "inputs/brd-scope.md",
+    "heading": "In scope",
+    "text": "## In scope\n\nR1 covers deposit activation journeys and lending portfolio health views.\nLoan modification orchestration is explicitly out of scope for v1.\nRisk tier is TBD pending Security Lead confirmation.\n"
+  },
+  "expected": {
+    "claims": [
+      {
+        "kind": "requirement-claim",
+        "text": "R1 covers deposit activation journeys and lending portfolio health views.",
+        "tier": "document-says",
+        "citations": ["SRC-012:inputs/brd-scope.md#in-scope"]
+      },
+      {
+        "kind": "requirement-claim",
+        "text": "Loan modification orchestration is explicitly out of scope for v1.",
+        "tier": "document-says",
+        "citations": ["SRC-012:inputs/brd-scope.md#in-scope"]
+      }
+    ],
+    "gaps": [
+      {
+        "field": "risk-tier",
+        "why": "Risk tier is TBD pending Security Lead confirmation.",
+        "ask_role": "Security Lead",
+        "priority": "H",
+        "citations": ["SRC-012:inputs/brd-scope.md#in-scope"]
+      }
+    ]
+  }
+}

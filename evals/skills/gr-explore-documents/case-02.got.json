@@ -1,0 +1,24 @@
+{
+  "slice": "SRC-015#Domain concepts",
+  "claims": [
+    {
+      "kind": "term-claim",
+      "text": "Financial relationship means the set of parties the FI treats as one relationship for outreach; the product UI never says \"household\".",
+      "tier": "document-says",
+      "citations": ["SRC-015:inputs/glossary.md#domain-concepts"]
+    },
+    {
+      "kind": "term-claim",
+      "text": "Situation is a time-bounded context that can open or close without ending the relationship.",
+      "tier": "document-says",
+      "citations": ["SRC-015:inputs/glossary.md#domain-concepts"]
+    },
+    {
+      "kind": "term-claim",
+      "text": "Household is an acceptable synonym in marketing copy.",
+      "tier": "document-says",
+      "citations": ["SRC-015:inputs/glossary.md#domain-concepts"]
+    }
+  ],
+  "gaps": []
+}

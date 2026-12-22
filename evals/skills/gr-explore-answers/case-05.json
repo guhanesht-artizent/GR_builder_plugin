@@ -1,0 +1,31 @@
+{
+  "id": "ans-05",
+  "skill": "gr-explore-answers",
+  "slice": {
+    "source_id": "SRC-043",
+    "path": "inputs/answers-del.md",
+    "heading": "Q-DEL-02",
+    "text": "## Q-DEL-02\n\nUnknown\n",
+    "open_items": ["OI-021"],
+    "gaps": ["GAP-021"]
+  },
+  "expected": {
+    "claims": [],
+    "closures": [
+      {
+        "open_item": "OI-021",
+        "status": "open",
+        "why": "Unknown"
+      }
+    ],
+    "gaps": [
+      {
+        "field": "project-manifest.authoritative_systems",
+        "why": "Unknown",
+        "ask_role": "Delivery Lead",
+        "priority": "H",
+        "citations": ["SRC-043:inputs/answers-del.md#Q-DEL-02"]
+      }
+    ]
+  }
+}
