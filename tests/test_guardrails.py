@@ -55,7 +55,7 @@ def test_person_names_only_where_a_role_belongs():
     fm = '---\nowner_role: "Jane Smith"\napprover_roles:\n  - "Golden Repo Steward"\n---\n\n# x\n'
     hits = g.scan_text(fm, roles=ROLES)
     assert [h.kind for h in hits] == ["person-name"] and hits[0].line == 2
-    ok = '---\nowner_role: "Relationship Manager"\napprover_roles:\n  - "Privacy/Compliance Lead"\n---\n'
+    ok = '---\nowner_role: "Relationship Manager"\napprover_roles:\n  - "Privacy/Compliance Lead"\n  - "Engineering Leader"\n---\n'
     assert "person-name" not in {h.kind for h in g.scan_text(ok, roles=ROLES)}
 
 

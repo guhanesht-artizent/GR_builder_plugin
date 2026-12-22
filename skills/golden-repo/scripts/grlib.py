@@ -462,7 +462,7 @@ DEFAULT_ROLES = [
     "Privacy/Compliance Lead", "Data Owner / Steward", "Quality Lead", "Agent Owner", "Operations Owner",
 ]
 ROLE_WORDS = {
-    "lead", "owner", "steward", "architect", "manager", "officer", "engineer", "analyst", "sponsor",
+    "lead", "leader", "owner", "steward", "architect", "manager", "officer", "engineer", "analyst", "sponsor",
     "administrator", "admin", "director", "head", "team", "committee", "board", "approver", "reviewer",
     "counsel", "council", "office", "group", "department", "developer", "tester", "designer", "scientist",
     "specialist", "consultant", "coordinator", "champion", "executive", "authority", "function", "pod",

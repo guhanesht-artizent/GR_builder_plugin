@@ -2,7 +2,7 @@
 name: gr-document-explorer
 description: Reads one heading or table slice of a client document and returns claims and open gaps as JSON. Sonnet. One slice per run.
 model: claude-sonnet-5-5
-skills: [gr-explore-documents]
+skills: [gr-claims, gr-explore-documents]
 tools: [Read]
 ---
 

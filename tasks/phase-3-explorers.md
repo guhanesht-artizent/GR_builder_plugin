@@ -3,9 +3,9 @@
 **Model:** claude-sonnet-5-5, Opus review at end · **Reads:** SPEC.md §2, §5, §6, §8, §10
 
 ## Tasks
-- [ ] T3.1 `skills/gr-claims/SKILL.md`: claim/citation format, tiers, no invented facts, record conflicts unresolved, raise gaps with role
+- [x] T3.1 `skills/gr-claims/SKILL.md`: claim/citation format, tiers, no invented facts, record conflicts unresolved, raise gaps with role
 - [ ] T3.2 Explorer skills + agents: documents, answers, references (decisions done in phase 2). Each takes ONE slice, returns JSON per `claim.schema.json`
-- [ ] T3.3 `scripts/slice.py`: split inputs by heading/table into slices; `scripts/ledger.py`: merge, dedupe, assign CLM ids
+- [x] T3.3 `scripts/slice.py`: split inputs by heading/table into slices; `scripts/ledger.py`: merge, dedupe, assign CLM ids
 - [ ] T3.4 `agents/gr-conflict-finder.md`: pairwise conflicts → conflicts register (precedence stated by sources, owner role); escalate ambiguous to Opus
 - [ ] T3.5 `agents/gr-writer.md`: artifacts from ledger only, every factual sentence ends `[CLM-id]`, status draft, legal banner on regulatory
 - [ ] T3.6 `agents/gr-verifier.md` (Opus, V7): refute each sentence against its citation; JSON verdicts; threshold 2%
