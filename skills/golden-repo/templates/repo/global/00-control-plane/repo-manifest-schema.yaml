@@ -1,0 +1,84 @@
+metadata:
+  id: GLB-CP-007
+  title: "Manifest schema (root, product, project)"
+  artifact_type: schema
+  status: draft
+  owner_role: "Golden Repo Steward"
+  approver_roles:
+    - "Golden Repo Steward"
+  applies_to:
+    - "{{golden-repo-id}}"
+  data_classification: confidential
+  effective_date: null
+  review_due: null
+  supersedes: []
+  source_of_truth: golden-repo
+  provenance: ai-drafted
+  sources:
+    - "global/00-control-plane/astra-golden-repo-setup-guide.md#appendix-a--minimal-root-manifest"
+    - "global/00-control-plane/astra-golden-repo-setup-guide.md#product-manifest"
+    - "global/00-control-plane/astra-golden-repo-setup-guide.md#31-create-project-manifestyaml"
+  notes: >
+    Required fields for the three manifest types. Per-artifact front matter is defined
+    separately in shared/schemas/artifact-metadata.yaml. "TBD" is a permitted value only
+    when the gap is recorded in the project open items register.
+
+root_manifest:            # repo-manifest.yaml
+  required:
+    - golden_repo_id
+    - name
+    - status
+    - owner_role
+    - global_baseline_version
+    - approved_deployment_profiles
+    - authoritative_principle
+    - artifact_metadata_schema
+    - control_catalog_ref
+    - agent_registry_ref
+    - last_approved_at
+    - next_review_due
+
+product_manifest:         # products/<slug>/product-manifest.yaml
+  required:
+    - product_id
+    - name
+    - status
+    - business_owner_role
+    - technical_owner_role
+    - data_owner_role
+    - primary_domains
+    - approved_deployment_profiles
+    - global_baseline_version
+    - last_approved_at
+    - next_review_due
+
+project_manifest:         # projects/<slug>/project-manifest.yaml
+  required:
+    - project_id
+    - name
+    - status
+    - customer
+    - product_ref
+    - global_baseline_ref
+    - business_owner_role
+    - technical_owner_role
+    - security_owner_role
+    - data_owner_role
+    - delivery_owner_role
+    - risk_tier
+    - deployment_profile
+    - applicable_control_profiles
+    - authoritative_systems
+    - allowed_agent_actions
+    - approval_required_for
+    - last_approved_at
+    - next_review_due
+  recommended:
+    - regulatory_applicability_ref   # guide section 6: link from the project manifest
+    - open_items_ref
+    - context_bundles                # guide Phase 3 / Appendix B
+
+allowed_values:
+  status: shared/controlled-vocabularies/artifact-status.yaml
+  deployment_profile: shared/controlled-vocabularies/deployment-profiles.yaml
+  risk_tier: [low, medium, high, TBD]

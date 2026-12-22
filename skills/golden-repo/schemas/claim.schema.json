@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://golden-repo-builder.local/schemas/claim.schema.json",
+  "title": "ledger/claims.jsonl record",
+  "type": "object",
+  "required": [
+    "id",
+    "kind",
+    "text",
+    "tier",
+    "citations"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^CLM-\\d{4,}$"
+    },
+    "kind": {
+      "enum": [
+        "requirement-claim",
+        "rule-claim",
+        "term-claim",
+        "decision-claim",
+        "system-claim",
+        "nfr-claim",
+        "risk-claim",
+        "control-claim",
+        "data-claim"
+      ]
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tier": {
+      "enum": [
+        "document-says",
+        "decision",
+        "code-verified",
+        "reference"
+      ]
+    },
+    "citations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "anyOf": [
+          {
+            "type": "string",
+            "pattern": "^SRC-\\d{3,}:[^#\\s][^#]*(#.+)?$",
+            "description": "SRC-id:path[#anchor]  (anchor = heading slug, sheet name, or line range Lx-Ly)"
+          },
+          {
+            "type": "string",
+            "pattern": "^SRC-\\d{3,}@[0-9a-f]{40}:.+$"
+          }
+        ]
+      }
+    },
+    "conflicts_with": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^CLM-\\d{4,}$"
+      }
+    },
+    "verdict": {
+      "enum": [
+        "supported",
+        "unsupported",
+        "contradicted"
+      ]
+    },
+    "code_verdict": {
+      "enum": [
+        "verified",
+        "contradicted",
+        "partly",
+        "not-determinable"
+      ]
+    },
+    "target": {
+      "type": "string",
+      "pattern": "^[^/\\\\][^\\\\]*$",
+      "description": "Repo-relative path, forward slashes"
+    }
+  },
+  "additionalProperties": false
+}

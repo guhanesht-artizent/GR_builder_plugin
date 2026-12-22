@@ -167,7 +167,7 @@ Static skill text and schemas sit in a cached prefix; explorers receive one head
 
 ## 11. Open decisions
 
-- Can a plugin agent definition preload a named skill? (confirm in phase 0; else agents read the skill first and an eval checks it)
+- ~~Can a plugin agent definition preload a named skill?~~ **Phase 0, confirmed for subagents in general:** agent front matter accepts `skills: [name, ...]`. The full skill content is injected at startup, up to 32 skills; skills with `disable-model-invocation: true` cannot be preloaded; a missing skill is skipped with a debug warning. Source: code.claude.com/docs/en/sub-agents.md. **Not confirmed in the docs:** whether this works for *plugin-provided* agents (`skills` is not on the plugin reference's list of ignored fields, so it probably does), and how to name a plugin skill (probably namespaced, `golden-repo-builder:gr-claims`). Plan: agents declare `skills:`; phase 3 adds a smoke eval that checks the skill text is present. If it fails, fall back to "read the skill first", checked by an eval.
 - Client originals inside the golden repo unless client policy forbids (then hash + location only).
 - Threshold sign-off: Golden Repo Steward and Quality Lead.
 - Approved models per data classification for each client.

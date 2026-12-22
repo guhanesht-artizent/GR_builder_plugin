@@ -1,0 +1,26 @@
+metadata:
+  id: SHR-VOC-001
+  title: "Artifact status"
+  artifact_type: controlled-vocabulary
+  status: draft
+  owner_role: "Golden Repo Steward"
+  approver_roles:
+    - "Golden Repo Steward"
+  applies_to:
+    - "{{golden-repo-id}}"
+  data_classification: confidential
+  effective_date: null
+  review_due: null
+  supersedes: []
+  source_of_truth: golden-repo
+  provenance: ai-drafted
+  sources:
+    - "global/00-control-plane/astra-golden-repo-setup-guide.md#11-global00-control-plane"
+values:
+  - {value: draft, authoritative: false, description: "Being written; includes AI-drafted synthesis and stubs"}
+  - {value: proposed, authoritative: false, description: "Submitted for approval; includes faithful conversions not yet approved"}
+  - {value: approved, authoritative: true, description: "Approved by all approver_roles"}
+  - {value: active, authoritative: true, description: "Approved and currently in force or in use"}
+  - {value: deprecated, authoritative: true, description: "Valid but scheduled for replacement"}
+  - {value: superseded, authoritative: false, description: "Replaced; archived with pointer to replacement"}
+  - {value: archived, authoritative: false, description: "Retained for records/evidence only"}

@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://golden-repo-builder.local/schemas/project-manifest.schema.json",
+  "title": "Project manifest (projects/<slug>/project-manifest.yaml)",
+  "type": "object",
+  "required": [
+    "project_id",
+    "name",
+    "status",
+    "customer",
+    "product_ref",
+    "global_baseline_ref",
+    "business_owner_role",
+    "technical_owner_role",
+    "security_owner_role",
+    "data_owner_role",
+    "delivery_owner_role",
+    "risk_tier",
+    "deployment_profile",
+    "applicable_control_profiles",
+    "authoritative_systems",
+    "allowed_agent_actions",
+    "approval_required_for",
+    "last_approved_at",
+    "next_review_due"
+  ],
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "pattern": "^PRJ-[A-Z0-9]+(-[A-Z0-9]+)*-\\d{3}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "proposed",
+        "approved",
+        "active",
+        "deprecated",
+        "superseded",
+        "archived"
+      ]
+    },
+    "customer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "product_ref": {
+      "type": "string",
+      "pattern": "^[^/\\\\][^\\\\]*$",
+      "description": "Repo-relative path, forward slashes"
+    },
+    "global_baseline_ref": {
+      "type": "string",
+      "pattern": "^[^/\\\\][^\\\\]*$",
+      "description": "Repo-relative path, forward slashes"
+    },
+    "business_owner_role": {
+      "type": "string",
+      "minLength": 1,
+      "description": "A role, never a person name. Golden-repo roles: Golden Repo Steward, Product Owner, Solution Architect, Delivery Lead, Security Lead, Privacy/Compliance Lead, Data Owner / Steward, Quality Lead, Agent Owner, Operations Owner"
+    },
+    "technical_owner_role": {
+      "type": "string",
+      "minLength": 1,
+      "description": "A role, never a person name. Golden-repo roles: Golden Repo Steward, Product Owner, Solution Architect, Delivery Lead, Security Lead, Privacy/Compliance Lead, Data Owner / Steward, Quality Lead, Agent Owner, Operations Owner"
+    },
+    "security_owner_role": {
+      "type": "string",
+      "minLength": 1,
+      "description": "A role, never a person name. Golden-repo roles: Golden Repo Steward, Product Owner, Solution Architect, Delivery Lead, Security Lead, Privacy/Compliance Lead, Data Owner / Steward, Quality Lead, Agent Owner, Operations Owner"
+    },
+    "data_owner_role": {
+      "type": "string",
+      "minLength": 1,
+      "description": "A role, never a person name. Golden-repo roles: Golden Repo Steward, Product Owner, Solution Architect, Delivery Lead, Security Lead, Privacy/Compliance Lead, Data Owner / Steward, Quality Lead, Agent Owner, Operations Owner"
+    },
+    "delivery_owner_role": {
+      "type": "string",
+      "minLength": 1,
+      "description": "A role, never a person name. Golden-repo roles: Golden Repo Steward, Product Owner, Solution Architect, Delivery Lead, Security Lead, Privacy/Compliance Lead, Data Owner / Steward, Quality Lead, Agent Owner, Operations Owner"
+    },
+    "risk_tier": {
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "TBD"
+      ]
+    },
+    "deployment_profile": {
+      "enum": [
+        "saas",
+        "customer-controlled",
+        "behind-the-firewall",
+        "air-gapped",
+        "TBD"
+      ]
+    },
+    "default_data_classification": {
+      "enum": [
+        "public",
+        "internal",
+        "confidential",
+        "restricted",
+        "regulated"
+      ]
+    },
+    "applicable_control_profiles": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[^/\\\\][^\\\\]*$",
+        "description": "Repo-relative path, forward slashes"
+      }
+    },
+    "regulatory_applicability_ref": {
+      "type": "string",
+      "pattern": "^[^/\\\\][^\\\\]*$",
+      "description": "Repo-relative path, forward slashes"
+    },
+    "open_items_ref": {
+      "type": "string",
+      "pattern": "^[^/\\\\][^\\\\]*$",
+      "description": "Repo-relative path, forward slashes"
+    },
+    "authoritative_systems": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "allowed_agent_actions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "approval_required_for": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "context_bundles": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "approval",
+          "load"
+        ],
+        "properties": {
+          "approval": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "description": "A role, never a person name. Golden-repo roles: Golden Repo Steward, Product Owner, Solution Architect, Delivery Lead, Security Lead, Privacy/Compliance Lead, Data Owner / Steward, Quality Lead, Agent Owner, Operations Owner"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "A role, never a person name. Golden-repo roles: Golden Repo Steward, Product Owner, Solution Architect, Delivery Lead, Security Lead, Privacy/Compliance Lead, Data Owner / Steward, Quality Lead, Agent Owner, Operations Owner"
+                }
+              }
+            ]
+          },
+          "load": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[^/\\\\][^\\\\]*$",
+              "description": "Repo-relative path, forward slashes"
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "last_approved_at": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "next_review_due": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "additionalProperties": true
+}

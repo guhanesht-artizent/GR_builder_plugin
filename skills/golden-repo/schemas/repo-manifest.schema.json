@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://golden-repo-builder.local/schemas/repo-manifest.schema.json",
+  "title": "Root manifest (repo-manifest.yaml)",
+  "type": "object",
+  "required": [
+    "golden_repo_id",
+    "name",
+    "status",
+    "owner_role",
+    "global_baseline_version",
+    "approved_deployment_profiles",
+    "authoritative_principle",
+    "artifact_metadata_schema",
+    "control_catalog_ref",
+    "agent_registry_ref",
+    "last_approved_at",
+    "next_review_due"
+  ],
+  "properties": {
+    "golden_repo_id": {
+      "type": "string",
+      "pattern": "^GR-[A-Z0-9]+(-[A-Z0-9]+)*-\\d{3}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "proposed",
+        "approved",
+        "active",
+        "deprecated",
+        "superseded",
+        "archived"
+      ]
+    },
+    "owner_role": {
+      "type": "string",
+      "minLength": 1,
+      "description": "A role, never a person name. Golden-repo roles: Golden Repo Steward, Product Owner, Solution Architect, Delivery Lead, Security Lead, Privacy/Compliance Lead, Data Owner / Steward, Quality Lead, Agent Owner, Operations Owner"
+    },
+    "global_baseline_version": {
+      "type": "string",
+      "pattern": "^\\d{4}\\.\\d+$|^TBD$"
+    },
+    "approved_deployment_profiles": {
+      "anyOf": [
+        {
+          "const": "TBD"
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "enum": [
+              "saas",
+              "customer-controlled",
+              "behind-the-firewall",
+              "air-gapped",
+              "TBD"
+            ]
+          }
+        }
+      ]
+    },
+    "authoritative_principle": {
+      "const": "controlled-artifacts-only"
+    },
+    "artifact_metadata_schema": {
+      "type": "string",
+      "pattern": "^[^/\\\\][^\\\\]*$",
+      "description": "Repo-relative path, forward slashes"
+    },
+    "manifest_schema": {
+      "type": "string",
+      "pattern": "^[^/\\\\][^\\\\]*$",
+      "description": "Repo-relative path, forward slashes"
+    },
+    "control_catalog_ref": {
+      "type": "string",
+      "pattern": "^[^/\\\\][^\\\\]*$",
+      "description": "Repo-relative path, forward slashes"
+    },
+    "agent_registry_ref": {
+      "type": "string",
+      "pattern": "^[^/\\\\][^\\\\]*$",
+      "description": "Repo-relative path, forward slashes"
+    },
+    "default_data_classification": {
+      "enum": [
+        "public",
+        "internal",
+        "confidential",
+        "restricted",
+        "regulated"
+      ]
+    },
+    "products": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "product_id",
+          "ref"
+        ],
+        "properties": {
+          "product_id": {
+            "type": "string",
+            "pattern": "^PROD-[A-Z0-9]+(-[A-Z0-9]+)*-\\d{3}$"
+          },
+          "ref": {
+            "type": "string",
+            "pattern": "^[^/\\\\][^\\\\]*$",
+            "description": "Repo-relative path, forward slashes"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "project_id",
+          "ref"
+        ],
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "pattern": "^PRJ-[A-Z0-9]+(-[A-Z0-9]+)*-\\d{3}$"
+          },
+          "ref": {
+            "type": "string",
+            "pattern": "^[^/\\\\][^\\\\]*$",
+            "description": "Repo-relative path, forward slashes"
+          },
+          "product_ref": {
+            "type": "string",
+            "pattern": "^[^/\\\\][^\\\\]*$",
+            "description": "Repo-relative path, forward slashes"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "last_approved_at": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "next_review_due": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "additionalProperties": true
+}

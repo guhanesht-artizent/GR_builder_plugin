@@ -1,0 +1,37 @@
+# Project manifest. status stays "draft" until the Product Owner and Golden Repo Steward approve it.
+# Every "TBD" below has a matching entry in 00-governance/open-items-register.md.
+project_id: "{{project-id}}"
+name: "{{project-name}}"
+status: draft
+customer: TBD                                # client-only; OI-
+product_ref: products/{{product-slug}}
+global_baseline_ref: global
+business_owner_role: Product Owner
+technical_owner_role: Solution Architect
+security_owner_role: Security Lead
+data_owner_role: Data Owner / Steward
+delivery_owner_role: Delivery Lead
+risk_tier: TBD                               # client-only; OI-
+deployment_profile: TBD                      # client-only; OI-
+default_data_classification: confidential
+applicable_control_profiles:
+  - projects/{{project-slug}}/00-governance/applicable-control-profile.md
+regulatory_applicability_ref: projects/{{project-slug}}/00-governance/regulatory-applicability.md
+open_items_ref: projects/{{project-slug}}/00-governance/open-items-register.md
+authoritative_systems:                       # client-only; OI-
+  backlog: TBD
+  source_code: TBD
+  test_evidence: TBD
+  service_management: TBD
+allowed_agent_actions: []                    # fail closed until agents are registered
+approval_required_for:
+  - production-changes
+  - identity-changes
+  - data-access-escalation
+  - policy-exceptions
+  - external-communications
+  - financial-actions
+  - controlled-artifact-changes
+  - legal-compliance-regulatory-content
+last_approved_at: null
+next_review_due: null

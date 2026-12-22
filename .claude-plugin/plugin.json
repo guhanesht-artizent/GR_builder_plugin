@@ -1,0 +1,6 @@
+{
+  "name": "golden-repo-builder",
+  "version": "0.0.1",
+  "description": "Assemble, verify and maintain a client's governed golden repo, traceable to client sources.",
+  "license": "UNLICENSED"
+}

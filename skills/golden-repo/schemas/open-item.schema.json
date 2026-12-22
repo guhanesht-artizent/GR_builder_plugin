@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://golden-repo-builder.local/schemas/open-item.schema.json",
+  "title": "Open-items register row (00-governance/open-items-register.md)",
+  "type": "object",
+  "required": [
+    "id",
+    "item",
+    "why",
+    "accountable_role",
+    "priority",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^OI-\\d{3,}$"
+    },
+    "item": {
+      "type": "string",
+      "minLength": 1
+    },
+    "why": {
+      "type": "string",
+      "minLength": 1
+    },
+    "accountable_role": {
+      "type": "string",
+      "minLength": 1,
+      "description": "A role, never a person name. Golden-repo roles: Golden Repo Steward, Product Owner, Solution Architect, Delivery Lead, Security Lead, Privacy/Compliance Lead, Data Owner / Steward, Quality Lead, Agent Owner, Operations Owner"
+    },
+    "priority": {
+      "enum": [
+        "H",
+        "M",
+        "L"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "pattern": "^(Open|Partly closed|Closed|Resolved)\\b"
+    },
+    "closed_by": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^SRC-\\d{3,}$"
+      }
+    },
+    "gap": {
+      "type": "string",
+      "pattern": "^GAP-\\d{3,}$"
+    }
+  },
+  "additionalProperties": false
+}

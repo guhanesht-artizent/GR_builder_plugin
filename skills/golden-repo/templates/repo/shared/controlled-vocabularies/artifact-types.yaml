@@ -1,0 +1,93 @@
+metadata:
+  id: SHR-VOC-003
+  title: "Artifact types"
+  artifact_type: controlled-vocabulary
+  status: draft
+  owner_role: "Golden Repo Steward"
+  approver_roles:
+    - "Golden Repo Steward"
+  applies_to:
+    - "{{golden-repo-id}}"
+  data_classification: confidential
+  effective_date: null
+  review_due: null
+  supersedes: []
+  source_of_truth: golden-repo
+  provenance: ai-drafted
+  sources:
+    - "global/00-control-plane/astra-golden-repo-setup-guide.md#4-metadata-traceability-and-approval-rules"
+values:
+  - repository-readme
+  - project-readme
+  - charter
+  - governance-model
+  - standard
+  - policy
+  - process
+  - principles
+  - checklist
+  - schema
+  - template
+  - pattern
+  - index
+  - company-profile
+  - organization-model
+  - portfolio-overview
+  - regulatory-matrix
+  - regulatory-assessment
+  - control-profile
+  - risk-register
+  - register
+  - responsibility-model
+  - product-strategy
+  - product-marketing-brief
+  - glossary
+  - business-rules
+  - domain-model
+  - workflow-description
+  - architecture-context
+  - interface-catalog
+  - integration-specification
+  - business-case
+  - scope-statement
+  - personas
+  - role-model
+  - stakeholder-map
+  - requirements-baseline-summary
+  - epic-inventory
+  - epic-matrix
+  - user-story-set
+  - use-case-set
+  - signal-specification-set
+  - configuration-specification
+  - traceability-matrix
+  - assumptions-register
+  - workbook-readme
+  - data-dictionary
+  - data-inventory
+  - data-mapping
+  - data-quality-rules
+  - data-classification-rules
+  - data-boundary
+  - data-contract
+  - ai-use-case-register
+  - synthetic-data-plan
+  - architecture-decision-record
+  - non-functional-requirements
+  - placeholder
+  - delivery-plan
+  - plan
+  - environment-inventory
+  - test-strategy
+  - test-case-set
+  - control-evidence-matrix
+  - release-plan
+  - product-decision
+  - decision-log
+  - evidence-index
+  - approval-log
+  - report
+  - reference-notes
+  - agent-registry
+  - controlled-vocabulary
+  - structured-dataset

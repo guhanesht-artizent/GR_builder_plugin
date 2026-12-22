@@ -1,0 +1,25 @@
+metadata:
+  id: SHR-VOC-002
+  title: "Provenance"
+  artifact_type: controlled-vocabulary
+  status: draft
+  owner_role: "Golden Repo Steward"
+  approver_roles:
+    - "Golden Repo Steward"
+  applies_to:
+    - "{{golden-repo-id}}"
+  data_classification: confidential
+  effective_date: null
+  review_due: null
+  supersedes: []
+  source_of_truth: golden-repo
+  provenance: ai-drafted
+  sources:
+    - "global/00-control-plane/astra-golden-repo-setup-guide.md#5-guardrails-for-astra-and-ai-workers"
+values:
+  - {value: source-original, description: "Original source document, unchanged"}
+  - {value: converted-from-source, description: "Faithful format conversion of a source document; content unchanged"}
+  - {value: ai-drafted, description: "Synthesis drafted with AI assistance from cited sources; requires owner approval"}
+  - {value: authored, description: "Written by a named human role"}
+  - {value: stub, description: "Structure only; awaiting source content"}
+  - {value: derived-from-code, description: "Describes a system as built, from a pinned commit; cites repo@sha:path"}

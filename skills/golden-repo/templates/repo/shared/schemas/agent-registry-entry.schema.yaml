@@ -1,0 +1,33 @@
+metadata:
+  id: SHR-SCH-002
+  title: "Agent registry entry schema"
+  artifact_type: schema
+  status: draft
+  owner_role: "Agent Owner"
+  approver_roles:
+    - "Agent Owner"
+    - "Security Lead"
+  applies_to:
+    - "{{golden-repo-id}}"
+  data_classification: confidential
+  effective_date: null
+  review_due: null
+  supersedes: []
+  source_of_truth: golden-repo
+  provenance: ai-drafted
+  sources:
+    - "global/00-control-plane/astra-golden-repo-setup-guide.md#19-global08-approved-patterns-templates-and-global09-agent-registry"
+
+fields:
+  agent_id:                      {required: true, type: string, pattern: "AGT-NNN"}
+  purpose:                       {required: true, type: string}
+  owner_role:                    {required: true, type: string}
+  permitted_tools:               {required: true, type: list, note: "Allowlist; unknown tool calls fail closed and are logged (Guardrail 8)"}
+  allowed_data_classifications:  {required: true, type: list, vocabulary: shared/controlled-vocabularies/data-classification.yaml}
+  environment_scope:             {required: true, type: list}
+  approval_requirement:          {required: true, type: string}
+  evaluation_status:             {required: true, type: string, allowed: [not-evaluated, in-evaluation, passed, failed, restricted]}
+  version:                       {required: true, type: string}
+  rollback_method:               {required: true, type: string}
+  review_due:                    {required: true, type: date-or-null}
+  expires_at:                    {required: true, type: date-or-null}

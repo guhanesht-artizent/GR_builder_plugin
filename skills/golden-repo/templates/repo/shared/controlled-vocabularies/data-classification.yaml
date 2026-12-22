@@ -1,0 +1,25 @@
+metadata:
+  id: SHR-VOC-005
+  title: "Data classification"
+  artifact_type: controlled-vocabulary
+  status: draft
+  owner_role: "Golden Repo Steward"
+  approver_roles:
+    - "Golden Repo Steward"
+  applies_to:
+    - "{{golden-repo-id}}"
+  data_classification: confidential
+  effective_date: null
+  review_due: null
+  supersedes: []
+  source_of_truth: golden-repo
+  provenance: ai-drafted
+  sources:
+    - "global/00-control-plane/astra-golden-repo-setup-guide.md#15-global04-security-privacy-regulatory"
+default: confidential
+values:
+  - {value: public, allowed_in_repo: true}
+  - {value: internal, allowed_in_repo: true}
+  - {value: confidential, allowed_in_repo: true}
+  - {value: restricted, allowed_in_repo: references-only}
+  - {value: regulated, allowed_in_repo: false}

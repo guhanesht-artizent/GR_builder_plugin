@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://golden-repo-builder.local/schemas/gap.schema.json",
+  "title": "ledger/gaps.jsonl record",
+  "type": "object",
+  "required": [
+    "id",
+    "field",
+    "why",
+    "ask_role",
+    "priority",
+    "seen_in_sources",
+    "open_item"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^GAP-\\d{3,}$"
+    },
+    "field": {
+      "type": "string",
+      "minLength": 1
+    },
+    "why": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ask_role": {
+      "type": "string",
+      "minLength": 1,
+      "description": "A role, never a person name. Golden-repo roles: Golden Repo Steward, Product Owner, Solution Architect, Delivery Lead, Security Lead, Privacy/Compliance Lead, Data Owner / Steward, Quality Lead, Agent Owner, Operations Owner"
+    },
+    "priority": {
+      "enum": [
+        "H",
+        "M",
+        "L"
+      ]
+    },
+    "seen_in_sources": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^SRC-\\d{3,}$"
+      }
+    },
+    "open_item": {
+      "type": "string",
+      "pattern": "^OI-\\d{3,}$"
+    },
+    "question": {
+      "type": "string",
+      "pattern": "^Q-[A-Z]{2,6}-\\d{2,}$"
+    }
+  },
+  "additionalProperties": false
+}

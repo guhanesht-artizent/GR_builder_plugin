@@ -1,0 +1,23 @@
+# Root manifest. status stays "draft" until the Golden Repo Steward approves it.
+# Every TBD needs a matching OI- in the project open-items register.
+golden_repo_id: "{{golden-repo-id}}"
+name: "{{golden-repo-name}}"
+status: draft
+owner_role: Golden Repo Steward
+global_baseline_version: "{{baseline-version}}"
+approved_deployment_profiles: TBD            # client-only; OI-
+authoritative_principle: controlled-artifacts-only
+artifact_metadata_schema: shared/schemas/artifact-metadata.yaml
+manifest_schema: global/00-control-plane/repo-manifest-schema.yaml
+control_catalog_ref: global/04-security-privacy-regulatory/control-catalog
+agent_registry_ref: global/09-agent-registry
+default_data_classification: confidential
+products:
+  - product_id: "{{product-id}}"
+    ref: products/{{product-slug}}
+projects:
+  - project_id: "{{project-id}}"
+    ref: projects/{{project-slug}}
+    product_ref: products/{{product-slug}}
+last_approved_at: null
+next_review_due: null

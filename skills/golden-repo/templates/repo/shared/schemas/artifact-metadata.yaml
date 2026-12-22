@@ -1,0 +1,51 @@
+metadata:
+  id: SHR-SCH-001
+  title: "Artifact metadata contract"
+  artifact_type: schema
+  status: draft
+  owner_role: "Golden Repo Steward"
+  approver_roles:
+    - "Golden Repo Steward"
+  applies_to:
+    - "{{golden-repo-id}}"
+  data_classification: confidential
+  effective_date: null
+  review_due: null
+  supersedes: []
+  source_of_truth: golden-repo
+  provenance: ai-drafted
+  sources:
+    - "global/00-control-plane/astra-golden-repo-setup-guide.md#4-metadata-traceability-and-approval-rules"
+
+# Markdown artifacts carry these fields as YAML front matter.
+# Structured artifacts (CSV) carry them in a sibling <name>.meta.yaml under a `metadata:` key.
+fields:
+  id:                    {required: true,  type: string, note: "Immutable; see global/00-control-plane/taxonomy.md"}
+  title:                 {required: true,  type: string}
+  artifact_type:         {required: true,  type: string, vocabulary: shared/controlled-vocabularies/artifact-types.yaml}
+  status:                {required: true,  type: string, vocabulary: shared/controlled-vocabularies/artifact-status.yaml}
+  owner_role:            {required: true,  type: string, vocabulary: shared/controlled-vocabularies/roles.yaml}
+  approver_roles:        {required: true,  type: list}
+  applies_to:            {required: true,  type: list, note: "GR-/PROD-/PRJ- identifiers"}
+  related_requirements:  {required: true,  type: list, note: "Epic codes, US-*, UC-*, REQ-*"}
+  related_controls:      {required: true,  type: list, note: "CTRL-*"}
+  data_classification:   {required: true,  type: string, vocabulary: shared/controlled-vocabularies/data-classification.yaml}
+  effective_date:        {required: true,  type: date-or-null, note: "Set on approval"}
+  review_due:            {required: true,  type: date-or-null, note: "Set on approval"}
+  supersedes:            {required: true,  type: list}
+  source_of_truth:       {required: true,  type: string, allowed: [golden-repo]}
+  # Extensions used in this repo (guardrails 4 and 5: citations, AI labelling)
+  provenance:            {required: true,  type: string, vocabulary: shared/controlled-vocabularies/provenance.yaml}
+  sources:               {required: true,  type: list, note: "Paths (with #anchor or #Sheet) of artifacts this one was built from"}
+  # Optional extensions
+  source_sha256:         {required: false, type: string, note: "For source-original artifacts"}
+  decision_status:       {required: false, type: string, vocabulary: shared/controlled-vocabularies/decision-status.yaml}
+  decision_owner:        {required: false, type: string}
+  needed_by:             {required: false, type: string}
+  related_epics:         {required: false, type: list}
+  related_tests:         {required: false, type: list}
+  related_decisions:     {required: false, type: list}
+  # Structured-file extensions (in *.meta.yaml)
+  format:                {required: false, type: string}
+  row_count:             {required: false, type: integer}
+  header_row:            {required: false, type: list}

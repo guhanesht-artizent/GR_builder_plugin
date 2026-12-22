@@ -1,0 +1,24 @@
+metadata:
+  id: SHR-VOC-006
+  title: "Deployment profiles"
+  artifact_type: controlled-vocabulary
+  status: draft
+  owner_role: "Golden Repo Steward"
+  approver_roles:
+    - "Golden Repo Steward"
+  applies_to:
+    - "{{golden-repo-id}}"
+  data_classification: confidential
+  effective_date: null
+  review_due: null
+  supersedes: []
+  source_of_truth: golden-repo
+  provenance: ai-drafted
+  sources:
+    - "global/00-control-plane/astra-golden-repo-setup-guide.md#13-global02-product-portfolio"
+values:
+  - saas            # where permitted
+  - customer-controlled
+  - behind-the-firewall
+  - air-gapped
+  - TBD             # permitted only with an open item (OI-003)

@@ -1,0 +1,27 @@
+metadata:
+  id: SHR-VOC-007
+  title: "Decision status (OD records)"
+  artifact_type: controlled-vocabulary
+  status: draft
+  owner_role: "Golden Repo Steward"
+  approver_roles:
+    - "Golden Repo Steward"
+  applies_to:
+    - "{{golden-repo-id}}"
+  data_classification: confidential
+  effective_date: null
+  review_due: null
+  supersedes: []
+  source_of_truth: golden-repo
+  provenance: ai-drafted
+  sources:
+    - "projects/relationship-intelligence-v1/02-requirements/backlog-handoff-notes.md"
+values:
+  - Resolved
+  - Resolved — tracked elsewhere
+  - Open — partially resolved
+  - Open — routed to Legal
+  - Deferred
+  - Open
+  - Superseded
+notes: "Values as used in the source Open Decisions sheet. A partially resolved or routed decision must not be treated as final (handoff notes)."

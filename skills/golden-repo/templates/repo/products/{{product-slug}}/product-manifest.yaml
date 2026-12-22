@@ -1,0 +1,15 @@
+# Product manifest. status stays "draft" until the Product Owner and Golden Repo Steward approve it.
+product_id: "{{product-id}}"
+name: "{{product-name}}"
+status: draft
+business_owner_role: Product Owner
+technical_owner_role: Solution Architect
+data_owner_role: Data Owner / Steward
+primary_domains: []                          # from client sources only
+approved_deployment_profiles: TBD            # client-only; OI-
+global_baseline_version: "{{baseline-version}}"
+default_data_classification: confidential
+projects:
+  - projects/{{project-slug}}
+last_approved_at: null
+next_review_due: null
