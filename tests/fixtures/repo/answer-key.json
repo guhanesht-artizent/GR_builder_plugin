@@ -1,0 +1,54 @@
+{
+  "verdicts": [
+    {
+      "claim_id": "CLM-9001",
+      "text": "The API exposes GET /users.",
+      "code_verdict": "verified"
+    },
+    {
+      "claim_id": "CLM-9002",
+      "text": "The Blazor app has a page at /User/List.",
+      "code_verdict": "verified"
+    },
+    {
+      "claim_id": "CLM-9003",
+      "text": "React serves /users as a converted page.",
+      "code_verdict": "verified"
+    },
+    {
+      "claim_id": "CLM-9004",
+      "text": "React serves /legacy-users as a converted page.",
+      "code_verdict": "contradicted"
+    },
+    {
+      "claim_id": "CLM-9005",
+      "text": "CI runs UnitTest and ContainerTest tiers.",
+      "code_verdict": "verified"
+    },
+    {
+      "claim_id": "CLM-9006",
+      "text": "There is a CDK DemoStack.",
+      "code_verdict": "verified"
+    },
+    {
+      "claim_id": "CLM-9007",
+      "text": "Production deploys to 12 regions.",
+      "code_verdict": "not-determinable"
+    },
+    {
+      "claim_id": "CLM-9008",
+      "text": "The API exposes GET /users and also a realtime WebSocket users feed.",
+      "code_verdict": "partly"
+    },
+    {
+      "claim_id": "CLM-9009",
+      "text": "Central packages include Serilog.AspNetCore.",
+      "code_verdict": "verified"
+    },
+    {
+      "claim_id": "CLM-9010",
+      "text": "Blazor NavMenu is a routable page at /Nav.",
+      "code_verdict": "contradicted"
+    }
+  ]
+}

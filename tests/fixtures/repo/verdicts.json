@@ -1,0 +1,115 @@
+{
+  "slice": "SRC-099@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#system-claims-batch-1",
+  "product_context": [
+    {
+      "path": "products/fixture/architecture/architecture-context.md",
+      "summary": "Fixture API Controllers expose users routes; Blazor has /User/List; React destination users targets react.",
+      "citations": [
+        "SRC-099@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:Api/Controllers/UsersController.cs:L5"
+      ]
+    }
+  ],
+  "code_verdicts": [
+    {
+      "claim_id": "CLM-9001",
+      "text": "The API exposes GET /users.",
+      "code_verdict": "verified",
+      "evidence": "UsersController [Route(\"users\")] has [HttpGet].",
+      "citations": [
+        "SRC-099@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:Api/Controllers/UsersController.cs:L8"
+      ],
+      "target": "products/fixture/evidence/claims-vs-code.md"
+    },
+    {
+      "claim_id": "CLM-9002",
+      "text": "The Blazor app has a page at /User/List.",
+      "code_verdict": "verified",
+      "evidence": "List.razor declares @page \"/User/List\".",
+      "citations": [
+        "SRC-099@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:Blazor/Pages/User/List.razor:L1"
+      ],
+      "target": "products/fixture/evidence/claims-vs-code.md"
+    },
+    {
+      "claim_id": "CLM-9003",
+      "text": "React serves /users as a converted page.",
+      "code_verdict": "verified",
+      "evidence": "usersRoutes users.path=/users target=react.",
+      "citations": [
+        "SRC-099@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:web/src/routing/usersRoutes.ts:L2"
+      ],
+      "target": "products/fixture/evidence/claims-vs-code.md"
+    },
+    {
+      "claim_id": "CLM-9004",
+      "text": "React serves /legacy-users as a converted page.",
+      "code_verdict": "contradicted",
+      "evidence": "usersBlazorOnly.target is blazor, not react.",
+      "citations": [
+        "SRC-099@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:web/src/routing/usersRoutes.ts:L9"
+      ],
+      "target": "products/fixture/evidence/claims-vs-code.md"
+    },
+    {
+      "claim_id": "CLM-9005",
+      "text": "CI runs UnitTest and ContainerTest tiers.",
+      "code_verdict": "verified",
+      "evidence": ".gitlab-ci.yml filters TestCategory=UnitTest and ContainerTest.",
+      "citations": [
+        "SRC-099@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:.gitlab-ci.yml:L8"
+      ],
+      "target": "products/fixture/evidence/claims-vs-code.md"
+    },
+    {
+      "claim_id": "CLM-9006",
+      "text": "There is a CDK DemoStack.",
+      "code_verdict": "verified",
+      "evidence": "DemoStack : Stack in Infra/DemoStack.cs.",
+      "citations": [
+        "SRC-099@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:Infra/DemoStack.cs:L5"
+      ],
+      "target": "products/fixture/evidence/claims-vs-code.md"
+    },
+    {
+      "claim_id": "CLM-9007",
+      "text": "Production deploys to 12 regions.",
+      "code_verdict": "not-determinable",
+      "evidence": "Deployment region counts are not in inventories.",
+      "citations": [
+        "SRC-099@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:inventories/fixture.iac.json"
+      ],
+      "target": "products/fixture/evidence/claims-vs-code.md"
+    },
+    {
+      "claim_id": "CLM-9008",
+      "text": "The API exposes GET /users and also a realtime WebSocket users feed.",
+      "code_verdict": "partly",
+      "evidence": "GET /users is present; no WebSocket surface in inventories.",
+      "citations": [
+        "SRC-099@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:Api/Controllers/UsersController.cs:L8"
+      ],
+      "target": "products/fixture/evidence/claims-vs-code.md"
+    },
+    {
+      "claim_id": "CLM-9009",
+      "text": "Central packages include Serilog.AspNetCore.",
+      "code_verdict": "verified",
+      "evidence": "Directory.Packages.props PackageVersion Serilog.AspNetCore.",
+      "citations": [
+        "SRC-099@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:Api/Directory.Packages.props:L6"
+      ],
+      "target": "products/fixture/evidence/claims-vs-code.md"
+    },
+    {
+      "claim_id": "CLM-9010",
+      "text": "Blazor NavMenu is a routable page at /Nav.",
+      "code_verdict": "contradicted",
+      "evidence": "NavMenu.razor has no @page directive.",
+      "citations": [
+        "SRC-099@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:Blazor/Shared/NavMenu.razor:L1"
+      ],
+      "target": "products/fixture/evidence/claims-vs-code.md"
+    }
+  ],
+  "gaps": []
+}

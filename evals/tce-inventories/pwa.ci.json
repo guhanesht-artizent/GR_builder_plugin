@@ -1,0 +1,86 @@
+{
+  "kind": "ci",
+  "repo": "pwa",
+  "counts": {
+    "pipelineFiles": 1,
+    "jobs": 15,
+    "testTierMentions": 0
+  },
+  "files": [
+    {
+      "path": ".gitlab-ci.yml",
+      "sha256": "d839bb7d939d05b392a38fa1152250a06c2a4867913d4d7537d9d443f939ea78",
+      "format": "gitlab-ci",
+      "stages": [
+        "test",
+        "build",
+        "deploy"
+      ],
+      "jobs": [
+        {
+          "name": "aws_oidc_check",
+          "stage": "deploy"
+        },
+        {
+          "name": "build_dev",
+          "stage": "build"
+        },
+        {
+          "name": "deploy_dev",
+          "stage": "deploy"
+        },
+        {
+          "name": "build_demo",
+          "stage": "build"
+        },
+        {
+          "name": "deploy_demo",
+          "stage": "deploy"
+        },
+        {
+          "name": "build_prod",
+          "stage": "build"
+        },
+        {
+          "name": "deploy_prod",
+          "stage": "deploy"
+        },
+        {
+          "name": "build_prodBatch",
+          "stage": "build"
+        },
+        {
+          "name": "deploy_prodBatch",
+          "stage": "deploy"
+        },
+        {
+          "name": "semgrep-sast",
+          "stage": null
+        },
+        {
+          "name": "gitlab-advanced-sast",
+          "stage": "test"
+        },
+        {
+          "name": "cyclonedx-sbom",
+          "stage": "test"
+        },
+        {
+          "name": "review",
+          "stage": "build"
+        },
+        {
+          "name": "deploy_review",
+          "stage": null
+        },
+        {
+          "name": "stop_review",
+          "stage": null
+        }
+      ]
+    }
+  ],
+  "testTiers": [],
+  "filters": [],
+  "scannedAt": "2026-12-23T09:04:51Z"
+}

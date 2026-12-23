@@ -22,7 +22,7 @@ def test_command_scripts_exist(cmd):
 def test_phase_commands_present():
     names = {p.stem for p in (PLUGIN / "commands").glob("gr-*.md")}
     assert {"gr-init", "gr-intake", "gr-gaps", "gr-questionnaire", "gr-answers", "gr-readiness",
-            "gr-decisions", "gr-synthesize", "gr-verify", "gr-explore"} <= names
+            "gr-decisions", "gr-synthesize", "gr-verify", "gr-explore", "gr-code"} <= names
 
 
 @pytest.mark.parametrize("agent,model", [
@@ -31,6 +31,7 @@ def test_phase_commands_present():
     ("gr-document-explorer", "claude-sonnet-5-5"),
     ("gr-answer-explorer", "claude-sonnet-5-5"),
     ("gr-reference-explorer", "claude-sonnet-5-5"),
+    ("gr-code-explorer", "claude-sonnet-5-5"),
     ("gr-conflict-finder", "claude-sonnet-5-5"),
     ("gr-writer", "claude-sonnet-5-5"),
     ("gr-verifier", "claude-opus-5-5"),
@@ -46,6 +47,7 @@ def test_agent_front_matter(agent, model):
     "gr-explore-documents",
     "gr-explore-answers",
     "gr-explore-references",
+    "gr-explore-code",
     "gr-claims",
     "golden-repo",
 ])

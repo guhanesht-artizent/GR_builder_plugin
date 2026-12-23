@@ -1,0 +1,21 @@
+{
+  "kind": "iac",
+  "repo": "tce-react",
+  "counts": {
+    "stacks": 1,
+    "csharpStacks": 0,
+    "typescriptStacks": 1,
+    "nestedStacks": 0
+  },
+  "stacks": [
+    {
+      "name": "TceReactStack",
+      "language": "ts",
+      "base": "Stack",
+      "file": "infra/TceReactStack.ts",
+      "sha256": "f490de0395db224c9f6b3286a2017305814512e26a8141216fe953c14f49e705",
+      "line": 203
+    }
+  ],
+  "scannedAt": "2026-12-23T09:06:06Z"
+}

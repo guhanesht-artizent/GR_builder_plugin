@@ -39,6 +39,7 @@ Use this skill when scaffolding, intaking, exploring, synthesizing, or verifying
 | gr-decision-explorer | gr-claims, gr-explore-decisions | decision note → decision-claims |
 | gr-answer-explorer | gr-claims, gr-explore-answers | one Q- → claims/closures/gaps |
 | gr-reference-explorer | gr-claims, gr-explore-references | reference snapshot slice → claims |
+| gr-code-explorer | gr-claims, gr-explore-code | inventories → product context + code_verdicts |
 | gr-conflict-finder | gr-claims | pairwise conflicts; escalate ambiguous to Opus |
 | gr-writer | gr-claims, golden-repo | synthesis from ledger only; draft; cite CLM ids |
 | gr-verifier | gr-claims | V7 synthesis sentences; 2% unsupported threshold |
@@ -46,7 +47,8 @@ Use this skill when scaffolding, intaking, exploring, synthesizing, or verifying
 
 ## Scripts (under `scripts/`)
 
-`scaffold` · `intake` · `lint_inputs` · `pin` · `slice` · `ledger` · `gaps` · `conflicts` · `v7_claims` · `trace` · `readiness` · `validate` · `guardrails` · `answers_intake`
+`scaffold` · `intake` · `lint_inputs` · `pin` · `slice` · `ledger` · `gaps` · `conflicts` · `v7_claims` · `trace` · `readiness` · `validate` · `guardrails` · `answers_intake` · `claims_vs_code` · `adapters/run`
+
 
 ## Schemas and templates
 

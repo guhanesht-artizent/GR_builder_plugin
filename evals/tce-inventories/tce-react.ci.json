@@ -1,0 +1,58 @@
+{
+  "kind": "ci",
+  "repo": "tce-react",
+  "counts": {
+    "pipelineFiles": 1,
+    "jobs": 9,
+    "testTierMentions": 0
+  },
+  "files": [
+    {
+      "path": ".gitlab-ci.yml",
+      "sha256": "2ab63b108378fbb5e0247300218c906f04abd8327acbfebffdd2238f2559cf5f",
+      "format": "gitlab-ci",
+      "stages": [],
+      "jobs": [
+        {
+          "name": "a11y",
+          "stage": "verify"
+        },
+        {
+          "name": "fast-gates",
+          "stage": "verify"
+        },
+        {
+          "name": "test",
+          "stage": "test"
+        },
+        {
+          "name": "test-merge",
+          "stage": "test"
+        },
+        {
+          "name": "build-gates",
+          "stage": "verify"
+        },
+        {
+          "name": "semgrep-sast",
+          "stage": null
+        },
+        {
+          "name": "gitlab-advanced-sast",
+          "stage": null
+        },
+        {
+          "name": "secret_detection",
+          "stage": null
+        },
+        {
+          "name": "dependency-scanning",
+          "stage": null
+        }
+      ]
+    }
+  ],
+  "testTiers": [],
+  "filters": [],
+  "scannedAt": "2026-12-23T09:06:05Z"
+}

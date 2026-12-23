@@ -1,0 +1,250 @@
+{
+  "kind": "ci",
+  "repo": "tce-csharp",
+  "counts": {
+    "pipelineFiles": 9,
+    "jobs": 33,
+    "testTierMentions": 1005
+  },
+  "files": [
+    {
+      "path": ".gitlab-ci.yml",
+      "sha256": "3b976f0c62e870e677300e6b363cba1c7eefd63c05e29100d3fa4790978a4f2b",
+      "format": "gitlab-ci",
+      "stages": [
+        "build_test_image",
+        "test",
+        "build",
+        "deploy",
+        "upload",
+        "publish",
+        "cleanup"
+      ],
+      "jobs": [
+        {
+          "name": "aws_oidc_check",
+          "stage": "deploy"
+        },
+        {
+          "name": "semgrep-sast",
+          "stage": ".post"
+        },
+        {
+          "name": "gitlab-advanced-sast",
+          "stage": ".post"
+        },
+        {
+          "name": "secret_detection",
+          "stage": "test"
+        },
+        {
+          "name": "cyclonedx-sbom",
+          "stage": "test"
+        },
+        {
+          "name": "build_mysql_test_image",
+          "stage": "build_test_image"
+        },
+        {
+          "name": "unit_tests",
+          "stage": "test"
+        },
+        {
+          "name": "container_tests",
+          "stage": "test"
+        },
+        {
+          "name": "coverage_report",
+          "stage": "test"
+        },
+        {
+          "name": "cleanup_feature_packages",
+          "stage": "cleanup"
+        },
+        {
+          "name": "upload_openapi_doc",
+          "stage": "upload"
+        },
+        {
+          "name": "deploy_tce_api",
+          "stage": "deploy"
+        },
+        {
+          "name": "publish_coverage",
+          "stage": "publish"
+        }
+      ]
+    },
+    {
+      "path": "TCE/Blazor/BlazorApps/TCEBlazorCommon/.gitlab-ci.yml",
+      "sha256": "cc94f63adc0db15e87c9d44bf460e4163e8e9d5ca253e7fd34b3f2f4478406fb",
+      "format": "gitlab-ci",
+      "stages": [],
+      "jobs": [
+        {
+          "name": "blazor_common_publish_feature",
+          "stage": "build"
+        },
+        {
+          "name": "blazor_common_publish_dev",
+          "stage": "build"
+        },
+        {
+          "name": "blazor_common_publish_prod",
+          "stage": "build"
+        }
+      ]
+    },
+    {
+      "path": "TCE/Common/.gitlab-ci.yml",
+      "sha256": "f9f2e2f1293f78fc3bde2897e883cd003c1dd5173e0fbc4b62f78c2f6fd290c3",
+      "format": "gitlab-ci",
+      "stages": [],
+      "jobs": [
+        {
+          "name": "common_protocol_publish_feature",
+          "stage": "build"
+        },
+        {
+          "name": "common_protocol_publish_dev",
+          "stage": "build"
+        },
+        {
+          "name": "common_protocol_publish_prod",
+          "stage": "build"
+        }
+      ]
+    },
+    {
+      "path": "TCE/Functions/BatchJob/.gitlab-ci.yml",
+      "sha256": "7c110d9568a01dd19e1a5d7689af0c765933a466adbdd2e2785988060d13ffb8",
+      "format": "gitlab-ci",
+      "stages": [],
+      "jobs": [
+        {
+          "name": "deploy_batch_job",
+          "stage": "deploy"
+        }
+      ]
+    },
+    {
+      "path": "TCE/TCEPWA/.gitlab-ci.yml",
+      "sha256": "84dbf856e537e9c48b2eb78608cdff3436c8adeb1bf32ae24cda878f377bf54f",
+      "format": "gitlab-ci",
+      "stages": [],
+      "jobs": [
+        {
+          "name": "pwa_protocol_publish_feature",
+          "stage": "build"
+        },
+        {
+          "name": "pwa_protocol_publish_dev",
+          "stage": "build"
+        },
+        {
+          "name": "pwa_protocol_publish_prod",
+          "stage": "build"
+        }
+      ]
+    },
+    {
+      "path": "TCE/TaskEater/.gitlab-ci.yml",
+      "sha256": "b8bad8d219513cb6720f76719baa0f4cbc83d007f37004dfc31678447c97a878",
+      "format": "gitlab-ci",
+      "stages": [],
+      "jobs": [
+        {
+          "name": "taskeater_protocol_publish_feature",
+          "stage": "build"
+        },
+        {
+          "name": "taskeater_protocol_publish_dev",
+          "stage": "build"
+        },
+        {
+          "name": "taskeater_protocol_publish_prod",
+          "stage": "build"
+        }
+      ]
+    },
+    {
+      "path": "TCE/TceMcpApplication/.gitlab-ci.yml",
+      "sha256": "a9cfe1e65adc0d3d240116850e127b780c22267466285fa97d39b282c1836033",
+      "format": "gitlab-ci",
+      "stages": [],
+      "jobs": [
+        {
+          "name": "deploy_tce_mcp",
+          "stage": null
+        }
+      ]
+    },
+    {
+      "path": "TCE/UtilitiesCommon/.gitlab-ci.yml",
+      "sha256": "bb43f2120bf28c664c32ff5af63e68aa83e6a3105bad2c9ac5f3b2ab517078d0",
+      "format": "gitlab-ci",
+      "stages": [],
+      "jobs": [
+        {
+          "name": "common_utilities_publish_feature",
+          "stage": "build"
+        },
+        {
+          "name": "common_utilities_publish_dev",
+          "stage": "build"
+        },
+        {
+          "name": "common_utilities_publish_prod",
+          "stage": "build"
+        }
+      ]
+    },
+    {
+      "path": "TCE/ValidatorService/.gitlab-ci.yml",
+      "sha256": "574b8b1d23f8c110facf53172bc5e6f044d50ae0e0a382a989851dce07574f25",
+      "format": "gitlab-ci",
+      "stages": [],
+      "jobs": [
+        {
+          "name": "common_validator_publish_feature",
+          "stage": "build"
+        },
+        {
+          "name": "common_validator_publish_dev",
+          "stage": "build"
+        },
+        {
+          "name": "common_validator_publish_prod",
+          "stage": "build"
+        }
+      ]
+    }
+  ],
+  "testTiers": [
+    {
+      "name": "UnitTest",
+      "occurrences": 406
+    },
+    {
+      "name": "ContainerTest",
+      "occurrences": 164
+    },
+    {
+      "name": "IntegrationTest",
+      "occurrences": 435
+    }
+  ],
+  "filters": [
+    {
+      "file": ".gitlab-ci.yml",
+      "filter": "TestCategory=UnitTest|Category=UnitTest",
+      "line": 346
+    },
+    {
+      "file": ".gitlab-ci.yml",
+      "filter": "TestCategory=ContainerTest",
+      "line": 418
+    }
+  ],
+  "scannedAt": "2026-12-23T09:08:47Z"
+}

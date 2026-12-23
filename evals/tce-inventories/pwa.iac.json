@@ -1,0 +1,12 @@
+{
+  "kind": "iac",
+  "repo": "pwa",
+  "counts": {
+    "stacks": 0,
+    "csharpStacks": 0,
+    "typescriptStacks": 0,
+    "nestedStacks": 0
+  },
+  "stacks": [],
+  "scannedAt": "2026-12-23T09:04:51Z"
+}

@@ -1,0 +1,13 @@
+stages:
+  - test
+  - build
+
+unit_tests:
+  stage: test
+  script:
+    - dotnet test --filter "TestCategory=UnitTest"
+
+container_tests:
+  stage: test
+  script:
+    - dotnet test --filter "TestCategory=ContainerTest"

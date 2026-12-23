@@ -1,0 +1,141 @@
+{
+  "kind": "iac",
+  "repo": "tce-csharp",
+  "counts": {
+    "stacks": 16,
+    "csharpStacks": 16,
+    "typescriptStacks": 0,
+    "nestedStacks": 9
+  },
+  "stacks": [
+    {
+      "name": "TceIrolPrivateLinkStack",
+      "language": "cs",
+      "base": "Stack",
+      "file": "TCE/TCEIrolPrivateLink/TceIrolPrivateLinkStack.cs",
+      "sha256": "36cc2279692083a33da36f0c31c231c8952aba572ff5dda7a8c9406ba76501b9",
+      "line": 6
+    },
+    {
+      "name": "TceApiApplicationStack",
+      "language": "cs",
+      "base": "Stack",
+      "file": "TCE/TceApiInfrastructure/TceApiApplicationStack.cs",
+      "sha256": "2dc5bbcc5b061ebe70a04543f6a07127c4e06f164953779a04a5ee5898ac2745",
+      "line": 8
+    },
+    {
+      "name": "AhjStack",
+      "language": "cs",
+      "base": "NestedStack",
+      "file": "TCE/TceApiInfrastructure/ApiResourceStacks/AhjStack.cs",
+      "sha256": "86424961ba9c39aa07923bdcba085df4cb758c6419ce5e3f6bf82502687a3cae",
+      "line": 7
+    },
+    {
+      "name": "AnalysisStack",
+      "language": "cs",
+      "base": "NestedStack",
+      "file": "TCE/TceApiInfrastructure/ApiResourceStacks/AnalysisStack.cs",
+      "sha256": "1726d26a5a578f95737a9832b8914265925a1f32258d930d183d6f4e7cf85921",
+      "line": 7
+    },
+    {
+      "name": "BuildingOwnerStack",
+      "language": "cs",
+      "base": "NestedStack",
+      "file": "TCE/TceApiInfrastructure/ApiResourceStacks/BuildingOwnerStack.cs",
+      "sha256": "d57e1927b97c7d55a871883f45902016e478d829b8bbf9a07ce660b1cea2171c",
+      "line": 7
+    },
+    {
+      "name": "CommonStack",
+      "language": "cs",
+      "base": "NestedStack",
+      "file": "TCE/TceApiInfrastructure/ApiResourceStacks/CommonStack.cs",
+      "sha256": "b9c555b51299c913989850bd7ae208396bee7a77aaba2bffd035cb5d69c84e82",
+      "line": 7
+    },
+    {
+      "name": "MailgunStack",
+      "language": "cs",
+      "base": "NestedStack",
+      "file": "TCE/TceApiInfrastructure/ApiResourceStacks/MailgunStack.cs",
+      "sha256": "c685bcda074652a7a220f260389c6f08e55f6c1828ed1d65dfc7b9a5cbb635f6",
+      "line": 7
+    },
+    {
+      "name": "PremisesStack",
+      "language": "cs",
+      "base": "NestedStack",
+      "file": "TCE/TceApiInfrastructure/ApiResourceStacks/PremisesStack.cs",
+      "sha256": "1ccb1fd3ae04b1b89d3dbeff82c108e19243c72dcc2a681749d7ef5afdb5c1c2",
+      "line": 7
+    },
+    {
+      "name": "ReportStack",
+      "language": "cs",
+      "base": "NestedStack",
+      "file": "TCE/TceApiInfrastructure/ApiResourceStacks/ReportStack.cs",
+      "sha256": "90725be14e33543a84a598548f82347f46df6b2d643d9f1e31b12c7b456474fd",
+      "line": 7
+    },
+    {
+      "name": "ServiceProviderStack",
+      "language": "cs",
+      "base": "NestedStack",
+      "file": "TCE/TceApiInfrastructure/ApiResourceStacks/ServiceProviderStack.cs",
+      "sha256": "172565c7c806c7025809418c2399cb548e3e36271518ac1b0b9a1df492f495f7",
+      "line": 7
+    },
+    {
+      "name": "UserStack",
+      "language": "cs",
+      "base": "NestedStack",
+      "file": "TCE/TceApiInfrastructure/ApiResourceStacks/UserStack.cs",
+      "sha256": "8e645161dd48cdf3b72a8a4f942cb82ea00dc5912587f2214fded87de9f830cb",
+      "line": 7
+    },
+    {
+      "name": "TceInfrastructureStack",
+      "language": "cs",
+      "base": "Stack",
+      "file": "TCE/TceInfrastructure/TceInfrastructureStack.cs",
+      "sha256": "f2dd66140f1c4f0f610be51d87db17a76702afba6788020ae7cb2e485e8cc8eb",
+      "line": 11
+    },
+    {
+      "name": "TceMcpStack",
+      "language": "cs",
+      "base": "Stack",
+      "file": "TCE/TceMcpInfrastructure/TceMcpStack.cs",
+      "sha256": "af7b20e6f24f35eb39a102a1ced4c0f927fadf80339203c5b4df3ceb77faba1b",
+      "line": 34
+    },
+    {
+      "name": "TcePwaFeatureBranchStack",
+      "language": "cs",
+      "base": "Stack",
+      "file": "TCE/TcePwaFeatureBranchInfrastructure/TcePwaFeatureBranchStack.cs",
+      "sha256": "d9e6cf1dffee494f8bf41591014e70bdbde4d896ef737d2034d58bfc08470268",
+      "line": 15
+    },
+    {
+      "name": "RunnerClusterStack",
+      "language": "cs",
+      "base": "Stack",
+      "file": "TCE/TceRunnerInfrastructure/RunnerClusterStack.cs",
+      "sha256": "4b8219d72a069d675d8d8c1c1c5ffbb262da91861650da908d22ac4cb605ec5b",
+      "line": 27
+    },
+    {
+      "name": "RunnerWorkloadStack",
+      "language": "cs",
+      "base": "Stack",
+      "file": "TCE/TceRunnerInfrastructure/RunnerWorkloadStack.cs",
+      "sha256": "b5d807874fbf2e5d0919bbb378affaeda6f99d0afc3da3748e2bed595f7d9b47",
+      "line": 18
+    }
+  ],
+  "scannedAt": "2026-12-23T09:08:47Z"
+}
