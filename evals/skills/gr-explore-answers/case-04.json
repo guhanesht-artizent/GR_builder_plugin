@@ -12,8 +12,14 @@
   "expected": {
     "claims": [
       {
-        "kind": "control-claim",
-        "text": "Regulatory scope for R1 is limited to US consumer lending and deposit practices as named in the FI's existing policy index. No new jurisdictions.",
+        "kind": "decision-claim",
+        "text": "Regulatory scope for R1 is limited to US consumer lending and deposit practices as named in the FI's existing policy index.",
+        "tier": "decision",
+        "citations": ["SRC-042:inputs/answers-prv.md#Q-PRV-01"]
+      },
+      {
+        "kind": "decision-claim",
+        "text": "No new jurisdictions.",
         "tier": "decision",
         "citations": ["SRC-042:inputs/answers-prv.md#Q-PRV-01"]
       }

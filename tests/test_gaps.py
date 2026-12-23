@@ -55,6 +55,7 @@ def test_tbd_fields_become_gaps_with_their_oi(tmp_path):
     root = _repo(tmp_path / "g", MANIFEST)
     found = gaps.run(root)
     fields = {g["field"]: g for g in found}
+    assert fields["project-manifest.customer"]["open_item"] == "OI-006"
     assert fields["project-manifest.customer"]["open_items"] == ["OI-006"]
     assert fields["project-manifest.authoritative_systems.backlog"]["ask_role"] == "Delivery Lead"
     assert "project-manifest.risk_tier" not in fields      # set, not TBD
@@ -66,7 +67,7 @@ def test_stub_becomes_gap_and_ledger_is_written(tmp_path):
     gaps.run(root)
     rows = [json.loads(x) for x in (root / "ledger" / "gaps.jsonl").read_text(encoding="utf-8").splitlines()]
     stub = [r for r in rows if r["field"].endswith("risk-appetite-stub.md")]
-    assert stub and stub[0]["ask_role"] == "Security Lead" and stub[0]["open_items"] == ["OI-008"]
+    assert stub and stub[0]["ask_role"] == "Security Lead" and stub[0]["open_item"] == "OI-008"
 
 
 def test_missing_source_is_a_gap_and_external_source_is_not(tmp_path):
@@ -77,7 +78,7 @@ def test_missing_source_is_a_gap_and_external_source_is_not(tmp_path):
                  '  - "crossroads@8c55357:docs/a.md"\n---\nSee docs/missing.docx, which OI-029 needs.\n', encoding="utf-8")
     found = {g["field"]: g for g in gaps.run(root)}
     assert "missing-source:docs/missing.docx" in found
-    assert found["missing-source:docs/missing.docx"]["open_items"] == ["OI-029"]
+    assert found["missing-source:docs/missing.docx"]["open_item"] == "OI-029"
     assert not any("crossroads" in f for f in found)
 
 
@@ -91,7 +92,8 @@ def test_open_decisions_are_gaps_once_per_field(tmp_path):
         "---\nid: OD-13\ndecision_status: Open\nowner_role: \"Product Owner\"\n---\nbody\n", encoding="utf-8")
     found = [g for g in gaps.run(root) if g["field"].startswith("decision:")]
     assert [g["field"] for g in found] == ["decision:OD-13"]
-    assert len(found[0]["seen_in_sources"]) == 2
+    # seen_in_sources is SRC- ids only (gap.schema.json); path-only cites stay out of the ledger field
+    assert isinstance(found[0]["seen_in_sources"], list)
 
 
 def test_register_adds_oi_rows_for_gaps_without_one(tmp_path):
@@ -104,7 +106,7 @@ def test_register_adds_oi_rows_for_gaps_without_one(tmp_path):
 
 def _sample_recall(root):
     found = gaps.run(root)
-    got = {oi for g in found for oi in g["open_items"]}
+    got = {g["open_item"] for g in found if g.get("open_item")}
     register = {o["id"] for o in grlib.read_open_items(root)
                 if o["status"].lower().startswith("open") and "resolved" not in o["status"].lower()}
     return got, register

@@ -5,7 +5,17 @@
       "kind": "requirement-claim",
       "text": "US-A1-1: As a data steward I can see parties held for review below the 0.95 match confidence.",
       "tier": "document-says",
-      "citations": ["SRC-022:inputs/stories.md#user-stories"]
+      "citations": [
+        "SRC-022:inputs/stories.md#user-stories"
+      ]
+    },
+    {
+      "kind": "requirement-claim",
+      "text": "US-N1-2: As a deposit banker I can track activation within a 60-day FI-configurable window.",
+      "tier": "document-says",
+      "citations": [
+        "SRC-022:inputs/stories.md#user-stories"
+      ]
     }
   ],
   "gaps": []

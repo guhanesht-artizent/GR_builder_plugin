@@ -1,0 +1,15 @@
+{
+  "source": "agent",
+  "agent": "gr-answer-explorer",
+  "model": "claude-sonnet-5-6",
+  "skill": "gr-explore-answers",
+  "case_id": "ans-04",
+  "claims": [
+    {"text": "Regulatory scope for R1 is limited to US consumer lending and deposit practices as named in the FI's existing policy index.", "kind": "decision-claim", "tier": "decision", "citations": ["SRC-042:inputs/answers-prv.md#Q-PRV-01"]},
+    {"text": "No new jurisdictions.", "kind": "decision-claim", "tier": "decision", "citations": ["SRC-042:inputs/answers-prv.md#Q-PRV-01"]}
+  ],
+  "closures": [
+    {"open_item": "OI-015", "status": "closed", "why": "The answer states a definite scope: \"limited to US consumer lending and deposit practices ... No new jurisdictions.\""}
+  ],
+  "gaps": []
+}

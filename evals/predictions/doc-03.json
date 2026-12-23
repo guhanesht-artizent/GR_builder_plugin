@@ -1,0 +1,12 @@
+{
+  "source": "agent",
+  "agent": "gr-document-explorer",
+  "model": "claude-sonnet-5-6",
+  "skill": "gr-explore-documents",
+  "case_id": "doc-03",
+  "claims": [
+    {"text": "CTRL-RI-006: No situation state, transition, toggle or assistant action can send a customer-facing communication automatically.", "kind": "control-claim", "tier": "document-says", "citations": ["SRC-018:inputs/controls.md#applicable-control-profile"]},
+    {"text": "CTRL-RI-014: A vendor identity cannot authenticate as or impersonate an FI user.", "kind": "control-claim", "tier": "document-says", "citations": ["SRC-018:inputs/controls.md#applicable-control-profile"]}
+  ],
+  "gaps": []
+}

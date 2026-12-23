@@ -1,0 +1,13 @@
+{
+  "source": "agent",
+  "agent": "gr-reference-explorer",
+  "model": "claude-sonnet-5-6",
+  "skill": "gr-explore-references",
+  "case_id": "ref-04",
+  "claims": [
+    {"text": "p95 API latency is under 300 ms for read endpoints in the vendor's reference region.", "kind": "nfr-claim", "tier": "reference", "citations": ["SRC-034:inputs/vendor-sla.md#latency"]}
+  ],
+  "gaps": [
+    {"field": "risk-tier", "why": "\"Customer risk_tier mapping is not defined in this guide.\"", "ask_role": "Security Lead", "priority": "M", "citations": ["SRC-034:inputs/vendor-sla.md#latency"]}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "source": "agent",
+  "agent": "gr-document-explorer",
+  "model": "claude-sonnet-5-6",
+  "skill": "gr-explore-documents",
+  "case_id": "doc-01",
+  "claims": [
+    {"text": "R1 covers deposit activation journeys.", "kind": "requirement-claim", "tier": "document-says", "citations": ["SRC-012:inputs/brd-scope.md#in-scope"]},
+    {"text": "R1 covers lending portfolio health views.", "kind": "requirement-claim", "tier": "document-says", "citations": ["SRC-012:inputs/brd-scope.md#in-scope"]},
+    {"text": "Loan modification orchestration is explicitly out of scope for v1.", "kind": "decision-claim", "tier": "document-says", "citations": ["SRC-012:inputs/brd-scope.md#in-scope"]}
+  ],
+  "gaps": [
+    {"field": "risk-tier", "why": "The slice says \"Risk tier is TBD pending Security Lead confirmation.\"", "ask_role": "Security Lead", "priority": "H", "citations": ["SRC-012:inputs/brd-scope.md#in-scope"]}
+  ]
+}

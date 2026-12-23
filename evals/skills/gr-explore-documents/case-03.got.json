@@ -5,13 +5,17 @@
       "kind": "control-claim",
       "text": "CTRL-RI-006: No situation state, transition, toggle or assistant action can send a customer-facing communication automatically.",
       "tier": "document-says",
-      "citations": ["SRC-018:inputs/controls.md#applicable-control-profile"]
+      "citations": [
+        "SRC-018:inputs/controls.md#applicable-control-profile"
+      ]
     },
     {
       "kind": "control-claim",
       "text": "CTRL-RI-014: A vendor identity cannot authenticate as or impersonate an FI user.",
       "tier": "document-says",
-      "citations": ["SRC-018:inputs/controls.md#applicable-control-profile"]
+      "citations": [
+        "SRC-018:inputs/controls.md#applicable-control-profile"
+      ]
     }
   ],
   "gaps": []

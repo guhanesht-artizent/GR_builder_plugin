@@ -11,7 +11,13 @@
     "claims": [
       {
         "kind": "nfr-claim",
-        "text": "Interactive banker views must remain available during core batch windows; degraded read-only mode is acceptable for at most 15 minutes.",
+        "text": "Interactive banker views must remain available during core batch windows.",
+        "tier": "document-says",
+        "citations": ["SRC-020:inputs/nfr.md#availability"]
+      },
+      {
+        "kind": "nfr-claim",
+        "text": "Degraded read-only mode is acceptable for at most 15 minutes.",
         "tier": "document-says",
         "citations": ["SRC-020:inputs/nfr.md#availability"]
       }

@@ -10,16 +10,18 @@ argument-hint: --repo PATH [--project SLUG] [--offline]
 2. **V4 (script):**  
    `python "${CLAUDE_PLUGIN_ROOT}/skills/golden-repo/scripts/trace.py" --repo <repo> [--project <slug>]`
 
-3. **V7 (agent):** Start `gr-verifier` on the synthesis Markdown the writer produced (and any other draft artifacts the caller names). Save its JSON verdicts under `ledger/v7-grounding.json`.
+3. **V7 ledger claims (script):**  
+   `python "${CLAUDE_PLUGIN_ROOT}/skills/golden-repo/scripts/v7_claims.py" --repo <repo> --apply --out <repo>/ledger/v7-claims.json`
 
-4. **Readiness (report only):**  
+4. **V7 synthesis (agent):** Start `gr-verifier` on the synthesis Markdown the writer produced. Save JSON under `ledger/v7-grounding.json`.
+
+5. **V7 merge (script):**  
+   `python "${CLAUDE_PLUGIN_ROOT}/skills/golden-repo/scripts/v7_merge.py" --repo <repo> --verdicts <repo>/ledger/v7-grounding.json`  
+   Merges verifier ledger verdicts into `claims.jsonl` and recomputes the 2% unsupported rate (exit non-zero on block).
+
+6. **Readiness (report only):**  
    `python "${CLAUDE_PLUGIN_ROOT}/skills/golden-repo/scripts/readiness.py" --repo <repo> [--project <slug>]`
 
-5. **Review packet:** Write a short MR description to stdout (and optionally `ledger/review-packet.md`) with:
-   - layer table: V1–V7 status (pass / warn / block) and counts
-   - unsupported rate from V7 vs 2% threshold
-   - open conflicts (`C-` / `SC-`) and high-priority open items
-   - readiness score summary
-   - explicit note: readiness is reported, not gated; the tool never approves
+7. **Review packet:** Write a short MR description with V1–V7 status, ledger verdict counts, unsupported rate, open conflicts, readiness summary. Tool never approves.
 
-6. Exit non-zero in your reply if any of V1–V6 blocked, V4 blocked, or V7 `verdict` is `block`. Do not edit originals or set `approved`.
+8. Exit non-zero if V1–V6 blocked, V4 blocked, or V7 merge `verdict` is `block`.

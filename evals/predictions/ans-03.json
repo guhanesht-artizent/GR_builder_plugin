@@ -1,0 +1,31 @@
+{
+  "source": "agent",
+  "agent": "gr-answer-explorer",
+  "model": "claude-sonnet-5-6",
+  "skill": "gr-explore-answers",
+  "case_id": "ans-03",
+  "claims": [
+    {
+      "kind": "decision-claim",
+      "text": "Deployment profile is multi-tenant SaaS for early adopters.",
+      "tier": "decision",
+      "citations": ["SRC-041:inputs/answers-biz.md#Q-BIZ-03"]
+    }
+  ],
+  "closures": [
+    {
+      "open_item": "OI-008",
+      "status": "partly-closed",
+      "why": "multi-tenant SaaS for early adopters; on-prem remains under review"
+    }
+  ],
+  "gaps": [
+    {
+      "field": "project-manifest.deployment_profile",
+      "why": "on-prem remains under review with Solution Architect",
+      "ask_role": "Solution Architect",
+      "priority": "H",
+      "citations": ["SRC-041:inputs/answers-biz.md#Q-BIZ-03"]
+    }
+  ]
+}

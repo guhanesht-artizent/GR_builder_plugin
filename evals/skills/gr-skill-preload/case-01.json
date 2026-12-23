@@ -1,0 +1,16 @@
+{
+  "id": "preload-writer-golden-repo",
+  "skill": "gr-skill-preload",
+  "description": "SPEC §11 smoke: writer agent lists golden-repo and the skill file exists with injectable text.",
+  "agent": "gr-writer",
+  "expected_skills": ["gr-claims", "golden-repo"],
+  "expected": {
+    "skill_files": {
+      "gr-claims": "skills/gr-claims/SKILL.md",
+      "golden-repo": "skills/golden-repo/SKILL.md"
+    },
+    "must_contain": {
+      "golden-repo": ["Non-negotiable rules", "Scripts first", "gr-writer"]
+    }
+  }
+}

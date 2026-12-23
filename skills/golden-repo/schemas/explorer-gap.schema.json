@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://golden-repo-builder.local/schemas/explorer-gap.schema.json",
+  "title": "Explorer gap (pre-ledger). ledger.py completes id, open_item, seen_in_sources.",
+  "type": "object",
+  "required": ["field", "why", "ask_role", "priority", "citations"],
+  "properties": {
+    "field": {"type": "string", "minLength": 1},
+    "why": {"type": "string", "minLength": 1},
+    "ask_role": {"type": "string", "minLength": 1},
+    "priority": {"enum": ["H", "M", "L"]},
+    "citations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "open_item": {"type": "string", "pattern": "^OI-\\d{3,}$"},
+    "question": {"type": "string", "pattern": "^Q-[A-Z]{2,6}-\\d{2,}$"}
+  },
+  "additionalProperties": false
+}

@@ -22,7 +22,7 @@ Return exactly one JSON object, no prose around it:
   "claims": [
     {"text": "one fact the answer states, in the answer's terms",
      "kind": "requirement-claim|rule-claim|term-claim|decision-claim|nfr-claim|risk-claim|control-claim|data-claim|system-claim",
-     "tier": "document-says|decision",
+     "tier": "decision",
      "citations": ["SRC-040:path/to/answers.md#Q-SEC-01"]}
   ],
   "closures": [
@@ -51,8 +51,10 @@ Return exactly one JSON object, no prose around it:
 ## Claim and gap rules
 
 1. One claim per fact. Anchor every claim, closure `why`, and gap to this question slice.
-2. `tier` is `decision` when the answer sets or confirms a decision; otherwise `document-says` (answers are client-authored).
-3. Client-only fields: if the answer states a value, emit a claim; if it leaves the field open, emit a gap (never invent a value).
-4. `ask_role` is a golden-repo role. Never a person name.
-5. Never copy a secret, account number, or personal identifier; write "[redacted]".
-6. If the answer has no facts and every linked item stays open, return empty `claims` and the `closures` / `gaps` that apply. Do not pad.
+2. **Tiering matches `gr-claims`:** every claim from an answers pack uses `tier: decision` (answers confirm
+   client decisions / values). Do **not** use `document-says` for answers — that tier is only for `document` inputs.
+3. Client-only fields: if the answer states a value, emit a claim; if it leaves the field open, emit a gap (never invent a value). When the caller supplies linked gap ids / fields, reuse those `field` names in emitted gaps.
+4. **"Not decided" / "Unknown" / "TBD" / "waiting on…"** → `claims` must be empty for that item; closure `open`; emit a gap.
+5. `ask_role` is a golden-repo role. Never a person name.
+6. Never copy a secret, account number, or personal identifier; write "[redacted]".
+7. If the answer has no facts and every linked item stays open, return empty `claims` and the `closures` / `gaps` that apply. Do not pad.

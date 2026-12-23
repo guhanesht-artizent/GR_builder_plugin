@@ -5,13 +5,17 @@
       "kind": "requirement-claim",
       "text": "R1 covers deposit activation journeys and lending portfolio health views.",
       "tier": "document-says",
-      "citations": ["SRC-012:inputs/brd-scope.md#in-scope"]
+      "citations": [
+        "SRC-012:inputs/brd-scope.md#in-scope"
+      ]
     },
     {
       "kind": "requirement-claim",
       "text": "Loan modification orchestration is explicitly out of scope for v1.",
       "tier": "document-says",
-      "citations": ["SRC-012:inputs/brd-scope.md#in-scope"]
+      "citations": [
+        "SRC-012:inputs/brd-scope.md#in-scope"
+      ]
     }
   ],
   "gaps": [
@@ -20,7 +24,9 @@
       "why": "Risk tier is TBD pending Security Lead confirmation.",
       "ask_role": "Security Lead",
       "priority": "H",
-      "citations": ["SRC-012:inputs/brd-scope.md#in-scope"]
+      "citations": [
+        "SRC-012:inputs/brd-scope.md#in-scope"
+      ]
     }
   ]
 }

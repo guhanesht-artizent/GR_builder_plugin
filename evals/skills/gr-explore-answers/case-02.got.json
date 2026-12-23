@@ -2,7 +2,11 @@
   "slice": "SRC-040#Q-SEC-02",
   "claims": [],
   "closures": [
-    {"open_item": "OI-012", "status": "open", "why": "Not decided. Waiting on the vendor risk review due 2026-11-30."}
+    {
+      "open_item": "OI-012",
+      "status": "open",
+      "why": "Not decided. Waiting on the vendor risk review due 2026-11-30."
+    }
   ],
   "gaps": [
     {
@@ -10,7 +14,9 @@
       "why": "Not decided. Waiting on the vendor risk review due 2026-11-30.",
       "ask_role": "Security Lead",
       "priority": "H",
-      "citations": ["SRC-040:inputs/answers-sec.md#Q-SEC-02"]
+      "citations": [
+        "SRC-040:inputs/answers-sec.md#Q-SEC-02"
+      ]
     }
   ]
 }

@@ -5,7 +5,9 @@
       "kind": "nfr-claim",
       "text": "p95 API latency under 300 ms for read endpoints in the vendor's reference region.",
       "tier": "reference",
-      "citations": ["SRC-034:inputs/vendor-sla.md#latency"]
+      "citations": [
+        "SRC-034:inputs/vendor-sla.md#latency"
+      ]
     }
   ],
   "gaps": [
@@ -14,7 +16,9 @@
       "why": "Customer risk_tier mapping is not defined in this guide.",
       "ask_role": "Security Lead",
       "priority": "H",
-      "citations": ["SRC-034:inputs/vendor-sla.md#latency"]
+      "citations": [
+        "SRC-034:inputs/vendor-sla.md#latency"
+      ]
     }
   ]
 }

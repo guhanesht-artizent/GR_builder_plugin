@@ -68,7 +68,15 @@ def map_answers(repo: Path, answers_file: Path, pack: str, ledger: dict[str, dic
     rows = []
     for qid, a in answers.items():
         gap_ids = issued.get(qid, {}).get("gaps", [])
-        oi = [item for g in gap_ids if g in ledger for item in ledger[g].get("open_items", [])]
+        oi = []
+        for g in gap_ids:
+            if g not in ledger:
+                continue
+            row = ledger[g]
+            if row.get("open_item"):
+                oi.append(str(row["open_item"]))
+            for item in row.get("open_items") or []:
+                oi.append(str(item))
         rows.append({"pack": pack, "question": qid, "gaps": gap_ids, "open_items": sorted(set(oi)),
                      "answered": bool(a["answer"].strip()), "issued_pack_found": issued_file.is_file(),
                      "source": grlib.posix(answers_file.relative_to(repo)) if answers_file.is_relative_to(repo)

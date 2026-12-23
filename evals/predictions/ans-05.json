@@ -1,0 +1,20 @@
+{
+  "source": "agent",
+  "agent": "gr-answer-explorer",
+  "model": "claude-sonnet-5-6",
+  "skill": "gr-explore-answers",
+  "case_id": "ans-05",
+  "claims": [],
+  "closures": [
+    {"open_item": "OI-021", "status": "open", "why": "Unknown"}
+  ],
+  "gaps": [
+    {
+      "field": "project-manifest.authoritative_systems",
+      "why": "Unknown",
+      "ask_role": "Delivery Lead",
+      "priority": "H",
+      "citations": ["SRC-043:inputs/answers-del.md#Q-DEL-02"]
+    }
+  ]
+}

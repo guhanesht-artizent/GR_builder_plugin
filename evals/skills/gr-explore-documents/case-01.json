@@ -11,12 +11,18 @@
     "claims": [
       {
         "kind": "requirement-claim",
-        "text": "R1 covers deposit activation journeys and lending portfolio health views.",
+        "text": "R1 covers deposit activation journeys.",
         "tier": "document-says",
         "citations": ["SRC-012:inputs/brd-scope.md#in-scope"]
       },
       {
         "kind": "requirement-claim",
+        "text": "R1 covers lending portfolio health views.",
+        "tier": "document-says",
+        "citations": ["SRC-012:inputs/brd-scope.md#in-scope"]
+      },
+      {
+        "kind": "decision-claim",
         "text": "Loan modification orchestration is explicitly out of scope for v1.",
         "tier": "document-says",
         "citations": ["SRC-012:inputs/brd-scope.md#in-scope"]

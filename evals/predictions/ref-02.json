@@ -1,0 +1,14 @@
+{
+  "source": "agent",
+  "agent": "gr-reference-explorer",
+  "model": "claude-sonnet-5-6",
+  "skill": "gr-explore-references",
+  "case_id": "ref-02",
+  "claims": [
+    {"text": "Each institution is an Auth0 Organization.", "kind": "system-claim", "tier": "reference", "citations": ["SRC-032:inputs/auth0-orgs.md#organizations"]},
+    {"text": "Authorization claims come from Auth0 FGA or organization roles.", "kind": "system-claim", "tier": "reference", "citations": ["SRC-032:inputs/auth0-orgs.md#organizations"]}
+  ],
+  "gaps": [
+    {"field": "retention.auth0-logs", "why": "\"Retention of Auth0 logs is vendor-dependent and not specified here.\"", "ask_role": "Data Owner / Steward", "priority": "M", "citations": ["SRC-032:inputs/auth0-orgs.md#organizations"]}
+  ]
+}

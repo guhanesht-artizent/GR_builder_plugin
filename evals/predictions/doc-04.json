@@ -1,0 +1,14 @@
+{
+  "source": "agent",
+  "agent": "gr-document-explorer",
+  "model": "claude-sonnet-5-6",
+  "skill": "gr-explore-documents",
+  "case_id": "doc-04",
+  "claims": [
+    {"text": "Interactive banker views must remain available during core batch windows.", "kind": "nfr-claim", "tier": "document-says", "citations": ["SRC-020:inputs/nfr.md#availability"]},
+    {"text": "Degraded read-only mode is acceptable for at most 15 minutes.", "kind": "nfr-claim", "tier": "document-says", "citations": ["SRC-020:inputs/nfr.md#availability"]}
+  ],
+  "gaps": [
+    {"field": "kpi-targets", "why": "The slice says \"KPI targets for adoption remain TBD.\"", "ask_role": "Product Owner", "priority": "M", "citations": ["SRC-020:inputs/nfr.md#availability"]}
+  ]
+}

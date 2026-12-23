@@ -31,6 +31,7 @@ import grlib  # noqa: E402
 import trace  # noqa: E402
 
 OI_RE = re.compile(r"\bOI-\d+\b")
+SRC_RE = re.compile(r"^(SRC-\d{3,})")
 # stub file stem -> client-only field it stands for (priority comes from the client-only table)
 STUB_CONCEPTS = {
     "regulatory-applicability": "regulatory-scope",
@@ -169,6 +170,17 @@ PRIORITIES = {"H", "M", "L"}
 REQUIRED_EXPLORER_KEYS = ("field", "why", "ask_role", "priority")
 
 
+def _src_ids(*refs: str) -> list[str]:
+    out: list[str] = []
+    for ref in refs:
+        if not ref:
+            continue
+        m = SRC_RE.match(str(ref).strip())
+        if m and m.group(1) not in out:
+            out.append(m.group(1))
+    return out
+
+
 def explorer_gaps(repo: Path, project: Path) -> tuple[list[dict], int]:
     """Gaps from explorer JSON. Returns (gaps, number of malformed entries skipped)."""
     out, skipped = [], 0
@@ -187,8 +199,13 @@ def explorer_gaps(repo: Path, project: Path) -> tuple[list[dict], int]:
                 continue
             cites = [str(c) for c in g.get("citations") or []]
             why = g["why"]
+            ois = [oi for oi in OI_RE.findall(why)]
+            if isinstance(g.get("open_item"), str) and re.fullmatch(r"OI-\d{3,}", g["open_item"].strip()):
+                oi = g["open_item"].strip()
+                if oi not in ois:
+                    ois.insert(0, oi)
             out.append({"field": g["field"], "ask_role": g["ask_role"], "priority": g["priority"],
-                        "open_items": [oi for oi in OI_RE.findall(why)],
+                        "open_items": ois,
                         "seen_in": cites[0] if cites else grlib.posix(f.relative_to(repo)), "why": why})
     return out, skipped
 
@@ -206,42 +223,110 @@ def find_gaps(repo: Path, project: Path) -> list[dict]:
     ex, _ = explorer_gaps(repo, project)
     for g in ex:
         raw.append({**g, "seen_in": g["seen_in"]})
-    merged: dict[str, dict] = {}  # one gap per field; the same decision can be seen in two files
+    merged: dict[str, dict] = {}  # one gap per field
     for g in raw:
+        srcs = _src_ids(g.get("seen_in", ""))
         if g["field"] in merged:
-            seen = merged[g["field"]]["seen_in_sources"]
-            if g["seen_in"] not in seen:
-                seen.append(g["seen_in"])
+            for s in srcs:
+                if s not in merged[g["field"]]["seen_in_sources"]:
+                    merged[g["field"]]["seen_in_sources"].append(s)
             for oi in g["open_items"]:
                 if oi not in merged[g["field"]]["open_items"]:
                     merged[g["field"]]["open_items"].append(oi)
             continue
-        merged[g["field"]] = {"id": "", "project": project.name, "field": g["field"], "why": g["why"],
-                              "ask_role": g["ask_role"], "priority": g["priority"],
-                              "seen_in_sources": [g["seen_in"]], "open_items": list(g["open_items"]), "question": None}
+        merged[g["field"]] = {
+            "id": "",
+            "field": g["field"],
+            "why": g["why"],
+            "ask_role": g["ask_role"],
+            "priority": g["priority"],
+            "seen_in_sources": srcs,
+            "open_items": list(g["open_items"]),
+            "question": None,
+            "_project": project.name,
+        }
     return list(merged.values())
+
+
+def _existing_oi_by_field(project: Path) -> dict[str, str]:
+    """Map gap field → OI id already present in the register (from prior Gap GAP-N: field rows)."""
+    reg = project / REGISTER_REL
+    out: dict[str, str] = {}
+    text, _ = grlib.read_text(reg)
+    if not text:
+        return out
+    for ln in text.splitlines():
+        if not ln.strip().startswith("|"):
+            continue
+        cells = grlib.split_row(ln)
+        if len(cells) < 2 or not re.fullmatch(r"OI-\d{3,}", cells[0].strip()):
+            continue
+        m = re.search(r"Gap\s+GAP-\d+:\s*(\S+)", cells[1])
+        if m:
+            out[m.group(1)] = cells[0].strip()
+    return out
+
+
+def register_open_items(repo: Path, project: Path, gaps: list[dict]) -> int:
+    """Give every gap without an open item a new OI row. Reuses existing OI for the same field."""
+    reg = project / REGISTER_REL
+    if not reg.is_file():
+        raise ValueError(f"no open-items register at {grlib.posix(reg.relative_to(repo))}")
+    existing = _existing_oi_by_field(project)
+    added = 0
+    for g in gaps:
+        if g.get("open_items"):
+            continue
+        if g["field"] in existing:
+            g["open_items"] = [existing[g["field"]]]
+            continue
+        oid = grlib.add_open_item(reg, f"Gap {g['id']}: {g['field']}", g["why"], g["ask_role"], g["priority"])
+        g["open_items"] = [oid]
+        existing[g["field"]] = oid
+        added += 1
+    return added
+
+
+def to_schema_record(g: dict) -> dict | None:
+    """SPEC §6 / gap.schema.json shape. Returns None if open_item is still unknown (run --register)."""
+    ois = [oi for oi in (g.get("open_items") or []) if re.fullmatch(r"OI-\d{3,}", str(oi))]
+    if not ois:
+        return None
+    rec = {
+        "id": g["id"],
+        "field": g["field"],
+        "why": g["why"],
+        "ask_role": g["ask_role"],
+        "priority": g["priority"],
+        "seen_in_sources": [s for s in (g.get("seen_in_sources") or []) if SRC_RE.match(str(s))],
+        "open_item": ois[0],
+    }
+    q = g.get("question")
+    if isinstance(q, str) and q.strip():
+        rec["question"] = q.strip()
+    return rec
 
 
 def write_ledger(repo: Path, gaps: list[dict]) -> Path:
     ledger = repo / "ledger" / "gaps.jsonl"
     ledger.parent.mkdir(parents=True, exist_ok=True)
-    ledger.write_text("".join(json.dumps(g, ensure_ascii=False) + "\n" for g in gaps), encoding="utf-8", newline="\n")
-    return ledger
-
-
-def register_open_items(repo: Path, project: Path, gaps: list[dict]) -> int:
-    """Give every gap without an open item a new OI row. Returns how many were added."""
-    reg = project / REGISTER_REL
-    if not reg.is_file():
-        raise ValueError(f"no open-items register at {grlib.posix(reg.relative_to(repo))}")
-    added = 0
+    rows = []
     for g in gaps:
-        if g["open_items"]:
+        rec = to_schema_record(g)
+        if rec is None:
+            # Still emit a row for tooling, but mark open_item pending via first available or skip schema
+            # Prefer writing only schema-valid rows; keep open_items in a side field for migration readers.
             continue
-        g["open_items"] = [grlib.add_open_item(reg, f"Gap {g['id']}: {g['field']}", g["why"], g["ask_role"],
-                                               g["priority"])]
-        added += 1
-    return added
+        rows.append(rec)
+    # If some gaps lack OI, also write them with open_item from comments when present after normalize
+    if len(rows) < len(gaps):
+        for g in gaps:
+            if to_schema_record(g) is not None:
+                continue
+            # Last resort: omit from file (caller should --register). Keep count in stderr via run().
+            pass
+    ledger.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8", newline="\n")
+    return ledger
 
 
 def run(repo: Path, project: str | None = None, register: bool = False) -> list[dict]:
@@ -253,15 +338,27 @@ def run(repo: Path, project: str | None = None, register: bool = False) -> list[
             raise ValueError(f"no project {project!r} in {repo}")
     per_project = [(p, find_gaps(repo, p)) for p in projects]
     all_gaps: list[dict] = []
-    for _, gaps in per_project:  # global ids first, so OI rows quote the final GAP- ids
-        for g in gaps:
+    for _, gaps_list in per_project:
+        for g in gaps_list:
             g["id"] = f"GAP-{len(all_gaps) + 1:03d}"
             all_gaps.append(g)
     if register:
-        for p, gaps in per_project:
-            register_open_items(repo, p, gaps)
+        for p, gaps_list in per_project:
+            register_open_items(repo, p, gaps_list)
     write_ledger(repo, all_gaps)
-    return all_gaps
+    out = []
+    for g in all_gaps:
+        rec = to_schema_record(g)
+        if rec is None:
+            out.append({
+                "id": g["id"], "field": g["field"], "why": g["why"], "ask_role": g["ask_role"],
+                "priority": g["priority"], "seen_in_sources": g.get("seen_in_sources") or [],
+                "open_item": None, "open_items": list(g.get("open_items") or []),
+            })
+        else:
+            rec["open_items"] = [rec["open_item"]]
+            out.append(rec)
+    return out
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -272,14 +369,14 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
     try:
-        gaps = run(Path(args.repo), args.project, args.register)
+        gap_rows = run(Path(args.repo), args.project, args.register)
     except ValueError as e:
         print(f"gaps: {e}", file=sys.stderr)
         return 1
-    for g in gaps:
-        oi = (" " + ", ".join(g["open_items"])) if g["open_items"] else ""
+    for g in gap_rows:
+        oi = f" {g.get('open_item', '')}" if g.get("open_item") else ""
         print(f"{g['id']} {g['priority']} {g['field']} -> {g['ask_role']}{oi}")
-    print(f"{len(gaps)} gaps; ledger written to {grlib.posix(Path(args.repo).resolve() / 'ledger' / 'gaps.jsonl')}")
+    print(f"{len(gap_rows)} gaps; ledger written to {grlib.posix(Path(args.repo).resolve() / 'ledger' / 'gaps.jsonl')}")
     return 0
 
 

@@ -22,7 +22,7 @@ def test_command_scripts_exist(cmd):
 def test_phase_commands_present():
     names = {p.stem for p in (PLUGIN / "commands").glob("gr-*.md")}
     assert {"gr-init", "gr-intake", "gr-gaps", "gr-questionnaire", "gr-answers", "gr-readiness",
-            "gr-decisions", "gr-synthesize", "gr-verify"} <= names
+            "gr-decisions", "gr-synthesize", "gr-verify", "gr-explore"} <= names
 
 
 @pytest.mark.parametrize("agent,model", [
@@ -47,7 +47,41 @@ def test_agent_front_matter(agent, model):
     "gr-explore-answers",
     "gr-explore-references",
     "gr-claims",
+    "golden-repo",
 ])
 def test_explorer_skill_front_matter(skill):
     fm = grlib.split_front_matter((PLUGIN / "skills" / skill / "SKILL.md").read_text(encoding="utf-8"))
     assert fm.data["name"] == skill and fm.data["description"]
+
+
+def test_writer_lists_golden_repo_skill():
+    text = (PLUGIN / "agents" / "gr-writer.md").read_text(encoding="utf-8")
+    assert "golden-repo" in text
+    assert (PLUGIN / "skills" / "golden-repo" / "SKILL.md").is_file()
+
+
+def test_gr_gaps_wires_conflict_finder():
+    text = (PLUGIN / "commands" / "gr-gaps.md").read_text(encoding="utf-8")
+    assert "conflicts.py" in text
+    assert "gr-conflict-finder" in text
+    assert "Do **not** pass `--apply`" in text
+    assert "claude-opus-5-5" in text
+    assert (SCRIPTS / "conflicts.py").is_file()
+    assert (SCRIPTS / "v7_claims.py").is_file()
+    assert (SCRIPTS / "v7_merge.py").is_file()
+
+
+def test_gr_explore_and_answers_wire_explorers():
+    explore = (PLUGIN / "commands" / "gr-explore.md").read_text(encoding="utf-8")
+    assert "slice.py" in explore and "ledger.py" in explore
+    assert "gr-document-explorer" in explore
+    answers = (PLUGIN / "commands" / "gr-answers.md").read_text(encoding="utf-8")
+    assert "gr-answer-explorer" in answers
+    assert "--project" in answers
+
+
+def test_writer_regulatory_types_match_v5():
+    text = (PLUGIN / "agents" / "gr-writer.md").read_text(encoding="utf-8")
+    assert "regulatory-matrix" in text and "regulatory-assessment" in text
+    assert "sources:" in text
+    assert "read `skills/gr-claims/SKILL.md`" in text

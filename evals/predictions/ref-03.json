@@ -1,0 +1,22 @@
+{
+  "source": "agent",
+  "agent": "gr-reference-explorer",
+  "model": "claude-sonnet-5-6",
+  "skill": "gr-explore-references",
+  "case_id": "ref-03",
+  "claims": [
+    {
+      "kind": "system-claim",
+      "text": "L6 is the digital-channel integration product for transient data.",
+      "tier": "reference",
+      "citations": ["SRC-033:inputs/crossroads-layers.md#layers"]
+    },
+    {
+      "kind": "system-claim",
+      "text": "Core connectivity is a separate gateway product that fronts 40+ cores.",
+      "tier": "reference",
+      "citations": ["SRC-033:inputs/crossroads-layers.md#layers"]
+    }
+  ],
+  "gaps": []
+}

@@ -11,7 +11,13 @@
     "claims": [
       {
         "kind": "term-claim",
-        "text": "Financial relationship means the set of parties the FI treats as one relationship for outreach; the product UI never says \"household\".",
+        "text": "Financial relationship means the set of parties the FI treats as one relationship for outreach.",
+        "tier": "document-says",
+        "citations": ["SRC-015:inputs/glossary.md#domain-concepts"]
+      },
+      {
+        "kind": "rule-claim",
+        "text": "The product UI never says \"household\".",
         "tier": "document-says",
         "citations": ["SRC-015:inputs/glossary.md#domain-concepts"]
       },

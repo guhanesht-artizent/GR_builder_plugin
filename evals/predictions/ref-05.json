@@ -1,0 +1,22 @@
+{
+  "source": "agent",
+  "agent": "gr-reference-explorer",
+  "model": "claude-sonnet-5-6",
+  "skill": "gr-explore-references",
+  "case_id": "ref-05",
+  "claims": [
+    {
+      "kind": "data-claim",
+      "text": "Datava is the canonical read model.",
+      "tier": "reference",
+      "citations": ["SRC-035:inputs/datava-readme.md#read-model"]
+    },
+    {
+      "kind": "data-claim",
+      "text": "Downstream ABS products reuse the Datava read model under product-specific names.",
+      "tier": "reference",
+      "citations": ["SRC-035:inputs/datava-readme.md#read-model"]
+    }
+  ],
+  "gaps": []
+}

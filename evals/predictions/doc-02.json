@@ -1,0 +1,13 @@
+{
+  "source": "agent",
+  "agent": "gr-document-explorer",
+  "model": "claude-sonnet-5-6",
+  "skill": "gr-explore-documents",
+  "case_id": "doc-02",
+  "claims": [
+    {"text": "Financial relationship means the set of parties the FI treats as one relationship for outreach.", "kind": "term-claim", "tier": "document-says", "citations": ["SRC-015:inputs/glossary.md#domain-concepts"]},
+    {"text": "The product UI never says \"household\".", "kind": "rule-claim", "tier": "document-says", "citations": ["SRC-015:inputs/glossary.md#domain-concepts"]},
+    {"text": "Situation is a time-bounded context that can open or close without ending the relationship.", "kind": "term-claim", "tier": "document-says", "citations": ["SRC-015:inputs/glossary.md#domain-concepts"]}
+  ],
+  "gaps": []
+}

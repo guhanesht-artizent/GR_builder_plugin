@@ -3,9 +3,19 @@
   "claims": [
     {
       "kind": "system-claim",
-      "text": "POST /v2/envelopes creates an envelope in draft state and returns 201 with an envelope id.",
+      "text": "POST /v2/envelopes creates an envelope in draft state.",
       "tier": "reference",
-      "citations": ["SRC-031:inputs/esign-api.md#create-envelope"]
+      "citations": [
+        "SRC-031:inputs/esign-api.md#create-envelope"
+      ]
+    },
+    {
+      "kind": "system-claim",
+      "text": "POST /v2/envelopes returns 201 with an envelope id.",
+      "tier": "reference",
+      "citations": [
+        "SRC-031:inputs/esign-api.md#create-envelope"
+      ]
     }
   ],
   "gaps": []

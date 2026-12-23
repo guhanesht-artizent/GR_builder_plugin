@@ -1,0 +1,12 @@
+{
+  "source": "agent",
+  "agent": "gr-reference-explorer",
+  "model": "claude-sonnet-5-6",
+  "skill": "gr-explore-references",
+  "case_id": "ref-01",
+  "claims": [
+    {"text": "POST /v2/envelopes creates an envelope in draft state.", "kind": "system-claim", "tier": "reference", "citations": ["SRC-031:inputs/esign-api.md#create-envelope"]},
+    {"text": "POST /v2/envelopes returns 201 with an envelope id.", "kind": "system-claim", "tier": "reference", "citations": ["SRC-031:inputs/esign-api.md#create-envelope"]}
+  ],
+  "gaps": []
+}

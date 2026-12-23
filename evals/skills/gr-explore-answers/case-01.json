@@ -13,7 +13,13 @@
     "claims": [
       {
         "kind": "decision-claim",
-        "text": "Risk tier is high. Basis: customer financial data and credit decisions in scope.",
+        "text": "Risk tier is high.",
+        "tier": "decision",
+        "citations": ["SRC-040:inputs/answers-sec.md#Q-SEC-01"]
+      },
+      {
+        "kind": "decision-claim",
+        "text": "Basis: customer financial data and credit decisions in scope.",
         "tier": "decision",
         "citations": ["SRC-040:inputs/answers-sec.md#Q-SEC-01"]
       }

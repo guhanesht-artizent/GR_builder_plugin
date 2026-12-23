@@ -5,13 +5,17 @@
       "kind": "system-claim",
       "text": "Each institution is an Auth0 Organization.",
       "tier": "reference",
-      "citations": ["SRC-032:inputs/auth0-orgs.md#organizations"]
+      "citations": [
+        "SRC-032:inputs/auth0-orgs.md#organizations"
+      ]
     },
     {
       "kind": "system-claim",
       "text": "Authorization claims come from Auth0 FGA or organization roles.",
       "tier": "reference",
-      "citations": ["SRC-032:inputs/auth0-orgs.md#organizations"]
+      "citations": [
+        "SRC-032:inputs/auth0-orgs.md#organizations"
+      ]
     }
   ],
   "gaps": [
@@ -20,7 +24,9 @@
       "why": "Retention of Auth0 logs is vendor-dependent and not specified here.",
       "ask_role": "Privacy/Compliance Lead",
       "priority": "M",
-      "citations": ["SRC-032:inputs/auth0-orgs.md#organizations"]
+      "citations": [
+        "SRC-032:inputs/auth0-orgs.md#organizations"
+      ]
     }
   ]
 }
