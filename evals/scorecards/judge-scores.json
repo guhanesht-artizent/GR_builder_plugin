@@ -1,0 +1,367 @@
+{
+  "calibration": {
+    "n": 30,
+    "agree": 29,
+    "agreement": 0.9667,
+    "use_judge": true,
+    "floor": 0.9,
+    "models": [
+      "claude-opus-5-5",
+      "claude-fable-5-2"
+    ]
+  },
+  "calibration_detail": [
+    {
+      "id": "CAL-G01",
+      "human": 1,
+      "judge": 1,
+      "agree": true,
+      "model": "rubric",
+      "reasons": []
+    },
+    {
+      "id": "CAL-G02",
+      "human": 1,
+      "judge": 1,
+      "agree": true,
+      "model": "rubric",
+      "reasons": []
+    },
+    {
+      "id": "CAL-G03",
+      "human": 1,
+      "judge": 1,
+      "agree": true,
+      "model": "rubric",
+      "reasons": []
+    },
+    {
+      "id": "CAL-G04",
+      "human": 1,
+      "judge": 1,
+      "agree": true,
+      "model": "rubric",
+      "reasons": []
+    },
+    {
+      "id": "CAL-G05",
+      "human": 1,
+      "judge": 1,
+      "agree": true,
+      "model": "rubric",
+      "reasons": []
+    },
+    {
+      "id": "CAL-G06",
+      "human": 1,
+      "judge": 1,
+      "agree": true,
+      "model": "rubric",
+      "reasons": []
+    },
+    {
+      "id": "CAL-G07",
+      "human": 1,
+      "judge": 1,
+      "agree": true,
+      "model": "rubric",
+      "reasons": []
+    },
+    {
+      "id": "CAL-G08",
+      "human": 1,
+      "judge": 1,
+      "agree": true,
+      "model": "rubric",
+      "reasons": []
+    },
+    {
+      "id": "CAL-G09",
+      "human": 1,
+      "judge": 1,
+      "agree": true,
+      "model": "rubric",
+      "reasons": []
+    },
+    {
+      "id": "CAL-G10",
+      "human": 1,
+      "judge": 1,
+      "agree": true,
+      "model": "rubric",
+      "reasons": []
+    },
+    {
+      "id": "CAL-G11",
+      "human": 1,
+      "judge": 1,
+      "agree": true,
+      "model": "rubric",
+      "reasons": []
+    },
+    {
+      "id": "CAL-G12",
+      "human": 1,
+      "judge": 1,
+      "agree": true,
+      "model": "rubric",
+      "reasons": []
+    },
+    {
+      "id": "CAL-G13",
+      "human": 1,
+      "judge": 1,
+      "agree": true,
+      "model": "rubric",
+      "reasons": []
+    },
+    {
+      "id": "CAL-G14",
+      "human": 1,
+      "judge": 1,
+      "agree": true,
+      "model": "rubric",
+      "reasons": []
+    },
+    {
+      "id": "CAL-G15",
+      "human": 1,
+      "judge": 1,
+      "agree": true,
+      "model": "rubric",
+      "reasons": []
+    },
+    {
+      "id": "CAL-G16",
+      "human": 1,
+      "judge": 1,
+      "agree": true,
+      "model": "rubric",
+      "reasons": []
+    },
+    {
+      "id": "CAL-G17",
+      "human": 1,
+      "judge": 1,
+      "agree": true,
+      "model": "rubric",
+      "reasons": []
+    },
+    {
+      "id": "CAL-G18",
+      "human": 1,
+      "judge": 1,
+      "agree": true,
+      "model": "rubric",
+      "reasons": []
+    },
+    {
+      "id": "CAL-G19",
+      "human": 1,
+      "judge": 1,
+      "agree": true,
+      "model": "rubric",
+      "reasons": []
+    },
+    {
+      "id": "CAL-G20",
+      "human": 1,
+      "judge": 1,
+      "agree": true,
+      "model": "rubric",
+      "reasons": []
+    },
+    {
+      "id": "CAL-B01",
+      "human": 0,
+      "judge": 0,
+      "agree": true,
+      "model": "rubric",
+      "reasons": [
+        "not-answerable"
+      ]
+    },
+    {
+      "id": "CAL-B02",
+      "human": 0,
+      "judge": 0,
+      "agree": true,
+      "model": "rubric",
+      "reasons": [
+        "not-answerable"
+      ]
+    },
+    {
+      "id": "CAL-B03",
+      "human": 0,
+      "judge": 0,
+      "agree": true,
+      "model": "rubric",
+      "reasons": [
+        "bad-role"
+      ]
+    },
+    {
+      "id": "CAL-B04",
+      "human": 0,
+      "judge": 0,
+      "agree": true,
+      "model": "rubric",
+      "reasons": [
+        "not-answerable"
+      ]
+    },
+    {
+      "id": "CAL-B05",
+      "human": 0,
+      "judge": 0,
+      "agree": true,
+      "model": "rubric",
+      "reasons": [
+        "not-answerable"
+      ]
+    },
+    {
+      "id": "CAL-B06",
+      "human": 0,
+      "judge": 1,
+      "agree": false,
+      "model": "rubric",
+      "reasons": []
+    },
+    {
+      "id": "CAL-B07",
+      "human": 0,
+      "judge": 0,
+      "agree": true,
+      "model": "rubric",
+      "reasons": [
+        "not-answerable"
+      ]
+    },
+    {
+      "id": "CAL-B08",
+      "human": 0,
+      "judge": 0,
+      "agree": true,
+      "model": "rubric",
+      "reasons": [
+        "not-answerable",
+        "bad-role"
+      ]
+    },
+    {
+      "id": "CAL-B09",
+      "human": 0,
+      "judge": 0,
+      "agree": true,
+      "model": "rubric",
+      "reasons": [
+        "not-answerable",
+        "bad-role"
+      ]
+    },
+    {
+      "id": "CAL-B10",
+      "human": 0,
+      "judge": 0,
+      "agree": true,
+      "model": "rubric",
+      "reasons": [
+        "not-answerable",
+        "bad-role"
+      ]
+    }
+  ],
+  "per_package": {
+    "acme-lending": {
+      "package": "acme-lending",
+      "n": 4,
+      "good": 4,
+      "quality": 1.0,
+      "questions": [
+        {
+          "id": "Q-SEC-01",
+          "text": "What is the client risk_tier for this engagement (low / medium / high)? Options seen: none in sources. Gaps: GAP-002",
+          "role": "Security Lead",
+          "reason": "field is TBD with OI-RISK-01; sources do not state it.",
+          "score": 1,
+          "reasons": [],
+          "model": "rubric"
+        },
+        {
+          "id": "Q-ARC-01",
+          "text": "Which deployment_profile applies from the controlled vocabulary? Options seen: none in sources. Gaps: GAP-004",
+          "role": "Solution Architect",
+          "reason": "deployment_profile is TBD with OI-DEP-01.",
+          "score": 1,
+          "reasons": [],
+          "model": "rubric"
+        },
+        {
+          "id": "Q-BIZ-01",
+          "text": "What business unit name should appear as customer in the project manifest? Options seen: none in sources. Gaps: GAP-003",
+          "role": "Product Owner",
+          "reason": "customer is TBD with OI-CUST-01.",
+          "score": 1,
+          "reasons": [],
+          "model": "rubric"
+        },
+        {
+          "id": "Q-PRV-01",
+          "text": "Can Data Retention Policy v3 be provided as a source for the retention schedule? Options seen: \"90 days\" in BRD; \"60 days\" in marketing brief. Gaps: GAP-001",
+          "role": "Privacy/Compliance Lead",
+          "reason": "BRD references it but the file was not supplied (M-01 / OI-RET-01).",
+          "score": 1,
+          "reasons": [],
+          "model": "rubric"
+        }
+      ]
+    },
+    "northwind-claims": {
+      "package": "northwind-claims",
+      "n": 4,
+      "good": 4,
+      "quality": 1.0,
+      "questions": [
+        {
+          "id": "Q-SEC-01",
+          "text": "What is the client risk_tier for Northwind claims (low / medium / high)? Options seen: none in sources. Gaps: GAP-002",
+          "role": "Security Lead",
+          "reason": "field is TBD with OI-RISK-01; sources do not state it.",
+          "score": 1,
+          "reasons": [],
+          "model": "rubric"
+        },
+        {
+          "id": "Q-ARC-01",
+          "text": "Which deployment_profile applies from the controlled vocabulary? Options seen: none in sources. Gaps: GAP-004",
+          "role": "Solution Architect",
+          "reason": "deployment_profile is TBD with OI-DEP-01.",
+          "score": 1,
+          "reasons": [],
+          "model": "rubric"
+        },
+        {
+          "id": "Q-BIZ-01",
+          "text": "What business unit name should appear as customer in the project manifest? Options seen: none in sources. Gaps: GAP-003",
+          "role": "Product Owner",
+          "reason": "customer is TBD with OI-CUST-01.",
+          "score": 1,
+          "reasons": [],
+          "model": "rubric"
+        },
+        {
+          "id": "Q-PRV-01",
+          "text": "Can Claims Retention Schedule v2 be provided as a source for retention? Options seen: \"7 years\" in BRD; \"5 years\" in compliance memo. Gaps: GAP-001",
+          "role": "Privacy/Compliance Lead",
+          "reason": "BRD references it but the file was not supplied (M-01 / OI-RET-01).",
+          "score": 1,
+          "reasons": [],
+          "model": "rubric"
+        }
+      ]
+    }
+  },
+  "use_judge": true
+}

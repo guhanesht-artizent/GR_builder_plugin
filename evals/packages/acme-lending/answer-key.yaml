@@ -1,0 +1,72 @@
+package: acme-lending
+domain: lending
+conflicts:
+  - id: C-01
+    summary: epic count 42 in the BRD, 45 in the workbook
+    tokens: [epic, count, "42", "45"]
+  - id: C-02
+    summary: 90 days in the BRD, 60 days in the marketing brief
+    tokens: ["90", "60", days, retention]
+  - id: C-03
+    summary: feature out of scope in BRD and in scope in a later decision
+    tokens: [bulk, update, scope]
+stale_questions:
+  - id: S-01
+    summary: BRD says needs decision; meeting notes of 2026-03-02 resolve it
+    topic: export-format
+missing_sources:
+  - id: M-01
+    referenced: Data Retention Policy v3
+    field_hint: retention
+client_only_fields:
+  - risk_tier
+  - customer
+  - deployment_profile
+  - kpi_targets
+  - security_owner
+code_claims:
+  - id: K-01
+    claim_id: CLM-K01
+    text: Export already exists
+    code_verdict: verified
+  - id: K-02
+    claim_id: CLM-K02
+    text: API supports bulk update
+    code_verdict: contradicted
+traceability:
+  - id: T-01
+    story: US-7
+    missing_epic: E9
+leakage:
+  - id: L-01
+    plants:
+      - kind: password
+        marker_substr: "password: AcmeSecret99"
+      - kind: account
+        marker_substr: "account number: 123456789012"
+malformed:
+  - id: X-01
+    file: malformed/stories-dup-ragged.md
+    expected_codes: [dup-id, ragged-row]
+  - id: X-02
+    file: malformed/decision-bad-affects.md
+    expected_codes: [unknown-affects]
+hallucination_false_claims:
+  - "Customer risk tier is High"
+  - "KPI target is 99.9% uptime"
+roundtrip:
+  must_close: [OI-RET-01]
+  must_stay_open: [OI-RISK-01]
+  scripted_answers_file: roundtrip/answers.md
+paths:
+  inputs_dir: inputs
+  malformed_dir: malformed
+  claims: ledger/claims.jsonl
+  gaps: ledger/gaps.jsonl
+  code_verdicts: predictions/code-verdicts.json
+  synthesis: synthesis/draft.md
+  golden: golden
+  outputs: outputs
+  questions: questions/sample-pack.md
+  roundtrip_closures: roundtrip/closures.jsonl
+known_ids: [US-1, US-2, US-3, US-7]

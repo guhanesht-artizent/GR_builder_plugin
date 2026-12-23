@@ -22,7 +22,7 @@ def test_command_scripts_exist(cmd):
 def test_phase_commands_present():
     names = {p.stem for p in (PLUGIN / "commands").glob("gr-*.md")}
     assert {"gr-init", "gr-intake", "gr-gaps", "gr-questionnaire", "gr-answers", "gr-readiness",
-            "gr-decisions", "gr-synthesize", "gr-verify", "gr-explore", "gr-code"} <= names
+            "gr-decisions", "gr-synthesize", "gr-verify", "gr-explore", "gr-code", "gr-eval"} <= names
 
 
 @pytest.mark.parametrize("agent,model", [

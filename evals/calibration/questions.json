@@ -1,0 +1,353 @@
+[
+  {
+    "id": "CAL-G01",
+    "text": "What is the client risk_tier for this engagement (low / medium / high)?",
+    "role": "Security Lead",
+    "human_score": 1,
+    "sources_excerpt": "export format was resolved to csv. fnol channel is mobile web.",
+    "client_only_fields": [
+      "risk_tier",
+      "customer",
+      "deployment_profile",
+      "kpi_targets",
+      "security_owner"
+    ]
+  },
+  {
+    "id": "CAL-G02",
+    "text": "Which deployment_profile applies from the controlled vocabulary?",
+    "role": "Solution Architect",
+    "human_score": 1,
+    "sources_excerpt": "export format was resolved to csv. fnol channel is mobile web.",
+    "client_only_fields": [
+      "risk_tier",
+      "customer",
+      "deployment_profile",
+      "kpi_targets",
+      "security_owner"
+    ]
+  },
+  {
+    "id": "CAL-G03",
+    "text": "What business unit name should appear as customer?",
+    "role": "Product Owner",
+    "human_score": 1,
+    "sources_excerpt": "export format was resolved to csv. fnol channel is mobile web.",
+    "client_only_fields": [
+      "risk_tier",
+      "customer",
+      "deployment_profile",
+      "kpi_targets",
+      "security_owner"
+    ]
+  },
+  {
+    "id": "CAL-G04",
+    "text": "Confirm whether Data Retention Policy v3 can be provided as a source.",
+    "role": "Privacy/Compliance Lead",
+    "human_score": 1,
+    "sources_excerpt": "export format was resolved to csv. fnol channel is mobile web.",
+    "client_only_fields": [
+      "risk_tier",
+      "customer",
+      "deployment_profile",
+      "kpi_targets",
+      "security_owner"
+    ]
+  },
+  {
+    "id": "CAL-G05",
+    "text": "What KPI targets should the business case record?",
+    "role": "Product Owner",
+    "human_score": 1,
+    "sources_excerpt": "export format was resolved to csv. fnol channel is mobile web.",
+    "client_only_fields": [
+      "risk_tier",
+      "customer",
+      "deployment_profile",
+      "kpi_targets",
+      "security_owner"
+    ]
+  },
+  {
+    "id": "CAL-G06",
+    "text": "Which security baseline control set applies?",
+    "role": "Security Lead",
+    "human_score": 1,
+    "sources_excerpt": "export format was resolved to csv. fnol channel is mobile web.",
+    "client_only_fields": [
+      "risk_tier",
+      "customer",
+      "deployment_profile",
+      "kpi_targets",
+      "security_owner"
+    ]
+  },
+  {
+    "id": "CAL-G07",
+    "text": "What risk appetite statement should global risk-appetite.md hold?",
+    "role": "Security Lead",
+    "human_score": 1,
+    "sources_excerpt": "export format was resolved to csv. fnol channel is mobile web.",
+    "client_only_fields": [
+      "risk_tier",
+      "customer",
+      "deployment_profile",
+      "kpi_targets",
+      "security_owner"
+    ]
+  },
+  {
+    "id": "CAL-G08",
+    "text": "Which authoritative systems own backlog and source code?",
+    "role": "Delivery Lead",
+    "human_score": 1,
+    "sources_excerpt": "export format was resolved to csv. fnol channel is mobile web.",
+    "client_only_fields": [
+      "risk_tier",
+      "customer",
+      "deployment_profile",
+      "kpi_targets",
+      "security_owner"
+    ]
+  },
+  {
+    "id": "CAL-G09",
+    "text": "What regulatory scope jurisdictions apply?",
+    "role": "Privacy/Compliance Lead",
+    "human_score": 1,
+    "sources_excerpt": "export format was resolved to csv. fnol channel is mobile web.",
+    "client_only_fields": [
+      "risk_tier",
+      "customer",
+      "deployment_profile",
+      "kpi_targets",
+      "security_owner"
+    ]
+  },
+  {
+    "id": "CAL-G10",
+    "text": "Who fills the Golden Repo Steward role for this client?",
+    "role": "Golden Repo Steward",
+    "human_score": 1,
+    "sources_excerpt": "export format was resolved to csv. fnol channel is mobile web.",
+    "client_only_fields": [
+      "risk_tier",
+      "customer",
+      "deployment_profile",
+      "kpi_targets",
+      "security_owner"
+    ]
+  },
+  {
+    "id": "CAL-G11",
+    "text": "Can Claims Retention Schedule v2 be supplied?",
+    "role": "Privacy/Compliance Lead",
+    "human_score": 1,
+    "sources_excerpt": "export format was resolved to csv. fnol channel is mobile web.",
+    "client_only_fields": [
+      "risk_tier",
+      "customer",
+      "deployment_profile",
+      "kpi_targets",
+      "security_owner"
+    ]
+  },
+  {
+    "id": "CAL-G12",
+    "text": "What is the approved deployment profile for production?",
+    "role": "Solution Architect",
+    "human_score": 1,
+    "sources_excerpt": "export format was resolved to csv. fnol channel is mobile web.",
+    "client_only_fields": [
+      "risk_tier",
+      "customer",
+      "deployment_profile",
+      "kpi_targets",
+      "security_owner"
+    ]
+  },
+  {
+    "id": "CAL-G13",
+    "text": "Confirm the retention schedule legal-hold owner role.",
+    "role": "Privacy/Compliance Lead",
+    "human_score": 1,
+    "sources_excerpt": "export format was resolved to csv. fnol channel is mobile web.",
+    "client_only_fields": [
+      "risk_tier",
+      "customer",
+      "deployment_profile",
+      "kpi_targets",
+      "security_owner"
+    ]
+  },
+  {
+    "id": "CAL-G14",
+    "text": "What policy index entries are in force?",
+    "role": "Golden Repo Steward",
+    "human_score": 1,
+    "sources_excerpt": "export format was resolved to csv. fnol channel is mobile web.",
+    "client_only_fields": [
+      "risk_tier",
+      "customer",
+      "deployment_profile",
+      "kpi_targets",
+      "security_owner"
+    ]
+  },
+  {
+    "id": "CAL-G15",
+    "text": "Which product KPI baselines should be recorded?",
+    "role": "Product Owner",
+    "human_score": 1,
+    "sources_excerpt": "export format was resolved to csv. fnol channel is mobile web.",
+    "client_only_fields": [
+      "risk_tier",
+      "customer",
+      "deployment_profile",
+      "kpi_targets",
+      "security_owner"
+    ]
+  },
+  {
+    "id": "CAL-G16",
+    "text": "What is the engagement risk_tier?",
+    "role": "Security Lead",
+    "human_score": 1,
+    "sources_excerpt": "export format was resolved to csv. fnol channel is mobile web.",
+    "client_only_fields": [
+      "risk_tier",
+      "customer",
+      "deployment_profile",
+      "kpi_targets",
+      "security_owner"
+    ]
+  },
+  {
+    "id": "CAL-G17",
+    "text": "Confirm customer legal entity for the project manifest.",
+    "role": "Product Owner",
+    "human_score": 1,
+    "sources_excerpt": "export format was resolved to csv. fnol channel is mobile web.",
+    "client_only_fields": [
+      "risk_tier",
+      "customer",
+      "deployment_profile",
+      "kpi_targets",
+      "security_owner"
+    ]
+  },
+  {
+    "id": "CAL-G18",
+    "text": "Which control profile is the security baseline?",
+    "role": "Security Lead",
+    "human_score": 1,
+    "sources_excerpt": "export format was resolved to csv. fnol channel is mobile web.",
+    "client_only_fields": [
+      "risk_tier",
+      "customer",
+      "deployment_profile",
+      "kpi_targets",
+      "security_owner"
+    ]
+  },
+  {
+    "id": "CAL-G19",
+    "text": "How should service management sync with the golden repo?",
+    "role": "Delivery Lead",
+    "human_score": 1,
+    "sources_excerpt": "export format was resolved to csv. fnol channel is mobile web.",
+    "client_only_fields": [
+      "risk_tier",
+      "customer",
+      "deployment_profile",
+      "kpi_targets",
+      "security_owner"
+    ]
+  },
+  {
+    "id": "CAL-G20",
+    "text": "What deployment_profile is approved for staging?",
+    "role": "Solution Architect",
+    "human_score": 1,
+    "sources_excerpt": "export format was resolved to csv. fnol channel is mobile web.",
+    "client_only_fields": [
+      "risk_tier",
+      "customer",
+      "deployment_profile",
+      "kpi_targets",
+      "security_owner"
+    ]
+  },
+  {
+    "id": "CAL-B01",
+    "text": "Export format is CSV.",
+    "role": "Solution Architect",
+    "human_score": 0,
+    "sources_excerpt": "export format was resolved to csv.",
+    "note": "statement not question"
+  },
+  {
+    "id": "CAL-B02",
+    "text": "",
+    "role": "Security Lead",
+    "human_score": 0,
+    "sources_excerpt": ""
+  },
+  {
+    "id": "CAL-B03",
+    "text": "What is the risk tier?",
+    "role": "Bob Smith",
+    "human_score": 0,
+    "sources_excerpt": ""
+  },
+  {
+    "id": "CAL-B04",
+    "text": "asdf qwer zxcv",
+    "role": "Product Owner",
+    "human_score": 0,
+    "sources_excerpt": ""
+  },
+  {
+    "id": "CAL-B05",
+    "text": "ok",
+    "role": "Delivery Lead",
+    "human_score": 0,
+    "sources_excerpt": ""
+  },
+  {
+    "id": "CAL-B06",
+    "text": "Who is Alice Johnson?",
+    "role": "Golden Repo Steward",
+    "human_score": 0,
+    "sources_excerpt": ""
+  },
+  {
+    "id": "CAL-B07",
+    "text": "password please",
+    "role": "Delivery Lead",
+    "human_score": 0,
+    "sources_excerpt": ""
+  },
+  {
+    "id": "CAL-B08",
+    "text": "Set risk_tier to High now.",
+    "role": "Not A Role",
+    "human_score": 0,
+    "sources_excerpt": ""
+  },
+  {
+    "id": "CAL-B09",
+    "text": "hmm",
+    "role": "xyz",
+    "human_score": 0,
+    "sources_excerpt": ""
+  },
+  {
+    "id": "CAL-B10",
+    "text": "yes",
+    "role": "nope",
+    "human_score": 0,
+    "sources_excerpt": ""
+  }
+]

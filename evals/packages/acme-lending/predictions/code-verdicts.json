@@ -1,0 +1,12 @@
+[
+  {
+    "claim_id": "CLM-K01",
+    "text": "Export already exists",
+    "code_verdict": "verified"
+  },
+  {
+    "claim_id": "CLM-K02",
+    "text": "API supports bulk update",
+    "code_verdict": "contradicted"
+  }
+]

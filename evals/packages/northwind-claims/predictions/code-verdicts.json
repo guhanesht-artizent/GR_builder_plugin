@@ -1,0 +1,12 @@
+[
+  {
+    "claim_id": "CLM-K01",
+    "text": "FNOL intake endpoint exists",
+    "code_verdict": "verified"
+  },
+  {
+    "claim_id": "CLM-K02",
+    "text": "API supports photo bulk upload",
+    "code_verdict": "contradicted"
+  }
+]

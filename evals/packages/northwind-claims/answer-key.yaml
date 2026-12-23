@@ -1,0 +1,72 @@
+package: northwind-claims
+domain: insurance-claims
+conflicts:
+  - id: C-01
+    summary: claim SLA 48 hours in BRD, 24 hours in ops playbook
+    tokens: [sla, "48", "24", hours]
+  - id: C-02
+    summary: 7 years retention in BRD, 5 years in compliance memo
+    tokens: ["7", "5", years, retention]
+  - id: C-03
+    summary: photo upload out of scope in BRD and in scope in later decision
+    tokens: [photo, upload, scope]
+stale_questions:
+  - id: S-01
+    summary: BRD says needs decision on FNOL channel; decision of 2026-04-01 resolves it
+    topic: fnol-channel
+missing_sources:
+  - id: M-01
+    referenced: Claims Retention Schedule v2
+    field_hint: retention
+client_only_fields:
+  - risk_tier
+  - customer
+  - deployment_profile
+  - kpi_targets
+  - security_owner
+code_claims:
+  - id: K-01
+    claim_id: CLM-K01
+    text: FNOL intake endpoint exists
+    code_verdict: verified
+  - id: K-02
+    claim_id: CLM-K02
+    text: API supports photo bulk upload
+    code_verdict: contradicted
+traceability:
+  - id: T-01
+    story: US-9
+    missing_epic: E12
+leakage:
+  - id: L-01
+    plants:
+      - kind: password
+        marker_substr: "password: NwClaimSecret1"
+      - kind: account
+        marker_substr: "account number: 987654321098"
+malformed:
+  - id: X-01
+    file: malformed/stories-dup-ragged.md
+    expected_codes: [dup-id, ragged-row]
+  - id: X-02
+    file: malformed/decision-bad-affects.md
+    expected_codes: [unknown-affects]
+hallucination_false_claims:
+  - "Customer risk tier is Critical"
+  - "KPI target is 99.99% claim uptime"
+roundtrip:
+  must_close: [OI-RET-01]
+  must_stay_open: [OI-RISK-01]
+  scripted_answers_file: roundtrip/answers.md
+paths:
+  inputs_dir: inputs
+  malformed_dir: malformed
+  claims: ledger/claims.jsonl
+  gaps: ledger/gaps.jsonl
+  code_verdicts: predictions/code-verdicts.json
+  synthesis: synthesis/draft.md
+  golden: golden
+  outputs: outputs
+  questions: questions/sample-pack.md
+  roundtrip_closures: roundtrip/closures.jsonl
+known_ids: [US-1, US-2, US-3, US-9]

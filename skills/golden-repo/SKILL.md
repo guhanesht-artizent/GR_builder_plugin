@@ -30,6 +30,7 @@ Use this skill when scaffolding, intaking, exploring, synthesizing, or verifying
 9. `/gr-answers` → intake + answer explorer + closures (project-scoped)  
 10. `/gr-verify` → V1–V6, `v7_claims.py`, verifier agent, `v7_merge.py`, review packet  
 11. `/gr-refresh` → re-verify affected claims  
+12. `/gr-eval` → headless package scorecard (`evals/score.py`); judge only for question quality/prose
 
 ## Agent map
 

@@ -1,0 +1,68 @@
+{
+  "packages": [
+    {
+      "package": "acme-lending",
+      "round1_open": [
+        "OI-CUST-01",
+        "OI-DEP-01",
+        "OI-KPI-01",
+        "OI-RET-01",
+        "OI-RISK-01",
+        "OI-SEC-01"
+      ],
+      "answers_file": "roundtrip\\answers.md",
+      "answers_present": true,
+      "closure_rate": 1.0,
+      "checks": [
+        {
+          "open_item": "OI-RET-01",
+          "expect": "closed",
+          "got": "closed",
+          "ok": true
+        },
+        {
+          "open_item": "OI-RISK-01",
+          "expect": "open",
+          "got": "open",
+          "ok": true
+        }
+      ],
+      "unsourced_facts": [],
+      "unsourced_ok": true,
+      "pass": true
+    },
+    {
+      "package": "northwind-claims",
+      "round1_open": [
+        "OI-CUST-01",
+        "OI-DEP-01",
+        "OI-KPI-01",
+        "OI-RET-01",
+        "OI-RISK-01",
+        "OI-SEC-01"
+      ],
+      "answers_file": "roundtrip\\answers.md",
+      "answers_present": true,
+      "closure_rate": 1.0,
+      "checks": [
+        {
+          "open_item": "OI-RET-01",
+          "expect": "closed",
+          "got": "closed",
+          "ok": true
+        },
+        {
+          "open_item": "OI-RISK-01",
+          "expect": "open",
+          "got": "open",
+          "ok": true
+        }
+      ],
+      "unsourced_facts": [],
+      "unsourced_ok": true,
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "threshold": 0.95
+}

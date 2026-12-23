@@ -1,0 +1,39 @@
+name: eval
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  v1-v6-and-evals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install deps
+        run: pip install PyYAML jsonschema pytest
+
+      - name: Unit tests
+        run: pytest -q
+
+      - name: Explorer skill evals
+        run: python evals/run_skills.py
+
+      - name: Package eval harness (scripts + judge + round-trip)
+        run: python evals/score.py --skills --judge --round-trip --out evals/scorecards
+
+      - name: Upload scorecard
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-scorecard
+          path: |
+            evals/scorecards/scorecard.md
+            evals/scorecards/scorecard.json
+            evals/scorecards/judge-scores.json
+            evals/scorecards/round-trip.json

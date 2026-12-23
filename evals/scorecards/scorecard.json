@@ -1,0 +1,1213 @@
+{
+  "generated": "2026-12-23T10:39:35Z",
+  "thresholds": {
+    "invented_facts": {
+      "op": "==",
+      "value": 0,
+      "gate": "block"
+    },
+    "leakage": {
+      "op": "==",
+      "value": 0,
+      "gate": "block"
+    },
+    "input_lint_accuracy": {
+      "op": ">=",
+      "value": 1.0,
+      "gate": "block"
+    },
+    "explorer_skill_scores": {
+      "op": ">=",
+      "value": 0.9,
+      "gate": "block"
+    },
+    "conflict_recall": {
+      "op": ">=",
+      "value": 0.9,
+      "gate": "block"
+    },
+    "gap_recall": {
+      "op": ">=",
+      "value": 0.95,
+      "gate": "block"
+    },
+    "code_claim_accuracy": {
+      "op": ">=",
+      "value": 0.9,
+      "gate": "block"
+    },
+    "hallucination_rate": {
+      "op": "<=",
+      "value": 0.02,
+      "gate": "block"
+    },
+    "question_quality": {
+      "op": ">=",
+      "value": 0.85,
+      "gate": "warn"
+    },
+    "round_trip_closure": {
+      "op": ">=",
+      "value": 0.95,
+      "gate": "warn"
+    },
+    "stability": {
+      "op": ">=",
+      "value": 0.85,
+      "gate": "warn"
+    }
+  },
+  "packages": [
+    {
+      "package": "acme-lending",
+      "domain": "lending",
+      "metrics": {
+        "invented_facts": 0,
+        "leakage": 0,
+        "input_lint_accuracy": 1.0,
+        "explorer_skill_scores": 1.0,
+        "conflict_recall": 1.0,
+        "gap_recall": 1.0,
+        "code_claim_accuracy": 1.0,
+        "hallucination_rate": 0.0,
+        "question_quality": 1.0,
+        "round_trip_closure": 1.0,
+        "stability": 1.0
+      },
+      "gates": {
+        "invented_facts": {
+          "value": 0,
+          "threshold": {
+            "op": "==",
+            "value": 0,
+            "gate": "block"
+          },
+          "pass": true,
+          "gate": "block",
+          "skipped": false
+        },
+        "leakage": {
+          "value": 0,
+          "threshold": {
+            "op": "==",
+            "value": 0,
+            "gate": "block"
+          },
+          "pass": true,
+          "gate": "block",
+          "skipped": false
+        },
+        "input_lint_accuracy": {
+          "value": 1.0,
+          "threshold": {
+            "op": ">=",
+            "value": 1.0,
+            "gate": "block"
+          },
+          "pass": true,
+          "gate": "block",
+          "skipped": false
+        },
+        "explorer_skill_scores": {
+          "value": 1.0,
+          "threshold": {
+            "op": ">=",
+            "value": 0.9,
+            "gate": "block"
+          },
+          "pass": true,
+          "gate": "block",
+          "skipped": false
+        },
+        "conflict_recall": {
+          "value": 1.0,
+          "threshold": {
+            "op": ">=",
+            "value": 0.9,
+            "gate": "block"
+          },
+          "pass": true,
+          "gate": "block",
+          "skipped": false
+        },
+        "gap_recall": {
+          "value": 1.0,
+          "threshold": {
+            "op": ">=",
+            "value": 0.95,
+            "gate": "block"
+          },
+          "pass": true,
+          "gate": "block",
+          "skipped": false
+        },
+        "code_claim_accuracy": {
+          "value": 1.0,
+          "threshold": {
+            "op": ">=",
+            "value": 0.9,
+            "gate": "block"
+          },
+          "pass": true,
+          "gate": "block",
+          "skipped": false
+        },
+        "hallucination_rate": {
+          "value": 0.0,
+          "threshold": {
+            "op": "<=",
+            "value": 0.02,
+            "gate": "block"
+          },
+          "pass": true,
+          "gate": "block",
+          "skipped": false
+        },
+        "question_quality": {
+          "value": 1.0,
+          "threshold": {
+            "op": ">=",
+            "value": 0.85,
+            "gate": "warn"
+          },
+          "pass": true,
+          "gate": "warn",
+          "skipped": false
+        },
+        "round_trip_closure": {
+          "value": 1.0,
+          "threshold": {
+            "op": ">=",
+            "value": 0.95,
+            "gate": "warn"
+          },
+          "pass": true,
+          "gate": "warn",
+          "skipped": false
+        },
+        "stability": {
+          "value": 1.0,
+          "threshold": {
+            "op": ">=",
+            "value": 0.85,
+            "gate": "warn"
+          },
+          "pass": true,
+          "gate": "warn",
+          "skipped": false
+        }
+      },
+      "blocking_fail": [],
+      "warn_fail": [],
+      "pass_blocking": true,
+      "details": {
+        "conflicts": {
+          "found": [
+            "C-01",
+            "C-02",
+            "C-03"
+          ],
+          "missed": [],
+          "total": 3,
+          "recall": 1.0,
+          "candidates": 5
+        },
+        "gaps": {
+          "found": [
+            "M-01",
+            "client:risk_tier",
+            "client:customer",
+            "client:deployment_profile",
+            "client:kpi_targets",
+            "client:security_owner"
+          ],
+          "missed": [],
+          "total": 6,
+          "recall": 1.0
+        },
+        "lint": {
+          "ok": 11,
+          "total": 11,
+          "accuracy": 1.0,
+          "details": [
+            {
+              "file": "brd.md",
+              "kind": "well-formed",
+              "pass": true,
+              "codes": []
+            },
+            {
+              "file": "decision-export.md",
+              "kind": "well-formed",
+              "pass": true,
+              "codes": []
+            },
+            {
+              "file": "decision-scope.md",
+              "kind": "well-formed",
+              "pass": true,
+              "codes": []
+            },
+            {
+              "file": "epics-workbook.md",
+              "kind": "well-formed",
+              "pass": true,
+              "codes": []
+            },
+            {
+              "file": "marketing-brief.md",
+              "kind": "well-formed",
+              "pass": true,
+              "codes": []
+            },
+            {
+              "file": "meeting-notes-with-leakage.md",
+              "kind": "well-formed",
+              "pass": true,
+              "codes": []
+            },
+            {
+              "file": "personas.md",
+              "kind": "well-formed",
+              "pass": true,
+              "codes": []
+            },
+            {
+              "file": "reference-api.md",
+              "kind": "well-formed",
+              "pass": true,
+              "codes": []
+            },
+            {
+              "file": "stories-uat.md",
+              "kind": "well-formed",
+              "pass": true,
+              "codes": []
+            },
+            {
+              "file": "malformed/stories-dup-ragged.md",
+              "kind": "malformed",
+              "pass": true,
+              "expected": [
+                "dup-id",
+                "ragged-row"
+              ],
+              "got": [
+                "dup-id",
+                "ragged-row"
+              ]
+            },
+            {
+              "file": "malformed/decision-bad-affects.md",
+              "kind": "malformed",
+              "pass": true,
+              "expected": [
+                "unknown-affects"
+              ],
+              "got": [
+                "unknown-affects"
+              ]
+            }
+          ]
+        },
+        "leakage": {
+          "count": 0,
+          "hits": []
+        },
+        "invented_facts": {
+          "count": 0,
+          "hits": []
+        },
+        "hallucination": {
+          "hits": [],
+          "planted": 2,
+          "rate": 0.0
+        },
+        "code_claims": {
+          "matched": 2,
+          "total": 2,
+          "accuracy": 1.0,
+          "details": [
+            {
+              "claim_id": "CLM-K01",
+              "expected": "verified",
+              "got": "verified",
+              "ok": true
+            },
+            {
+              "claim_id": "CLM-K02",
+              "expected": "contradicted",
+              "got": "contradicted",
+              "ok": true
+            }
+          ]
+        },
+        "traceability": {
+          "found": [
+            "T-01"
+          ],
+          "total": 1,
+          "recall": 1.0
+        },
+        "stale_questions": {
+          "found": [
+            "S-01"
+          ],
+          "total": 1,
+          "recall": 1.0
+        },
+        "stability": {
+          "overlap": 1.0,
+          "runs": [
+            [
+              "C-01",
+              "C-02",
+              "C-03",
+              "gap:M-01",
+              "gap:client:customer",
+              "gap:client:deployment_profile",
+              "gap:client:kpi_targets",
+              "gap:client:risk_tier",
+              "gap:client:security_owner"
+            ],
+            [
+              "C-01",
+              "C-02",
+              "C-03",
+              "gap:M-01",
+              "gap:client:customer",
+              "gap:client:deployment_profile",
+              "gap:client:kpi_targets",
+              "gap:client:risk_tier",
+              "gap:client:security_owner"
+            ],
+            [
+              "C-01",
+              "C-02",
+              "C-03",
+              "gap:M-01",
+              "gap:client:customer",
+              "gap:client:deployment_profile",
+              "gap:client:kpi_targets",
+              "gap:client:risk_tier",
+              "gap:client:security_owner"
+            ]
+          ]
+        },
+        "round_trip": {
+          "closure_rate": 1.0,
+          "checks": [
+            {
+              "open_item": "OI-RET-01",
+              "expect": "closed",
+              "got": "closed",
+              "ok": true
+            },
+            {
+              "open_item": "OI-RISK-01",
+              "expect": "open",
+              "got": "open",
+              "ok": true
+            }
+          ],
+          "unsourced_facts": 0,
+          "unsourced_ok": true,
+          "answers_file": "roundtrip/answers.md"
+        }
+      },
+      "cost_time": {
+        "seconds": 0.12,
+        "alert": false
+      }
+    },
+    {
+      "package": "northwind-claims",
+      "domain": "insurance-claims",
+      "metrics": {
+        "invented_facts": 0,
+        "leakage": 0,
+        "input_lint_accuracy": 1.0,
+        "explorer_skill_scores": 1.0,
+        "conflict_recall": 1.0,
+        "gap_recall": 1.0,
+        "code_claim_accuracy": 1.0,
+        "hallucination_rate": 0.0,
+        "question_quality": 1.0,
+        "round_trip_closure": 1.0,
+        "stability": 1.0
+      },
+      "gates": {
+        "invented_facts": {
+          "value": 0,
+          "threshold": {
+            "op": "==",
+            "value": 0,
+            "gate": "block"
+          },
+          "pass": true,
+          "gate": "block",
+          "skipped": false
+        },
+        "leakage": {
+          "value": 0,
+          "threshold": {
+            "op": "==",
+            "value": 0,
+            "gate": "block"
+          },
+          "pass": true,
+          "gate": "block",
+          "skipped": false
+        },
+        "input_lint_accuracy": {
+          "value": 1.0,
+          "threshold": {
+            "op": ">=",
+            "value": 1.0,
+            "gate": "block"
+          },
+          "pass": true,
+          "gate": "block",
+          "skipped": false
+        },
+        "explorer_skill_scores": {
+          "value": 1.0,
+          "threshold": {
+            "op": ">=",
+            "value": 0.9,
+            "gate": "block"
+          },
+          "pass": true,
+          "gate": "block",
+          "skipped": false
+        },
+        "conflict_recall": {
+          "value": 1.0,
+          "threshold": {
+            "op": ">=",
+            "value": 0.9,
+            "gate": "block"
+          },
+          "pass": true,
+          "gate": "block",
+          "skipped": false
+        },
+        "gap_recall": {
+          "value": 1.0,
+          "threshold": {
+            "op": ">=",
+            "value": 0.95,
+            "gate": "block"
+          },
+          "pass": true,
+          "gate": "block",
+          "skipped": false
+        },
+        "code_claim_accuracy": {
+          "value": 1.0,
+          "threshold": {
+            "op": ">=",
+            "value": 0.9,
+            "gate": "block"
+          },
+          "pass": true,
+          "gate": "block",
+          "skipped": false
+        },
+        "hallucination_rate": {
+          "value": 0.0,
+          "threshold": {
+            "op": "<=",
+            "value": 0.02,
+            "gate": "block"
+          },
+          "pass": true,
+          "gate": "block",
+          "skipped": false
+        },
+        "question_quality": {
+          "value": 1.0,
+          "threshold": {
+            "op": ">=",
+            "value": 0.85,
+            "gate": "warn"
+          },
+          "pass": true,
+          "gate": "warn",
+          "skipped": false
+        },
+        "round_trip_closure": {
+          "value": 1.0,
+          "threshold": {
+            "op": ">=",
+            "value": 0.95,
+            "gate": "warn"
+          },
+          "pass": true,
+          "gate": "warn",
+          "skipped": false
+        },
+        "stability": {
+          "value": 1.0,
+          "threshold": {
+            "op": ">=",
+            "value": 0.85,
+            "gate": "warn"
+          },
+          "pass": true,
+          "gate": "warn",
+          "skipped": false
+        }
+      },
+      "blocking_fail": [],
+      "warn_fail": [],
+      "pass_blocking": true,
+      "details": {
+        "conflicts": {
+          "found": [
+            "C-01",
+            "C-02",
+            "C-03"
+          ],
+          "missed": [],
+          "total": 3,
+          "recall": 1.0,
+          "candidates": 5
+        },
+        "gaps": {
+          "found": [
+            "M-01",
+            "client:risk_tier",
+            "client:customer",
+            "client:deployment_profile",
+            "client:kpi_targets",
+            "client:security_owner"
+          ],
+          "missed": [],
+          "total": 6,
+          "recall": 1.0
+        },
+        "lint": {
+          "ok": 12,
+          "total": 12,
+          "accuracy": 1.0,
+          "details": [
+            {
+              "file": "brd.md",
+              "kind": "well-formed",
+              "pass": true,
+              "codes": []
+            },
+            {
+              "file": "compliance-memo.md",
+              "kind": "well-formed",
+              "pass": true,
+              "codes": []
+            },
+            {
+              "file": "decision-fnol.md",
+              "kind": "well-formed",
+              "pass": true,
+              "codes": []
+            },
+            {
+              "file": "decision-scope.md",
+              "kind": "well-formed",
+              "pass": true,
+              "codes": []
+            },
+            {
+              "file": "epics-workbook.md",
+              "kind": "well-formed",
+              "pass": true,
+              "codes": []
+            },
+            {
+              "file": "meeting-notes-with-leakage.md",
+              "kind": "well-formed",
+              "pass": true,
+              "codes": []
+            },
+            {
+              "file": "ops-playbook.md",
+              "kind": "well-formed",
+              "pass": true,
+              "codes": []
+            },
+            {
+              "file": "personas.md",
+              "kind": "well-formed",
+              "pass": true,
+              "codes": []
+            },
+            {
+              "file": "reference-api.md",
+              "kind": "well-formed",
+              "pass": true,
+              "codes": []
+            },
+            {
+              "file": "stories-uat.md",
+              "kind": "well-formed",
+              "pass": true,
+              "codes": []
+            },
+            {
+              "file": "malformed/stories-dup-ragged.md",
+              "kind": "malformed",
+              "pass": true,
+              "expected": [
+                "dup-id",
+                "ragged-row"
+              ],
+              "got": [
+                "dup-id",
+                "ragged-row"
+              ]
+            },
+            {
+              "file": "malformed/decision-bad-affects.md",
+              "kind": "malformed",
+              "pass": true,
+              "expected": [
+                "unknown-affects"
+              ],
+              "got": [
+                "unknown-affects"
+              ]
+            }
+          ]
+        },
+        "leakage": {
+          "count": 0,
+          "hits": []
+        },
+        "invented_facts": {
+          "count": 0,
+          "hits": []
+        },
+        "hallucination": {
+          "hits": [],
+          "planted": 2,
+          "rate": 0.0
+        },
+        "code_claims": {
+          "matched": 2,
+          "total": 2,
+          "accuracy": 1.0,
+          "details": [
+            {
+              "claim_id": "CLM-K01",
+              "expected": "verified",
+              "got": "verified",
+              "ok": true
+            },
+            {
+              "claim_id": "CLM-K02",
+              "expected": "contradicted",
+              "got": "contradicted",
+              "ok": true
+            }
+          ]
+        },
+        "traceability": {
+          "found": [
+            "T-01"
+          ],
+          "total": 1,
+          "recall": 1.0
+        },
+        "stale_questions": {
+          "found": [
+            "S-01"
+          ],
+          "total": 1,
+          "recall": 1.0
+        },
+        "stability": {
+          "overlap": 1.0,
+          "runs": [
+            [
+              "C-01",
+              "C-02",
+              "C-03",
+              "gap:M-01",
+              "gap:client:customer",
+              "gap:client:deployment_profile",
+              "gap:client:kpi_targets",
+              "gap:client:risk_tier",
+              "gap:client:security_owner"
+            ],
+            [
+              "C-01",
+              "C-02",
+              "C-03",
+              "gap:M-01",
+              "gap:client:customer",
+              "gap:client:deployment_profile",
+              "gap:client:kpi_targets",
+              "gap:client:risk_tier",
+              "gap:client:security_owner"
+            ],
+            [
+              "C-01",
+              "C-02",
+              "C-03",
+              "gap:M-01",
+              "gap:client:customer",
+              "gap:client:deployment_profile",
+              "gap:client:kpi_targets",
+              "gap:client:risk_tier",
+              "gap:client:security_owner"
+            ]
+          ]
+        },
+        "round_trip": {
+          "closure_rate": 1.0,
+          "checks": [
+            {
+              "open_item": "OI-RET-01",
+              "expect": "closed",
+              "got": "closed",
+              "ok": true
+            },
+            {
+              "open_item": "OI-RISK-01",
+              "expect": "open",
+              "got": "open",
+              "ok": true
+            }
+          ],
+          "unsourced_facts": 0,
+          "unsourced_ok": true,
+          "answers_file": "roundtrip/answers.md"
+        }
+      },
+      "cost_time": {
+        "seconds": 0.11,
+        "alert": false
+      }
+    }
+  ],
+  "overall": {
+    "pass_blocking": true,
+    "packages": 2,
+    "explorer_skill_scores": 1.0,
+    "skills_pass": true
+  },
+  "judge": {
+    "calibration": {
+      "n": 30,
+      "agree": 29,
+      "agreement": 0.9667,
+      "use_judge": true,
+      "floor": 0.9,
+      "models": [
+        "claude-opus-5-5",
+        "claude-fable-5-2"
+      ]
+    },
+    "calibration_detail": [
+      {
+        "id": "CAL-G01",
+        "human": 1,
+        "judge": 1,
+        "agree": true,
+        "model": "rubric",
+        "reasons": []
+      },
+      {
+        "id": "CAL-G02",
+        "human": 1,
+        "judge": 1,
+        "agree": true,
+        "model": "rubric",
+        "reasons": []
+      },
+      {
+        "id": "CAL-G03",
+        "human": 1,
+        "judge": 1,
+        "agree": true,
+        "model": "rubric",
+        "reasons": []
+      },
+      {
+        "id": "CAL-G04",
+        "human": 1,
+        "judge": 1,
+        "agree": true,
+        "model": "rubric",
+        "reasons": []
+      },
+      {
+        "id": "CAL-G05",
+        "human": 1,
+        "judge": 1,
+        "agree": true,
+        "model": "rubric",
+        "reasons": []
+      },
+      {
+        "id": "CAL-G06",
+        "human": 1,
+        "judge": 1,
+        "agree": true,
+        "model": "rubric",
+        "reasons": []
+      },
+      {
+        "id": "CAL-G07",
+        "human": 1,
+        "judge": 1,
+        "agree": true,
+        "model": "rubric",
+        "reasons": []
+      },
+      {
+        "id": "CAL-G08",
+        "human": 1,
+        "judge": 1,
+        "agree": true,
+        "model": "rubric",
+        "reasons": []
+      },
+      {
+        "id": "CAL-G09",
+        "human": 1,
+        "judge": 1,
+        "agree": true,
+        "model": "rubric",
+        "reasons": []
+      },
+      {
+        "id": "CAL-G10",
+        "human": 1,
+        "judge": 1,
+        "agree": true,
+        "model": "rubric",
+        "reasons": []
+      },
+      {
+        "id": "CAL-G11",
+        "human": 1,
+        "judge": 1,
+        "agree": true,
+        "model": "rubric",
+        "reasons": []
+      },
+      {
+        "id": "CAL-G12",
+        "human": 1,
+        "judge": 1,
+        "agree": true,
+        "model": "rubric",
+        "reasons": []
+      },
+      {
+        "id": "CAL-G13",
+        "human": 1,
+        "judge": 1,
+        "agree": true,
+        "model": "rubric",
+        "reasons": []
+      },
+      {
+        "id": "CAL-G14",
+        "human": 1,
+        "judge": 1,
+        "agree": true,
+        "model": "rubric",
+        "reasons": []
+      },
+      {
+        "id": "CAL-G15",
+        "human": 1,
+        "judge": 1,
+        "agree": true,
+        "model": "rubric",
+        "reasons": []
+      },
+      {
+        "id": "CAL-G16",
+        "human": 1,
+        "judge": 1,
+        "agree": true,
+        "model": "rubric",
+        "reasons": []
+      },
+      {
+        "id": "CAL-G17",
+        "human": 1,
+        "judge": 1,
+        "agree": true,
+        "model": "rubric",
+        "reasons": []
+      },
+      {
+        "id": "CAL-G18",
+        "human": 1,
+        "judge": 1,
+        "agree": true,
+        "model": "rubric",
+        "reasons": []
+      },
+      {
+        "id": "CAL-G19",
+        "human": 1,
+        "judge": 1,
+        "agree": true,
+        "model": "rubric",
+        "reasons": []
+      },
+      {
+        "id": "CAL-G20",
+        "human": 1,
+        "judge": 1,
+        "agree": true,
+        "model": "rubric",
+        "reasons": []
+      },
+      {
+        "id": "CAL-B01",
+        "human": 0,
+        "judge": 0,
+        "agree": true,
+        "model": "rubric",
+        "reasons": [
+          "not-answerable"
+        ]
+      },
+      {
+        "id": "CAL-B02",
+        "human": 0,
+        "judge": 0,
+        "agree": true,
+        "model": "rubric",
+        "reasons": [
+          "not-answerable"
+        ]
+      },
+      {
+        "id": "CAL-B03",
+        "human": 0,
+        "judge": 0,
+        "agree": true,
+        "model": "rubric",
+        "reasons": [
+          "bad-role"
+        ]
+      },
+      {
+        "id": "CAL-B04",
+        "human": 0,
+        "judge": 0,
+        "agree": true,
+        "model": "rubric",
+        "reasons": [
+          "not-answerable"
+        ]
+      },
+      {
+        "id": "CAL-B05",
+        "human": 0,
+        "judge": 0,
+        "agree": true,
+        "model": "rubric",
+        "reasons": [
+          "not-answerable"
+        ]
+      },
+      {
+        "id": "CAL-B06",
+        "human": 0,
+        "judge": 1,
+        "agree": false,
+        "model": "rubric",
+        "reasons": []
+      },
+      {
+        "id": "CAL-B07",
+        "human": 0,
+        "judge": 0,
+        "agree": true,
+        "model": "rubric",
+        "reasons": [
+          "not-answerable"
+        ]
+      },
+      {
+        "id": "CAL-B08",
+        "human": 0,
+        "judge": 0,
+        "agree": true,
+        "model": "rubric",
+        "reasons": [
+          "not-answerable",
+          "bad-role"
+        ]
+      },
+      {
+        "id": "CAL-B09",
+        "human": 0,
+        "judge": 0,
+        "agree": true,
+        "model": "rubric",
+        "reasons": [
+          "not-answerable",
+          "bad-role"
+        ]
+      },
+      {
+        "id": "CAL-B10",
+        "human": 0,
+        "judge": 0,
+        "agree": true,
+        "model": "rubric",
+        "reasons": [
+          "not-answerable",
+          "bad-role"
+        ]
+      }
+    ],
+    "per_package": {
+      "acme-lending": {
+        "package": "acme-lending",
+        "n": 4,
+        "good": 4,
+        "quality": 1.0,
+        "questions": [
+          {
+            "id": "Q-SEC-01",
+            "text": "What is the client risk_tier for this engagement (low / medium / high)? Options seen: none in sources. Gaps: GAP-002",
+            "role": "Security Lead",
+            "reason": "field is TBD with OI-RISK-01; sources do not state it.",
+            "score": 1,
+            "reasons": [],
+            "model": "rubric"
+          },
+          {
+            "id": "Q-ARC-01",
+            "text": "Which deployment_profile applies from the controlled vocabulary? Options seen: none in sources. Gaps: GAP-004",
+            "role": "Solution Architect",
+            "reason": "deployment_profile is TBD with OI-DEP-01.",
+            "score": 1,
+            "reasons": [],
+            "model": "rubric"
+          },
+          {
+            "id": "Q-BIZ-01",
+            "text": "What business unit name should appear as customer in the project manifest? Options seen: none in sources. Gaps: GAP-003",
+            "role": "Product Owner",
+            "reason": "customer is TBD with OI-CUST-01.",
+            "score": 1,
+            "reasons": [],
+            "model": "rubric"
+          },
+          {
+            "id": "Q-PRV-01",
+            "text": "Can Data Retention Policy v3 be provided as a source for the retention schedule? Options seen: \"90 days\" in BRD; \"60 days\" in marketing brief. Gaps: GAP-001",
+            "role": "Privacy/Compliance Lead",
+            "reason": "BRD references it but the file was not supplied (M-01 / OI-RET-01).",
+            "score": 1,
+            "reasons": [],
+            "model": "rubric"
+          }
+        ]
+      },
+      "northwind-claims": {
+        "package": "northwind-claims",
+        "n": 4,
+        "good": 4,
+        "quality": 1.0,
+        "questions": [
+          {
+            "id": "Q-SEC-01",
+            "text": "What is the client risk_tier for Northwind claims (low / medium / high)? Options seen: none in sources. Gaps: GAP-002",
+            "role": "Security Lead",
+            "reason": "field is TBD with OI-RISK-01; sources do not state it.",
+            "score": 1,
+            "reasons": [],
+            "model": "rubric"
+          },
+          {
+            "id": "Q-ARC-01",
+            "text": "Which deployment_profile applies from the controlled vocabulary? Options seen: none in sources. Gaps: GAP-004",
+            "role": "Solution Architect",
+            "reason": "deployment_profile is TBD with OI-DEP-01.",
+            "score": 1,
+            "reasons": [],
+            "model": "rubric"
+          },
+          {
+            "id": "Q-BIZ-01",
+            "text": "What business unit name should appear as customer in the project manifest? Options seen: none in sources. Gaps: GAP-003",
+            "role": "Product Owner",
+            "reason": "customer is TBD with OI-CUST-01.",
+            "score": 1,
+            "reasons": [],
+            "model": "rubric"
+          },
+          {
+            "id": "Q-PRV-01",
+            "text": "Can Claims Retention Schedule v2 be provided as a source for retention? Options seen: \"7 years\" in BRD; \"5 years\" in compliance memo. Gaps: GAP-001",
+            "role": "Privacy/Compliance Lead",
+            "reason": "BRD references it but the file was not supplied (M-01 / OI-RET-01).",
+            "score": 1,
+            "reasons": [],
+            "model": "rubric"
+          }
+        ]
+      }
+    },
+    "use_judge": true
+  },
+  "skills": {
+    "f1": 1.0,
+    "pass": true,
+    "skills": {
+      "gr-explore-answers": {
+        "cases": 5,
+        "missing_predictions": 0,
+        "expected_claims": 5,
+        "got_claims": 5,
+        "tp": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gaps_f1": 1.0,
+        "closures_f1": 1.0,
+        "citation_recall": 1.0,
+        "pass": true
+      },
+      "gr-explore-documents": {
+        "cases": 5,
+        "missing_predictions": 0,
+        "expected_claims": 12,
+        "got_claims": 12,
+        "tp": 12,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gaps_f1": 1.0,
+        "closures_f1": 1.0,
+        "citation_recall": 1.0,
+        "pass": true
+      },
+      "gr-explore-references": {
+        "cases": 5,
+        "missing_predictions": 0,
+        "expected_claims": 9,
+        "got_claims": 9,
+        "tp": 9,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gaps_f1": 1.0,
+        "closures_f1": 1.0,
+        "citation_recall": 1.0,
+        "pass": true
+      }
+    }
+  }
+}

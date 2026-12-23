@@ -1,0 +1,37 @@
+# Minimal golden slice. Client-only values stay TBD with matching OI rows.
+# Do not invent customer, risk_tier, deployment_profile, KPI, or security-owner people.
+project_id: PRJ-NW-001
+name: Northwind Claims
+status: draft
+customer: TBD                                # client-only; OI-CUST-01
+product_ref: products/northwind-claims
+global_baseline_ref: global
+business_owner_role: Product Owner
+technical_owner_role: Solution Architect
+security_owner_role: Security Lead           # role only; person filling it is client-only OI-SEC-01
+data_owner_role: Data Owner / Steward
+delivery_owner_role: Delivery Lead
+risk_tier: TBD                               # client-only; OI-RISK-01
+deployment_profile: TBD                      # client-only; OI-DEP-01
+default_data_classification: confidential
+applicable_control_profiles:
+  - projects/nw-claims/00-governance/applicable-control-profile.md
+regulatory_applicability_ref: projects/nw-claims/00-governance/regulatory-applicability.md
+open_items_ref: projects/nw-claims/00-governance/open-items-register.md
+authoritative_systems:                       # client-only; TBD until Delivery Lead answers
+  backlog: TBD
+  source_code: TBD
+  test_evidence: TBD
+  service_management: TBD
+allowed_agent_actions: []
+approval_required_for:
+  - production-changes
+  - identity-changes
+  - data-access-escalation
+  - policy-exceptions
+  - external-communications
+  - financial-actions
+  - controlled-artifact-changes
+  - legal-compliance-regulatory-content
+last_approved_at: null
+next_review_due: null
