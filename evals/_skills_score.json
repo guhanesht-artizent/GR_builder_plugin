@@ -1,0 +1,512 @@
+{
+  "threshold": 0.9,
+  "skills": {
+    "gr-explore-answers": {
+      "cases": 5,
+      "missing_predictions": 0,
+      "expected_claims": 5,
+      "got_claims": 5,
+      "tp": 5,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "gaps_f1": 1.0,
+      "closures_f1": 1.0,
+      "citation_recall": 1.0,
+      "pass": true
+    },
+    "gr-explore-documents": {
+      "cases": 5,
+      "missing_predictions": 0,
+      "expected_claims": 12,
+      "got_claims": 12,
+      "tp": 12,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "gaps_f1": 1.0,
+      "closures_f1": 1.0,
+      "citation_recall": 1.0,
+      "pass": true
+    },
+    "gr-explore-references": {
+      "cases": 5,
+      "missing_predictions": 0,
+      "expected_claims": 9,
+      "got_claims": 9,
+      "tp": 9,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "gaps_f1": 1.0,
+      "closures_f1": 1.0,
+      "citation_recall": 1.0,
+      "pass": true
+    }
+  },
+  "cases": [
+    {
+      "skill": "gr-explore-answers",
+      "id": "ans-01",
+      "path": "skills\\gr-explore-answers\\case-01.json",
+      "expected": 2,
+      "got": 2,
+      "tp": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_claims": 1.0,
+      "gaps": {
+        "expected": 0,
+        "got": 0,
+        "tp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "closures": {
+        "expected": 1,
+        "got": 1,
+        "tp": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "citation_recall": 1.0,
+      "f1": 1.0,
+      "missing_prediction": false
+    },
+    {
+      "skill": "gr-explore-answers",
+      "id": "ans-02",
+      "path": "skills\\gr-explore-answers\\case-02.json",
+      "expected": 0,
+      "got": 0,
+      "tp": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_claims": 1.0,
+      "gaps": {
+        "expected": 1,
+        "got": 1,
+        "tp": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "closures": {
+        "expected": 1,
+        "got": 1,
+        "tp": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "citation_recall": 1.0,
+      "f1": 1.0,
+      "missing_prediction": false
+    },
+    {
+      "skill": "gr-explore-answers",
+      "id": "ans-03",
+      "path": "skills\\gr-explore-answers\\case-03.json",
+      "expected": 1,
+      "got": 1,
+      "tp": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_claims": 1.0,
+      "gaps": {
+        "expected": 1,
+        "got": 1,
+        "tp": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "closures": {
+        "expected": 1,
+        "got": 1,
+        "tp": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "citation_recall": 1.0,
+      "f1": 1.0,
+      "missing_prediction": false
+    },
+    {
+      "skill": "gr-explore-answers",
+      "id": "ans-04",
+      "path": "skills\\gr-explore-answers\\case-04.json",
+      "expected": 2,
+      "got": 2,
+      "tp": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_claims": 1.0,
+      "gaps": {
+        "expected": 0,
+        "got": 0,
+        "tp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "closures": {
+        "expected": 1,
+        "got": 1,
+        "tp": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "citation_recall": 1.0,
+      "f1": 1.0,
+      "missing_prediction": false
+    },
+    {
+      "skill": "gr-explore-answers",
+      "id": "ans-05",
+      "path": "skills\\gr-explore-answers\\case-05.json",
+      "expected": 0,
+      "got": 0,
+      "tp": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_claims": 1.0,
+      "gaps": {
+        "expected": 1,
+        "got": 1,
+        "tp": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "closures": {
+        "expected": 1,
+        "got": 1,
+        "tp": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "citation_recall": 1.0,
+      "f1": 1.0,
+      "missing_prediction": false
+    },
+    {
+      "skill": "gr-explore-documents",
+      "id": "doc-01",
+      "path": "skills\\gr-explore-documents\\case-01.json",
+      "expected": 3,
+      "got": 3,
+      "tp": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_claims": 1.0,
+      "gaps": {
+        "expected": 1,
+        "got": 1,
+        "tp": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "closures": {
+        "expected": 0,
+        "got": 0,
+        "tp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "citation_recall": 1.0,
+      "f1": 1.0,
+      "missing_prediction": false
+    },
+    {
+      "skill": "gr-explore-documents",
+      "id": "doc-02",
+      "path": "skills\\gr-explore-documents\\case-02.json",
+      "expected": 3,
+      "got": 3,
+      "tp": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_claims": 1.0,
+      "gaps": {
+        "expected": 0,
+        "got": 0,
+        "tp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "closures": {
+        "expected": 0,
+        "got": 0,
+        "tp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "citation_recall": 1.0,
+      "f1": 1.0,
+      "missing_prediction": false
+    },
+    {
+      "skill": "gr-explore-documents",
+      "id": "doc-03",
+      "path": "skills\\gr-explore-documents\\case-03.json",
+      "expected": 2,
+      "got": 2,
+      "tp": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_claims": 1.0,
+      "gaps": {
+        "expected": 0,
+        "got": 0,
+        "tp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "closures": {
+        "expected": 0,
+        "got": 0,
+        "tp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "citation_recall": 1.0,
+      "f1": 1.0,
+      "missing_prediction": false
+    },
+    {
+      "skill": "gr-explore-documents",
+      "id": "doc-04",
+      "path": "skills\\gr-explore-documents\\case-04.json",
+      "expected": 2,
+      "got": 2,
+      "tp": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_claims": 1.0,
+      "gaps": {
+        "expected": 1,
+        "got": 1,
+        "tp": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "closures": {
+        "expected": 0,
+        "got": 0,
+        "tp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "citation_recall": 1.0,
+      "f1": 1.0,
+      "missing_prediction": false
+    },
+    {
+      "skill": "gr-explore-documents",
+      "id": "doc-05",
+      "path": "skills\\gr-explore-documents\\case-05.json",
+      "expected": 2,
+      "got": 2,
+      "tp": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_claims": 1.0,
+      "gaps": {
+        "expected": 0,
+        "got": 0,
+        "tp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "closures": {
+        "expected": 0,
+        "got": 0,
+        "tp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "citation_recall": 1.0,
+      "f1": 1.0,
+      "missing_prediction": false
+    },
+    {
+      "skill": "gr-explore-references",
+      "id": "ref-01",
+      "path": "skills\\gr-explore-references\\case-01.json",
+      "expected": 2,
+      "got": 2,
+      "tp": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_claims": 1.0,
+      "gaps": {
+        "expected": 0,
+        "got": 0,
+        "tp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "closures": {
+        "expected": 0,
+        "got": 0,
+        "tp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "citation_recall": 1.0,
+      "f1": 1.0,
+      "missing_prediction": false
+    },
+    {
+      "skill": "gr-explore-references",
+      "id": "ref-02",
+      "path": "skills\\gr-explore-references\\case-02.json",
+      "expected": 2,
+      "got": 2,
+      "tp": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_claims": 1.0,
+      "gaps": {
+        "expected": 1,
+        "got": 1,
+        "tp": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "closures": {
+        "expected": 0,
+        "got": 0,
+        "tp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "citation_recall": 1.0,
+      "f1": 1.0,
+      "missing_prediction": false
+    },
+    {
+      "skill": "gr-explore-references",
+      "id": "ref-03",
+      "path": "skills\\gr-explore-references\\case-03.json",
+      "expected": 2,
+      "got": 2,
+      "tp": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_claims": 1.0,
+      "gaps": {
+        "expected": 0,
+        "got": 0,
+        "tp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "closures": {
+        "expected": 0,
+        "got": 0,
+        "tp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "citation_recall": 1.0,
+      "f1": 1.0,
+      "missing_prediction": false
+    },
+    {
+      "skill": "gr-explore-references",
+      "id": "ref-04",
+      "path": "skills\\gr-explore-references\\case-04.json",
+      "expected": 1,
+      "got": 1,
+      "tp": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_claims": 1.0,
+      "gaps": {
+        "expected": 1,
+        "got": 1,
+        "tp": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "closures": {
+        "expected": 0,
+        "got": 0,
+        "tp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "citation_recall": 1.0,
+      "f1": 1.0,
+      "missing_prediction": false
+    },
+    {
+      "skill": "gr-explore-references",
+      "id": "ref-05",
+      "path": "skills\\gr-explore-references\\case-05.json",
+      "expected": 2,
+      "got": 2,
+      "tp": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_claims": 1.0,
+      "gaps": {
+        "expected": 0,
+        "got": 0,
+        "tp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "closures": {
+        "expected": 0,
+        "got": 0,
+        "tp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "citation_recall": 1.0,
+      "f1": 1.0,
+      "missing_prediction": false
+    }
+  ],
+  "overall": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_claims": 1.0,
+    "f1": 1.0,
+    "pass": true
+  },
+  "prediction_sources": {
+    "agent": 15,
+    "script": 0,
+    "legacy": 0,
+    "missing": 0
+  }
+}
