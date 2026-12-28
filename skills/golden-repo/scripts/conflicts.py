@@ -25,7 +25,29 @@ ID_TOKEN_RE = re.compile(
     r"[-_][A-Z0-9]+(?:[-_][A-Z0-9]+)*\b",
     re.I,
 )
+# Any upper-case ticket/row id (AC-45, DC-29, R-02, APIAHJ-T14-R003), issue refs (C#1738, PWA#1065),
+# dates and clock times: their digits are not quantities.
+GENERIC_ID_RE = re.compile(r"\b[A-Z][A-Z0-9]{0,15}(?:-[A-Z0-9]+)*-\d+[A-Z0-9-]*\b|\b[A-Z][A-Za-z]*#\d+\b")
+DATE_RE = re.compile(
+    r"\b\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2})?)?\b|\b\d{1,2}:\d{2}\b|"
+    r"\b\d{1,2}(?:st|nd|rd|th)?\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b(?:\s+\d{4})?|"
+    r"\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+\d{1,2}(?:,\s*\d{4})?\b|"
+    r"\b(?:19|20)\d{2}\b|\b(?:week|wk|sprint|phase|wave|v)\s*\d+(?:\.\d+)*\b",
+    re.I,
+)
 NUMBER_RE = re.compile(r"\b(\d{1,4})\b")
+# number immediately followed (up to two words) by its unit: "5 days", "20 business days", "30%"
+QUANTITY_RE = re.compile(
+    r"\b(\d{1,4}(?:\.\d+)?)-?\s*(?:[a-z-]+\s+){0,2}?(days?|epics?|minutes?|hours?|percent|%|ms|seconds?|"
+    r"personas?|waves?|cores?|layers?|stories|story|weeks?|months?|users?|hotfix(?:es)?|bugs?)\b",
+    re.I,
+)
+LABEL_RE = re.compile(r"\b([a-z]+::[a-z][\w-]*)|\blabel(?:led|ed)?\s+(?:as\s+)?['\"‘“]([^'\"’”]{2,40})['\"’”]|"
+                      r"\bwith\s+an?\s+['\"‘“]([^'\"’”]{2,40})['\"’”]\s+label", re.I)
+DEFINITION_RE = re.compile(
+    r"(?:^|[.;:]\s+|['\"‘“])([A-Za-z][A-Za-z ]{2,30}?)['\"’”]?\s+(?:metric\s+)?"
+    r"(?:=|is defined as|is calculated as|is measured as|metric is|is the (?:share|number|count|ratio|percentage) of)\s+([^;]{8,})",
+)
 UNIT_RE = re.compile(
     r"\b(days?|epics?|exists|extend|build|minutes?|hours?|percent|%|ms|seconds?|"
     r"personas?|waves?|cores?|layers?|stories|story)\b",
@@ -70,7 +92,69 @@ def write_jsonl(path: Path, rows: list[dict]) -> None:
 
 
 def strip_ids(text: str) -> str:
-    return ID_TOKEN_RE.sub(" ", text)
+    return DATE_RE.sub(" ", GENERIC_ID_RE.sub(" ", ID_TOKEN_RE.sub(" ", text)))
+
+
+def quantities(text: str) -> dict[str, set[str]]:
+    """unit -> numbers attached to it (ids and dates removed first)."""
+    out: dict[str, set[str]] = {}
+    for m in QUANTITY_RE.finditer(strip_ids(text)):
+        u = m.group(2).lower().rstrip("s").replace("percent", "%")
+        out.setdefault(u, set()).add(m.group(1))
+    return out
+
+
+def labels(text: str) -> set[str]:
+    out = set()
+    for m in LABEL_RE.finditer(text):
+        raw = next(g for g in m.groups() if g)
+        core = re.sub(r"[^a-z0-9]", "", raw.lower())
+        core = core[4:] if core.startswith("type") and len(core) > 4 else core
+        out.add(core)
+    return out
+
+
+SUBJECT_LABEL_RES = [
+    # hotfix (label "type::bugfix-regression")
+    re.compile(r"\b([A-Za-z]+)\s*\(\s*label\s+['\"‘“]([^'\"’”]{2,40})['\"’”]\s*\)", re.I),
+    # 'hotfix' is the count of stories having label "type::hotfix" / Metric "Hotfix" is the count of Stories with label ...
+    re.compile(r"['\"‘“]([A-Za-z]+)['\"’”]\s+is\s+the\s+(?:count|number)\s+of\s+\w+\s+(?:having|with)\s+(?:the\s+)?label\s+"
+               r"['\"‘“]([^'\"’”]{2,40})['\"’”]", re.I),
+    # hotfixes are ... labelled 'type hotfix'
+    re.compile(r"\b([A-Za-z]+?)(?:es|s)?\s+are\s+(?:[a-z ]{0,40}?\s)?label(?:l)?ed\s+['\"‘“]([^'\"’”]{2,40})['\"’”]", re.I),
+]
+
+
+GENERIC_SUBJECTS = {"story", "stori", "issue", "item", "ticket", "task", "record", "row", "closed", "open", "all", "with"}
+
+
+def _label_core(raw: str) -> str:
+    core = re.sub(r"[^a-z0-9]", "", raw.lower())
+    return core[4:] if core.startswith("type") and len(core) > 4 else core
+
+
+def subject_labels(text: str) -> dict[str, set[str]]:
+    """subject word (singular, lower) -> label cores the claim gives it."""
+    out: dict[str, set[str]] = {}
+    for rx in SUBJECT_LABEL_RES:
+        for m in rx.finditer(text):
+            subj = m.group(1).lower()
+            subj = re.sub(r"(es|s)$", "", subj) if len(subj) > 4 and subj not in ("status",) else subj
+            if subj in GENERIC_SUBJECTS:
+                continue
+            out.setdefault(subj, set()).add(_label_core(m.group(2)))
+    return out
+
+
+def definitions(text: str) -> dict[str, set[str]]:
+    """defined term -> tokens of its definition."""
+    out = {}
+    for m in DEFINITION_RE.finditer(text):
+        term = m.group(1).strip().lower().split()[-1]
+        if term in STOP or len(term) < 4:
+            continue
+        out[term] = tokens(m.group(2)) - {term}
+    return out
 
 
 def tokens(text: str) -> set[str]:
@@ -107,13 +191,30 @@ def pair_conflict(a: dict, b: dict, *, min_overlap: int = 3) -> dict | None:
 
     reasons: list[str] = []
 
-    na, nb = numbers(ta), numbers(tb)
-    ua, ub = units(ta), units(tb)
-    shared_units = ua & ub
-    # Number mismatch only when same unit vocabulary and clear disagreeing counts
-    if len(overlap) >= min_overlap and shared_units and na and nb and na != nb:
-        if not na.issubset(nb) and not nb.issubset(na):
-            reasons.append("number-mismatch")
+    # Number mismatch only when the same unit carries disagreeing numbers in both claims
+    qa, qb = quantities(ta), quantities(tb)
+    if len(overlap) >= min_overlap:
+        for u in qa.keys() & qb.keys():
+            if qa[u] and qb[u] and not (qa[u] <= qb[u] or qb[u] <= qa[u]):
+                reasons.append("number-mismatch")
+                break
+
+    # Definition clash: same label family named two ways (type::bugfix vs 'bug fix-regression'),
+    # or the same term defined with different formulas (capacity = ... vs capacity is defect density ...)
+    sla, slb = subject_labels(ta), subject_labels(tb)
+    for subj in sla.keys() & slb.keys():
+        if not (sla[subj] & slb[subj]):
+            reasons.append("definition-clash")
+            break
+    src_a = {str(c).split("@")[0].split(":")[0] for c in a.get("citations") or []}
+    src_b = {str(c).split("@")[0].split(":")[0] for c in b.get("citations") or []}
+    if "definition-clash" not in reasons and src_a and src_b and not (src_a & src_b):
+        da, db = definitions(ta), definitions(tb)
+        for term in da.keys() & db.keys():
+            x, y = da[term], db[term]
+            if x and y and len(x & y) / len(x | y) < 0.2:
+                reasons.append("definition-clash")
+                break
 
     out_a, in_a = bool(SCOPE_OUT.search(ta)), bool(SCOPE_IN.search(ta))
     out_b, in_b = bool(SCOPE_OUT.search(tb)), bool(SCOPE_IN.search(tb))
