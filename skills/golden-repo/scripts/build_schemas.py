@@ -264,6 +264,11 @@ gap = schema("gap", "ledger/gaps.jsonl record", obj(
         "seen_in_sources": {"type": "array", "items": {"type": "string", "pattern": ID["SRC"]}},
         "open_item": {"type": "string", "pattern": ID["OI"]},
         "question": {"type": "string", "pattern": ID["Q"]},
+        "party": {"enum": ["client", "delivery", "internal"]},
+        "subject": {"enum": ["product", "engagement"]},
+        "route": {"enum": ["questionnaire", "delivery-actions", "raid"]},
+        "group": {"type": "string", "pattern": r"^GRP-\d{3,}$"},
+        "answered_by": {"type": "array", "items": {"type": "string", "pattern": ID["CLM"]}},
     }, additional=False))
 
 open_item = schema("open-item", "Open-items register row (00-governance/open-items-register.md)", obj(

@@ -11,6 +11,7 @@ Rules (each gap names a field, the role to ask, a priority, and the sources it w
   C  an artifact's `sources:` names a repo-relative file that does not exist ("referenced but not provided")
   D  open-decisions log row with Status Open
   E  decision record whose decision_status starts with "Open"
+  G  a need every build agent has (target repo, coding standards, MR rules, test tooling...) that no claim covers
   F  gap returned by a document explorer (`ledger/explorer/*.json`, contract in gr-explore-documents);
      malformed entries are skipped and counted, never guessed at
 
@@ -29,6 +30,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import grlib  # noqa: E402
 import trace  # noqa: E402
+import gap_triage  # noqa: E402
 
 OI_RE = re.compile(r"\bOI-\d+\b")
 SRC_RE = re.compile(r"^(SRC-\d{3,})")
@@ -85,7 +87,10 @@ def _manifest_tbd(project: Path) -> list[dict]:
 
 
 def _stub_gaps(repo: Path, project: Path) -> list[dict]:
+    """Stub files. A stub that stands for a client-only field asks the client; any other stub is an empty
+    template page the builder fills from sources, so with a gr-profile.yaml it goes to the delivery team."""
     out = []
+    template_party = gap_triage.load_profile(repo)["template_stubs"]
     for f in grlib.walk_files(project):
         if f.suffix != ".md" or "source-documents" in f.parts or f.name.upper() == "README.MD":
             continue
@@ -103,7 +108,9 @@ def _stub_gaps(repo: Path, project: Path) -> list[dict]:
         out.append({"field": field, "ask_role": fm.data.get("owner_role", "Golden Repo Steward"),
                     "priority": _priority_for(STUB_CONCEPTS.get(f.stem, "")) if f.stem in STUB_CONCEPTS else "M",
                     "open_items": ois,
-                    "seen_in": grlib.posix(f.relative_to(repo))})
+                    "seen_in": grlib.posix(f.relative_to(repo)),
+                    **({} if f.stem in STUB_CONCEPTS or template_party == "client"
+                       else {"party": template_party, "subject": "product"})})
     return out
 
 
@@ -204,9 +211,13 @@ def explorer_gaps(repo: Path, project: Path) -> tuple[list[dict], int]:
                 oi = g["open_item"].strip()
                 if oi not in ois:
                     ois.insert(0, oi)
-            out.append({"field": g["field"], "ask_role": g["ask_role"], "priority": g["priority"],
-                        "open_items": ois,
-                        "seen_in": cites[0] if cites else grlib.posix(f.relative_to(repo)), "why": why})
+            rec = {"field": g["field"], "ask_role": g["ask_role"], "priority": g["priority"],
+                   "open_items": ois, "_citations": cites,
+                   "seen_in": cites[0] if cites else grlib.posix(f.relative_to(repo)), "why": why}
+            for k in ("party", "subject"):
+                if isinstance(g.get(k), str):
+                    rec[k] = g[k]
+            out.append(rec)
     return out, skipped
 
 
@@ -223,6 +234,7 @@ def find_gaps(repo: Path, project: Path) -> list[dict]:
     ex, _ = explorer_gaps(repo, project)
     for g in ex:
         raw.append({**g, "seen_in": g["seen_in"]})
+    raw += gap_triage.consumer_need_gaps(repo)
     merged: dict[str, dict] = {}  # one gap per field
     for g in raw:
         srcs = _src_ids(g.get("seen_in", ""))
@@ -233,6 +245,7 @@ def find_gaps(repo: Path, project: Path) -> list[dict]:
             for oi in g["open_items"]:
                 if oi not in merged[g["field"]]["open_items"]:
                     merged[g["field"]]["open_items"].append(oi)
+            merged[g["field"]]["_citations"] += [c for c in g.get("_citations") or [] if c not in merged[g["field"]]["_citations"]]
             continue
         merged[g["field"]] = {
             "id": "",
@@ -244,8 +257,15 @@ def find_gaps(repo: Path, project: Path) -> list[dict]:
             "open_items": list(g["open_items"]),
             "question": None,
             "_project": project.name,
+            "_citations": list(g.get("_citations") or []),
+            **{k: g[k] for k in ("party", "subject") if k in g},
         }
-    return list(merged.values())
+    out = list(merged.values())
+    profile = gap_triage.load_profile(repo)
+    out = gap_triage.apply_regulated(out, profile)
+    out = gap_triage.drop_superseded(out, gap_triage.superseded_sources(repo))
+    gap_triage.triage(repo, out)
+    return out
 
 
 def _existing_oi_by_field(project: Path) -> dict[str, str]:
@@ -304,6 +324,11 @@ def to_schema_record(g: dict) -> dict | None:
     q = g.get("question")
     if isinstance(q, str) and q.strip():
         rec["question"] = q.strip()
+    for k in ("party", "subject", "route", "group"):
+        if g.get(k):
+            rec[k] = g[k]
+    if g.get("answered_by"):
+        rec["answered_by"] = list(g["answered_by"])
     return rec
 
 
