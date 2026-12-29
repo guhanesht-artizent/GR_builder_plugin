@@ -53,6 +53,15 @@ def place(claim: dict, structure: dict, vars: dict[str, str | None]) -> tuple[st
                     else str(c).split(":", 1)[-1].split("#")[0].rsplit("/", 1)[-1] + " " + str(c).split("#", 1)[1]
                     for c in claim.get("citations") or [])
     cw = _words(claim.get("text", "") + " " + cite)
+    # a claim that names a module belongs on a module page; one that names none, on a page without {module}
+    modules = list((structure.get("repeat") or {}).get("module") or [])
+    named = _module_for(claim.get("text", "") + " " + cite, modules) if modules else None
+    with_mod = [ne for ne in cands if "{module}" in " ".join(ne[1].get("paths") or [])]
+    without = [ne for ne in cands if ne not in with_mod]
+    if named and with_mod:
+        cands = with_mod
+    elif not named and without:
+        cands = without
     scored = sorted(cands, key=lambda ne: (-len(cw & _words(" ".join(ne[1].get("paths") or []) + " "
                                                             + str(ne[1].get("purpose_text", "")))), ne[0]))
     name, entry = scored[0]
