@@ -21,6 +21,7 @@ mention in the file). No model calls. Stdlib + PyYAML only.
 from __future__ import annotations
 
 import argparse
+import fnmatch
 import json
 import re
 import sys
@@ -90,6 +91,9 @@ def _stub_gaps(repo: Path, project: Path) -> list[dict]:
     template page the builder fills from sources, so with a gr-profile.yaml it goes to the delivery team."""
     out = []
     template_party = gap_triage.load_profile(repo)["template_stubs"]
+    # create: on-content -> only required pages may stand empty; anything else is not a gap until content arrives
+    lazy = grlib.load_structure(repo).get("create", "stub") == "on-content"
+    required = grlib.required_patterns(repo) or [] if lazy else []
     for f in grlib.walk_files(project):
         if f.suffix != ".md" or "source-documents" in f.parts or f.name.upper() == "README.MD":
             continue
@@ -100,6 +104,8 @@ def _stub_gaps(repo: Path, project: Path) -> list[dict]:
         if not isinstance(fm.data, dict):
             continue
         if not grlib.is_stub(fm):
+            continue
+        if lazy and not any(fnmatch.fnmatch(grlib.posix(f.relative_to(repo)), p) for p in required):
             continue
         field = STUB_CONCEPTS.get(f.stem) or grlib.posix(f.relative_to(project))
         # the banner names its own open item ("Awaiting source (OI-024)."); other OI mentions are not its gap

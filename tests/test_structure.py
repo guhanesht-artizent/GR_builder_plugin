@@ -111,3 +111,58 @@ def test_custom_structure_validation(tmp_path):
     assert ("unknown-id-prefix", "business/business-rule-ahj.md", "warn") in found
     (root / "README.md").write_text("# GR\n", encoding="utf-8")
     assert not any(s == "block" for _, _, s in _v1(root))
+
+
+LAZY = """id: lazy
+create: on-content
+required: [overview, charter]
+front_matter: optional
+content_roots: [README.md, business, projects]
+control:
+  open_items: ".gr/{project}/open-items-register.md"
+  source_documents: ".gr/{project}/source-documents"
+  product_source_documents: ".gr/products/{product}/source-documents"
+  archive: ".gr/{project}/archive"
+  evidence_index: {path: ".gr/{project}/evidence-index.md", heading: "1. Source documents → golden-repo artifacts"}
+  product_evidence_index: {path: ".gr/products/{product}/evidence.md", heading: Source documents}
+slots:
+  overview: {paths: [README.md]}
+  charter: {paths: ["projects/{project}/00-governance/project-charter.md"]}
+  business-rules: {paths: ["business/business-rule-*.md"]}
+"""
+
+
+def _scaffold(tmp_path, structure=None):
+    import scaffold
+    dest = tmp_path / "gr"
+    res = scaffold.scaffold(dest, "GR-T-001", "T", "2026.1",
+                            [scaffold.Product("PROD-T-001", "prod", "Prod")],
+                            [scaffold.Project("PRJ-T-001", "p1", "P1", "prod")], structure)
+    return dest, res
+
+
+def test_on_content_scaffold_keeps_only_required_and_control(tmp_path):
+    s = tmp_path / "structure.yaml"
+    s.write_text(LAZY, encoding="utf-8")
+    full, rfull = _scaffold(tmp_path / "a")
+    lazy, rlazy = _scaffold(tmp_path / "b", s)
+    grlib._structure_cache.clear()
+    assert rlazy["files"] < rfull["files"] / 3
+    assert (lazy / ".gr" / "structure.yaml").is_file()
+    reg = grlib.open_items_file(lazy, "p1")
+    assert reg == lazy / ".gr/p1/open-items-register.md" and reg.is_file()
+    assert len(grlib.read_open_items(lazy)) == len(grlib.read_open_items(full))
+    assert (lazy / "projects/p1/00-governance/project-charter.md").is_file()
+    assert not (lazy / "projects/p1/01-business-product/personas.md").exists()
+    assert not (lazy / "global").exists()
+    assert (lazy / "projects/p1/project-manifest.yaml").is_file()
+    import gaps
+    stub_fields = {g["field"] for g in gaps.find_gaps(lazy, lazy / "projects" / "p1") if "/" in g["field"]}
+    assert stub_fields <= {"00-governance/project-charter.md"}
+
+
+def test_standard_scaffold_unchanged_by_structure_option(tmp_path):
+    import scaffold
+    assert scaffold.resolve_structure(None) is None and scaffold.resolve_structure("standard") is None
+    with pytest.raises(ValueError):
+        scaffold.resolve_structure("no-such-structure")
