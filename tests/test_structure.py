@@ -194,3 +194,70 @@ def test_regulated_true_keeps_every_compliance_field(tmp_path):
     fields = {oi["field"] for oi in res["open_items"]}
     assert {"retention", "risk-appetite", "security-baseline"} <= fields
     assert not any(f.startswith("compliance-applicability") for f in fields)
+
+
+README_V06 = """# GR
+
+## Organization
+
+| File | Use for |
+|---|---|
+| `business/{module}.md` | What each page is |
+| `architecture/api-{module}.md` | Endpoints |
+
+## Identifier scheme
+
+| Type | Meaning |
+|---|---|
+| `FEAT` | Feature |
+| `GAP` | Open question |
+"""
+
+
+def _client_docs(root):
+    (root / "business").mkdir(parents=True)
+    (root / "architecture").mkdir()
+    (root / "data").mkdir()
+    (root / "README.md").write_text(README_V06, encoding="utf-8")
+    for m in ("ahj", "service-provider"):
+        (root / "business" / f"{m}.md").write_text("# x\n\n| ID | F |\n|---|---|\n| FEAT-1 | a |\n", encoding="utf-8")
+        (root / "architecture" / f"api-{m}.md").write_text("# api\n", encoding="utf-8")
+        (root / "data" / f"data-dictionary-{m}.md").write_text("# dd\n", encoding="utf-8")
+    return root
+
+
+def test_infer_reads_readme_patterns_modules_and_ids(tmp_path):
+    import structure_infer
+    src = _client_docs(tmp_path / "docs")
+    st, notes = structure_infer.infer(src, "client-v1")
+    assert st["repeat"]["module"] == ["ahj", "service-provider"]
+    paths = {e["paths"][0] for e in st["slots"].values()}
+    assert {"business/{module}.md", "architecture/api-{module}.md", "data/data-dictionary-{module}.md", "README.md"} == paths
+    assert st["id_scheme"] == {"FEAT": "Feature", "GAP": "Open question"}
+    assert st["front_matter"] == "optional"
+    assert any("data/data-dictionary-{module}.md" in n for n in notes)  # tree guess flagged for review
+    assert not any("business/{module}.md" in n for n in notes)          # README-declared, no review needed
+
+
+def test_inferred_structure_validates_the_client_docs(tmp_path):
+    import structure_infer
+    from validators import v1_structure as v
+    from validators.common import Ctx
+    src = _client_docs(tmp_path / "docs")
+    st, _ = structure_infer.infer(src, "client-v1")
+    (src / ".gr").mkdir()
+    (src / ".gr" / "structure.yaml").write_text(grlib.dump_yaml(st), encoding="utf-8")
+    ctx = Ctx(src, offline=True)
+    assert v.check_tree(ctx) + v.check_schemas(ctx) + v.check_id_scheme(ctx) == []
+
+
+def test_extends_and_drop_slots(tmp_path):
+    (tmp_path / ".gr").mkdir()
+    (tmp_path / ".gr" / "structure.yaml").write_text(
+        "id: mine\nextends: lean\ndrop_slots: [test-strategy, nfrs]\n"
+        "slots:\n  runbook: {paths: ['projects/{project}/07-release-operations/runbook.md']}\n", encoding="utf-8")
+    st = grlib.load_structure(tmp_path)
+    assert st["id"] == "mine" and st["create"] == "on-content"
+    assert "runbook" in st["slots"] and "nfrs" not in st["slots"] and "glossary" in st["slots"]
+    assert "test-strategy" not in st["required"] and "glossary" in st["required"]
+    assert grlib.open_items_file(tmp_path, "p1").as_posix().endswith("projects/p1/00-governance/open-items-register.md")

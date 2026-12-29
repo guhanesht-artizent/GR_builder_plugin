@@ -290,14 +290,43 @@ def structure_file(root: Path) -> Path:
     return STRUCTURES / "standard" / "structure.yaml"
 
 
+def read_structure(f: Path, _seen: tuple = ()) -> dict:
+    """A structure file with `extends:` resolved.
+
+    extends: <packaged id>      start from that structure
+    drop_slots: [name, ...]     remove inherited slots
+    control / slots             merged key by key over the base (a slot given here replaces the base's)
+    other keys                  replace the base's value
+    """
+    data = load_yaml(f.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError(f"{f}: a structure must be a mapping")
+    base_id = data.get("extends")
+    if base_id:
+        base_file = STRUCTURES / str(base_id) / "structure.yaml"
+        if not base_file.is_file() or str(base_id) in _seen:
+            raise ValueError(f"{f}: cannot extend {base_id!r}")
+        base = read_structure(base_file, _seen + (str(base_id),))
+        merged = {**base, **{k: v for k, v in data.items() if k not in ("control", "slots", "drop_slots", "extends")}}
+        merged["control"] = {**(base.get("control") or {}), **(data.get("control") or {})}
+        slots = {**(base.get("slots") or {}), **(data.get("slots") or {})}
+        for name in data.get("drop_slots") or []:
+            slots.pop(name, None)
+        merged["slots"] = slots
+        if isinstance(merged.get("required"), list):
+            merged["required"] = [n for n in merged["required"] if n in slots or n in merged["control"]]
+        merged["id"] = data.get("id", base.get("id"))
+        data = merged
+    if not isinstance(data.get("control"), dict):
+        raise ValueError(f"{f}: a structure needs a `control:` mapping")
+    return data
+
+
 def load_structure(root: Path) -> dict:
     f = structure_file(Path(root))
-    key = str(f.resolve())
+    key = f"{f.resolve()}:{f.stat().st_mtime_ns}"
     if key not in _structure_cache:
-        data = load_yaml(f.read_text(encoding="utf-8"))
-        if not isinstance(data, dict) or not isinstance(data.get("control"), dict):
-            raise ValueError(f"{f}: a structure needs a `control:` mapping")
-        _structure_cache[key] = data
+        _structure_cache[key] = read_structure(f)
     return _structure_cache[key]
 
 
