@@ -43,7 +43,6 @@ STUB_CONCEPTS = {
     "security-control-baseline": "security-baseline",
     "policy-index": "policy-index",
 }
-REGISTER_REL = "00-governance/open-items-register.md"
 
 
 def _priority_for(field: str) -> str:
@@ -270,7 +269,7 @@ def find_gaps(repo: Path, project: Path) -> list[dict]:
 
 def _existing_oi_by_field(project: Path) -> dict[str, str]:
     """Map gap field → OI id already present in the register (from prior Gap GAP-N: field rows)."""
-    reg = project / REGISTER_REL
+    reg = grlib.open_items_file(project.parent.parent, project.name)
     out: dict[str, str] = {}
     text, _ = grlib.read_text(reg)
     if not text:
@@ -289,7 +288,7 @@ def _existing_oi_by_field(project: Path) -> dict[str, str]:
 
 def register_open_items(repo: Path, project: Path, gaps: list[dict]) -> int:
     """Give every gap without an open item a new OI row. Reuses existing OI for the same field."""
-    reg = project / REGISTER_REL
+    reg = grlib.open_items_file(repo, project.name)
     if not reg.is_file():
         raise ValueError(f"no open-items register at {grlib.posix(reg.relative_to(repo))}")
     existing = _existing_oi_by_field(project)

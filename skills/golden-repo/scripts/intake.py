@@ -39,7 +39,7 @@ def _supersede(repo: Path, entries: list[dict], old_id: str, new_id: str) -> str
     if old.get("superseded_by"):
         return f"{old_id} is already superseded by {old['superseded_by']}"
     src = repo / old["stored_at"]
-    adir = grlib.archive_dir(src.parent)
+    adir = grlib.archive_dir(src.parent, repo)
     adir.mkdir(parents=True, exist_ok=True)
     dst = adir / src.name
     if dst.exists():

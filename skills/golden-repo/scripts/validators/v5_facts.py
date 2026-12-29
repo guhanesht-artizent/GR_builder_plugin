@@ -17,17 +17,7 @@ BANNER_RE = re.compile(r"^>\s*\*\*Awaiting source\.\*\*")
 LEGAL_RE = re.compile(r"(?is)\b(reviewed|review)\b.{0,120}\blegal\b|\blegal\b.{0,120}\b(reviewed|review)\b")
 REG_TYPES = {"regulatory-matrix", "regulatory-assessment"}
 
-# client-only fields that live in whole artifacts (a stub must stay a stub and have an OI)
-FIELD_FILES = {
-    "risk-appetite": ["global/01-company/risk-appetite.md"],
-    "policy-index": ["global/01-company/policy-index.md"],
-    "security-baseline": ["global/04-security-privacy-regulatory/security-control-baseline.md"],
-    "retention": ["global/00-control-plane/retention-and-disposal.md"],
-    "regulatory-scope": ["global/04-security-privacy-regulatory/regulatory-applicability-matrix.md",
-                         "projects/*/00-governance/regulatory-applicability.md"],
-    "role-owners": ["projects/*/00-governance/responsibility-model.md"],
-    "kpi-targets": ["projects/*/01-business-product/business-case-and-outcomes.md"],
-}
+# client-only fields that live in whole artifacts: the structure's slots with `fact:` (grlib.fact_patterns)
 MANIFEST_FIELDS = {  # field id prefix -> keys checked
     "project-manifest": ["customer", "risk_tier", "deployment_profile", "authoritative_systems"],
     "product-manifest": ["approved_deployment_profiles"],
@@ -177,7 +167,7 @@ def check_client_files(ctx: Ctx) -> list[Finding]:
     by_rel = {m.rel: m for m in ctx.artifact_md}
     for f in grlib.load_client_only():
         field = f["field"]
-        pats = FIELD_FILES.get(field)
+        pats = grlib.fact_patterns(ctx.root, field)
         if not pats:
             continue
         rels: list[str] = []

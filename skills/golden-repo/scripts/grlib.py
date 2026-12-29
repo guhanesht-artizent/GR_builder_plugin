@@ -17,6 +17,7 @@ SKILL = Path(__file__).resolve().parent.parent
 SCHEMAS = SKILL / "schemas"
 TEMPLATES = SKILL / "templates"
 REFERENCES = SKILL / "references"
+STRUCTURES = SKILL / "structures"
 
 REGISTER = "sources.yaml"
 SKIP_DIRS = {".git", ".vscode", ".venv", "node_modules", "__pycache__"}
@@ -270,33 +271,139 @@ def product_dirs(root: Path) -> list[Path]:
     return sorted(d for d in base.iterdir() if d.is_dir()) if base.is_dir() else []
 
 
+# --------------------------------------------------------------------------- structure (slots)
+
+_structure_cache: dict[str, dict] = {}
+
+
+def structure_file(root: Path) -> Path:
+    """The structure a GR uses: .gr/structure.yaml, else gr-profile.yaml `structure:`, else standard."""
+    own = root / ".gr" / "structure.yaml"
+    if own.is_file():
+        return own
+    prof = root / "gr-profile.yaml"
+    if prof.is_file():
+        data = load_yaml(prof.read_text(encoding="utf-8"))
+        sid = data.get("structure") if isinstance(data, dict) else None
+        if isinstance(sid, str) and (STRUCTURES / sid / "structure.yaml").is_file():
+            return STRUCTURES / sid / "structure.yaml"
+    return STRUCTURES / "standard" / "structure.yaml"
+
+
+def load_structure(root: Path) -> dict:
+    f = structure_file(Path(root))
+    key = str(f.resolve())
+    if key not in _structure_cache:
+        data = load_yaml(f.read_text(encoding="utf-8"))
+        if not isinstance(data, dict) or not isinstance(data.get("control"), dict):
+            raise ValueError(f"{f}: a structure needs a `control:` mapping")
+        _structure_cache[key] = data
+    return _structure_cache[key]
+
+
+def _entry(root: Path, name: str) -> dict:
+    st = load_structure(root)
+    raw = st["control"].get(name)
+    if raw is None:
+        raw = (st.get("slots") or {}).get(name)
+    if raw is None:
+        return {}
+    if isinstance(raw, str):
+        return {"paths": [raw]}
+    out = dict(raw)
+    if "path" in out:
+        out["paths"] = [out.pop("path")]
+    return out
+
+
+def slot_info(root: Path, name: str) -> dict:
+    """The slot's entry ({paths, heading, fact, purpose, ...}); {} when the structure has no such slot."""
+    return _entry(root, name)
+
+
+def slot_patterns(root: Path, name: str, **vars: str | None) -> list[str]:
+    """Repo-relative path patterns for a slot; a missing variable becomes `*`."""
+    out = []
+    for p in _entry(root, name).get("paths") or []:
+        out.append(re.sub(r"\{(\w+)\}", lambda m: vars.get(m.group(1)) or "*", p))
+    return out
+
+
+def slot_paths(root: Path, name: str, **vars: str | None) -> list[Path]:
+    """Paths of a slot. Patterns with `*` are globbed (existing paths only); others are returned as is."""
+    out: list[Path] = []
+    for pat in slot_patterns(root, name, **vars):
+        if "*" in pat:
+            out += sorted(root.glob(pat))
+        else:
+            out.append(root / pat)
+    return out
+
+
+def fact_patterns(root: Path, field: str, **vars: str | None) -> list[str]:
+    """Path patterns of every slot that holds the client-only fact `field`."""
+    slots = load_structure(root).get("slots") or {}
+    return [p for name, e in slots.items() if isinstance(e, dict) and e.get("fact") == field
+            for p in slot_patterns(root, name, **vars)]
+
+
+def slot_path(root: Path, name: str, **vars: str | None) -> Path:
+    """The single path of a slot with all variables given (control slots)."""
+    paths = [p for p in slot_patterns(root, name, **vars)]
+    if len(paths) != 1 or "*" in paths[0]:
+        raise ValueError(f"slot {name!r} does not resolve to one path with {vars}")
+    return root / paths[0]
+
+
 def source_dir(root: Path, project: str | None = None, product: str | None = None) -> Path:
     if project and product:
         raise ValueError("give --project or --product, not both")
     if product:
-        return root / "products" / product / "evidence" / "source-documents"
+        return slot_path(root, "product_source_documents", product=product)
     projects = project_dirs(root)
     if project is None:
         if len(projects) != 1:
             raise ValueError(f"{len(projects)} projects in repo: say which with --project (or use --product)")
         project = projects[0].name
-    return root / "projects" / project / "08-evidence-decisions" / "source-documents"
+    return slot_path(root, "source_documents", project=project)
 
 
-def archive_dir(sdir: Path) -> Path:
-    """Where superseded originals go: project 09-archive, or <source-documents>/archive for products."""
-    parts = sdir.parts
-    if "projects" in parts and sdir.name == "source-documents":
-        return sdir.parent.parent / "09-archive" / "source-documents"
+def _owner_of(root: Path | None, sdir: Path) -> tuple[Path, str, str] | None:
+    """(root, 'project'|'product', slug) for a source-documents dir, found via the structure's control slots."""
+    for base in [root] if root else list(sdir.parents):
+        for slot, var in (("source_documents", "project"), ("product_source_documents", "product")):
+            try:
+                pats = slot_patterns(base, slot)
+            except (OSError, ValueError):
+                continue
+            for pat in pats:
+                rx = "^" + re.escape(pat).replace(r"\*", "([^/]+)") + "$"
+                try:
+                    rel = sdir.relative_to(base).as_posix()
+                except ValueError:
+                    continue
+                m = re.match(rx, rel)
+                if m:
+                    return base, var, m.group(1)
+    return None
+
+
+def archive_dir(sdir: Path, root: Path | None = None) -> Path:
+    """Where superseded originals go: the project's archive slot, or <source-documents>/archive for products."""
+    own = _owner_of(root, sdir)
+    if own and own[1] == "project":
+        return slot_path(own[0], "archive", project=own[2])
     return sdir / "archive"
 
 
 def index_file_for(root: Path, sdir: Path) -> tuple[Path, str]:
     """(file, heading) of the evidence index that lists originals stored in sdir."""
-    rel = sdir.relative_to(root).parts
-    if rel[0] == "products":
-        return root / "products" / rel[1] / "evidence" / "README.md", "Source documents"
-    return root / "projects" / rel[1] / "08-evidence-decisions" / "evidence-index.md", "1. Source documents → golden-repo artifacts"
+    own = _owner_of(root, sdir)
+    if own is None:
+        raise ValueError(f"{sdir} is not a source-documents folder of this structure")
+    slot = "product_evidence_index" if own[1] == "product" else "evidence_index"
+    info = slot_info(root, slot)
+    return slot_path(root, slot, **{own[1]: own[2]}), info.get("heading", "Source documents")
 
 
 # --------------------------------------------------------------------------- register (sources.yaml)
@@ -347,9 +454,12 @@ def next_id(prefix: str, existing: list[str], width: int) -> str:
 OI_RE = re.compile(r"^OI-\d{3,}$")
 
 
+def open_items_file(root: Path, project: str) -> Path:
+    return slot_path(root, "open_items", project=project)
+
+
 def register_files(root: Path) -> list[Path]:
-    return [d / "00-governance" / "open-items-register.md" for d in project_dirs(root)
-            if (d / "00-governance" / "open-items-register.md").is_file()]
+    return [f for d in project_dirs(root) if (f := open_items_file(root, d.name)).is_file()]
 
 
 def read_open_items(root: Path) -> list[dict]:

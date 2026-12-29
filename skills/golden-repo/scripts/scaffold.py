@@ -190,7 +190,7 @@ def scaffold(dest: Path, repo_id: str, repo_name: str, baseline: str,
     oi_by_field: dict[str, str] = {}
     created: list[dict] = []
     for proj, field, item, role, prio in _client_oi_specs(products, projects):
-        reg = dest / "projects" / proj.slug / "00-governance" / "open-items-register.md"
+        reg = grlib.open_items_file(dest, proj.slug)
         oid = grlib.add_open_item(
             reg, f"Client-only field: {item}",
             "Client-only; never inferred from code or another client. Stays TBD until a client document, decision or answers source states it.",

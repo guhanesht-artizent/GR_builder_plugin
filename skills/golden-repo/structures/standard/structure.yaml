@@ -1,0 +1,32 @@
+# Standard GR structure: the tree in templates/repo/, described as slots.
+# Plugin code resolves paths through grlib.slot_paths(); it never names these folders itself.
+# Variables: {project}, {product}. A variable that is not given matches every value (glob).
+id: standard
+version: 1
+template: templates/repo        # page templates (scaffold.py copies this tree)
+
+# Plugin plumbing: every structure must define these.
+control:
+  open_items:               projects/{project}/00-governance/open-items-register.md
+  source_documents:         projects/{project}/08-evidence-decisions/source-documents
+  product_source_documents: products/{product}/evidence/source-documents
+  archive:                  projects/{project}/09-archive/source-documents
+  evidence_index:           {path: "projects/{project}/08-evidence-decisions/evidence-index.md", heading: "1. Source documents → golden-repo artifacts"}
+  product_evidence_index:   {path: "products/{product}/evidence/README.md", heading: "Source documents"}
+
+# Content slots. purpose tags are used by readiness; fact links a client-only field to its page.
+slots:
+  governance:        {paths: [global/00-control-plane/golden-repo-charter.md, global/00-control-plane/taxonomy.md,
+                              global/00-control-plane/artifact-status-model.md, global/00-control-plane/governance-model.md],
+                      purpose: governance}
+  global-baseline:   {paths: [global], purpose: governance}
+  exception-process: {paths: [global/00-control-plane/exception-process.md], purpose: release}
+  release:           {paths: ["projects/{project}/07-release-operations"], purpose: release}
+  retention:         {paths: [global/00-control-plane/retention-and-disposal.md], fact: retention, purpose: compliance}
+  risk-appetite:     {paths: [global/01-company/risk-appetite.md], fact: risk-appetite, purpose: compliance}
+  policy-index:      {paths: [global/01-company/policy-index.md], fact: policy-index, purpose: compliance}
+  security-baseline: {paths: [global/04-security-privacy-regulatory/security-control-baseline.md], fact: security-baseline, purpose: compliance}
+  regulatory-scope:  {paths: [global/04-security-privacy-regulatory/regulatory-applicability-matrix.md,
+                              "projects/{project}/00-governance/regulatory-applicability.md"], fact: regulatory-scope, purpose: compliance}
+  role-owners:       {paths: ["projects/{project}/00-governance/responsibility-model.md"], fact: role-owners, purpose: governance}
+  kpi-targets:       {paths: ["projects/{project}/01-business-product/business-case-and-outcomes.md"], fact: kpi-targets, purpose: requirements}
