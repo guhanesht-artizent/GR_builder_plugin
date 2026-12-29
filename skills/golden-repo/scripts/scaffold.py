@@ -110,11 +110,26 @@ def _repo_manifest_lists(text: str, products: list[Product], projects: list[Proj
     return re.sub(r"^products:\n.*?(?=^last_approved_at:)", lambda m: block, text, flags=re.S | re.M)
 
 
-def _client_oi_specs(products: list[Product], projects: list[Project]) -> list[tuple[Project | None, str, str, str, str]]:
-    """(project or None for 'first project', field, item, role, priority)."""
+COMPLIANCE_FIELD = "compliance-applicability"
+
+
+def _client_oi_specs(products: list[Product], projects: list[Project],
+                     regulated: str = "true") -> list[tuple[Project | None, str, str, str, str]]:
+    """(project or None for 'first project', field, item, role, priority).
+    regulated: true asks every field; unknown asks `applies_when: regulated` fields once, as
+    compliance-applicability; false leaves them out (their TBDs then point at that one OI too)."""
     out = []
     first = projects[0]
-    for f in grlib.load_client_only():
+    fields = grlib.load_client_only()
+    if regulated != "true":
+        gated = [f for f in fields if f.get("applies_when") == "regulated"]
+        fields = [f for f in fields if f.get("applies_when") != "regulated"]
+        if gated:
+            out.append((first, COMPLIANCE_FIELD,
+                        f"{COMPLIANCE_FIELD}: does any regulation apply? Decides {', '.join(f['field'] for f in gated)}"
+                        + (" (client says not regulated; confirm)" if regulated == "false" else ""),
+                        "Privacy/Compliance Lead", "H" if regulated == "unknown" else "L"))
+    for f in fields:
         field, role, prio = f["field"], f["ask_role"], f["priority"]
         if field.startswith("product-manifest."):
             for p in products:
@@ -144,7 +159,7 @@ CONTROL_MOVES = [  # (slot, variable kind) moved from the standard path to the s
     ("open_items", "project"), ("evidence_index", "project"), ("source_documents", "project"),
     ("archive", "project"), ("product_evidence_index", "product"), ("product_source_documents", "product"),
 ]
-KEEP_ALWAYS = ("README.md", "repo-manifest.yaml", "shared/")
+KEEP_ALWAYS = ("README.md", "repo-manifest.yaml", "shared/controlled-vocabularies/", "shared/schemas/")
 
 
 def resolve_structure(spec: str | None) -> Path | None:
@@ -201,7 +216,7 @@ def _apply_structure(dest: Path, structure: Path, products: list["Product"], pro
             continue
         if any(rel == k or rel.startswith(k.rstrip("/") + "/") for k in keep):
             continue
-        if any(fnmatch.fnmatch(rel, p) for p in req):
+        if any(fnmatch.fnmatch(rel, p) or fnmatch.fnmatch(rel, p.rstrip("/") + "/*") for p in req):
             continue
         f.unlink()
         removed += 1
@@ -212,7 +227,8 @@ def _apply_structure(dest: Path, structure: Path, products: list["Product"], pro
 
 
 def scaffold(dest: Path, repo_id: str, repo_name: str, baseline: str,
-             products: list[Product], projects: list[Project], structure: Path | None = None) -> dict:
+             products: list[Product], projects: list[Project], structure: Path | None = None,
+             regulated: str | None = None) -> dict:
     if not products or not projects:
         raise ValueError("at least one product and one project are required")
     slugs = {p.slug for p in products}
@@ -265,7 +281,13 @@ def scaffold(dest: Path, repo_id: str, repo_name: str, baseline: str,
     # ---- open items for every client-only field
     oi_by_field: dict[str, str] = {}
     created: list[dict] = []
-    for proj, field, item, role, prio in _client_oi_specs(products, projects):
+    if regulated is None:
+        st = grlib.load_yaml(structure.read_text(encoding="utf-8")) if structure else {}
+        regulated = str((st or {}).get("regulated_default", "true")).lower()
+    if regulated not in ("true", "false", "unknown"):
+        raise ValueError(f"regulated must be true, false or unknown, not {regulated!r}")
+    gated = [f["field"] for f in grlib.load_client_only() if f.get("applies_when") == "regulated"]
+    for proj, field, item, role, prio in _client_oi_specs(products, projects, regulated):
         reg = grlib.open_items_file(dest, proj.slug)
         oid = grlib.add_open_item(
             reg, f"Client-only field: {item}",
@@ -273,6 +295,9 @@ def scaffold(dest: Path, repo_id: str, repo_name: str, baseline: str,
             role, prio)
         key = field if field.startswith(("project-manifest.", "product-manifest.", "repo-manifest.")) else field
         oi_by_field.setdefault(key, oid)
+        if field == COMPLIANCE_FIELD:
+            for g in gated:
+                oi_by_field.setdefault(g, oid)
         created.append({"id": oid, "field": item, "register": f"projects/{proj.slug}", "role": role, "priority": prio})
     _stamp_oi_comments(dest / "repo-manifest.yaml", "repo-manifest", oi_by_field)
     for p in products:
@@ -290,6 +315,10 @@ def scaffold(dest: Path, repo_id: str, repo_name: str, baseline: str,
                 m = re.match(r"Client-only field: (project-manifest\.\S+)", oi["item"])
                 if m:
                     local[m.group(1)] = oi["id"]
+                elif oi["item"].startswith(f"Client-only field: {COMPLIANCE_FIELD}"):
+                    for g in gated:
+                        if g.startswith("project-manifest."):
+                            local.setdefault(g, oi["id"])
         _stamp_oi_comments(dest / "projects" / j.slug / "project-manifest.yaml", "project-manifest", local)
     removed = _apply_structure(dest, structure, products, projects) if structure else 0
     return {"files": files - removed, "open_items": created, "dest": str(dest), "removed": removed}
@@ -311,12 +340,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--product", action="append", default=[], metavar="ID:slug:Name")
     ap.add_argument("--project", action="append", default=[], metavar="ID:slug:Name:product-slug")
     ap.add_argument("--structure", help="standard (default), a packaged structure id, or a structure.yaml path")
+    ap.add_argument("--regulated", choices=["true", "false", "unknown"],
+                    help="is the client regulated? default: the structure's regulated_default (standard: true)")
     args = ap.parse_args(argv)
     try:
         products = [Product(*_parse_kv(s, 3, "product")) for s in args.product]
         projects = [Project(*_parse_kv(s, 4, "project")) for s in args.project]
         res = scaffold(Path(args.dest), args.id, args.name, args.baseline, products, projects,
-                       resolve_structure(args.structure))
+                       resolve_structure(args.structure), args.regulated)
     except ValueError as e:
         print(f"scaffold: {e}", file=sys.stderr)
         return 1

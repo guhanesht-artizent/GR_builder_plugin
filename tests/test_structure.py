@@ -166,3 +166,31 @@ def test_standard_scaffold_unchanged_by_structure_option(tmp_path):
     assert scaffold.resolve_structure(None) is None and scaffold.resolve_structure("standard") is None
     with pytest.raises(ValueError):
         scaffold.resolve_structure("no-such-structure")
+
+
+def test_lean_pack_scaffolds_validates_and_asks_compliance_once(tmp_path):
+    import scaffold
+    import validate
+    dest = tmp_path / "lean"
+    res = scaffold.scaffold(dest, "GR-LN-001", "Lean", "2026.1",
+                            [scaffold.Product("PROD-ABC-001", "prod", "Prod")],
+                            [scaffold.Project("PRJ-XY-001", "p1", "P1", "prod")],
+                            scaffold.resolve_structure("lean"))
+    grlib._structure_cache.clear()
+    fields = [oi["field"] for oi in res["open_items"]]
+    assert fields[0].startswith("compliance-applicability")
+    assert not {"retention", "risk-appetite", "security-baseline", "policy-index", "regulatory-scope"} & set(fields)
+    assert "OI-001" in (dest / "projects/p1/project-manifest.yaml").read_text(encoding="utf-8")
+    assert not (dest / "global").exists() and not (dest / "shared/templates").exists()
+    assert not validate.run_all(dest, offline=True)["blocked"]
+
+
+def test_regulated_true_keeps_every_compliance_field(tmp_path):
+    import scaffold
+    res = scaffold.scaffold(tmp_path / "r", "GR-LN-001", "Lean", "2026.1",
+                            [scaffold.Product("PROD-ABC-001", "prod", "Prod")],
+                            [scaffold.Project("PRJ-XY-001", "p1", "P1", "prod")],
+                            scaffold.resolve_structure("lean"), regulated="true")
+    fields = {oi["field"] for oi in res["open_items"]}
+    assert {"retention", "risk-appetite", "security-baseline"} <= fields
+    assert not any(f.startswith("compliance-applicability") for f in fields)

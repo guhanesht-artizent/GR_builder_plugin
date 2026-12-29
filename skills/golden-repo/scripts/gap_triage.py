@@ -55,7 +55,8 @@ def load_profile(repo: Path) -> dict:
     data = grlib.load_yaml(text) if text else None
     p = data if isinstance(data, dict) else {}
     # no profile at all keeps the original behaviour (every compliance field is asked)
-    reg = str(p.get("regulated", "unknown")).lower() if text else "true"
+    reg = (str(p.get("regulated", "unknown")) if text
+           else str(grlib.load_structure(repo).get("regulated_default", "true"))).lower()
     return {
         "client": p.get("client") or "",
         "regulated": reg if reg in ("true", "false") else "unknown",
@@ -280,8 +281,7 @@ def consumer_need_gaps(repo: Path) -> list[dict]:
 
 # --------------------------------------------------------------------------- RC1: regulated-only fields
 
-REGULATED_FIELDS = {"regulatory-scope", "retention", "risk-appetite", "security-baseline", "policy-index",
-                    "project-manifest.risk_tier"}
+REGULATED_FIELDS = {f["field"] for f in grlib.load_client_only() if f.get("applies_when") == "regulated"}
 
 
 def apply_regulated(gaps: list[dict], profile: dict) -> list[dict]:
