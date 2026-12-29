@@ -311,3 +311,40 @@ def test_placement_fills_project_and_standard_places_nothing(tmp_path):
     assert "projects/brycer-ahj/08-evidence-decisions/decision-log.md" in r["targets"]
     std = _claims_repo(tmp_path / "b", "id: s\nextends: standard\n")
     assert set(placement.run(std)["targets"]) == {"keep/me.md"}
+
+
+def _hashes(root):
+    """Content of every file with link targets blanked (migration rewrites links so they keep resolving)."""
+    import hashlib
+    import re
+    return sorted(hashlib.sha256(re.sub(rb"\]\([^)\s]+\)", b"]()", p.read_bytes())).hexdigest()
+                  for p in root.rglob("*") if p.is_file() and ".gr/structure.yaml" not in p.as_posix())
+
+
+def test_migrate_round_trip_loses_no_content_and_fixes_links(tmp_path):
+    import scaffold
+    import structure_migrate as sm
+    dest = tmp_path / "gr"
+    scaffold.scaffold(dest, "GR-LN-001", "Lean", "2026.1",
+                      [scaffold.Product("PROD-ABC-001", "prod", "Prod")],
+                      [scaffold.Project("PRJ-XY-001", "p1", "P1", "prod")], scaffold.resolve_structure("lean"))
+    scope = dest / "projects/p1/01-business-product/scope-and-non-goals.md"
+    scope.write_text(scope.read_text(encoding="utf-8") + "\nSee [log](../08-evidence-decisions/decision-log.md).\n",
+                     encoding="utf-8")
+    custom = tmp_path / "custom.yaml"
+    custom.write_text(LAZY.replace("charter: {paths", "scope: {paths: [\"business/scope-{project}.md\"]}\n  decision-log: {paths: [\"business/decisions-{project}.md\"]}\n  charter: {paths"),
+                      encoding="utf-8")
+    before = _hashes(dest)
+    grlib._structure_cache.clear()
+    r1 = sm.apply(dest, custom, sm.plan(dest, custom))
+    assert (dest / "business/scope-p1.md").is_file() and (dest / "business/decisions-p1.md").is_file()
+    assert "decisions-p1.md" in (dest / "business/scope-p1.md").read_text(encoding="utf-8")
+    assert grlib.open_items_file(dest, "p1") == dest / ".gr/p1/open-items-register.md"
+    assert (dest / ".gr/unplaced").is_dir() and r1["moved"] > 0
+    r2 = sm.apply(dest, sm.resolve_target("lean"), sm.plan(dest, sm.resolve_target("lean")))
+    assert scope.is_file() and "../08-evidence-decisions/decision-log.md" in scope.read_text(encoding="utf-8")
+    assert grlib.open_items_file(dest, "p1") == dest / "projects/p1/00-governance/open-items-register.md"
+    assert grlib.open_items_file(dest, "p1").is_file()
+    # every byte of content survives; only the link lines changed and changed back
+    assert _hashes(dest) == before
+    assert r2["moved"] > 0

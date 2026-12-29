@@ -34,3 +34,24 @@ slots:
                               "projects/{project}/00-governance/regulatory-applicability.md"], fact: regulatory-scope, purpose: compliance}
   role-owners:       {paths: ["projects/{project}/00-governance/responsibility-model.md"], fact: role-owners, purpose: governance}
   kpi-targets:       {paths: ["projects/{project}/01-business-product/business-case-and-outcomes.md"], fact: kpi-targets, purpose: requirements}
+  # Product and project pages, named as in the lean pack so `structure_migrate.py` can move pages between them.
+  # No `kinds`: placement leaves the standard structure to the caller-named pages.
+  overview:             {paths: [README.md], purpose: governance}
+  product-overview:     {paths: ["products/{product}/README.md"], purpose: requirements}
+  architecture-context: {paths: ["products/{product}/architecture/architecture-context.md"], purpose: architecture}
+  business-rules:       {paths: ["products/{product}/domain/business-rules.md"], purpose: requirements}
+  glossary:             {paths: ["products/{product}/domain/glossary.md"], purpose: requirements}
+  domain-model:         {paths: ["products/{product}/domain/domain-model.md"], purpose: requirements}
+  interfaces:           {paths: ["products/{product}/integrations/interface-catalog.md"], purpose: architecture}
+  product-strategy:     {paths: ["products/{product}/strategy/product-strategy.md"], purpose: requirements}
+  claims-vs-code:       {paths: ["products/{product}/evidence/claims-vs-code.md"], purpose: quality}
+  project-overview:     {paths: ["projects/{project}/README.md"], purpose: governance}
+  scope:                {paths: ["projects/{project}/01-business-product/scope-and-non-goals.md"], purpose: requirements}
+  requirements:         {paths: ["projects/{project}/02-requirements"], purpose: requirements}
+  solution-context:     {paths: ["projects/{project}/03-design-architecture/solution-context.md"], purpose: architecture}
+  nfrs:                 {paths: ["projects/{project}/03-design-architecture/non-functional-requirements.md"], purpose: architecture}
+  delivery-plan:        {paths: ["projects/{project}/05-delivery/delivery-plan.md"], purpose: delivery}
+  test-strategy:        {paths: ["projects/{project}/06-quality-security/test-strategy.md"], purpose: quality}
+  decision-log:         {paths: ["projects/{project}/08-evidence-decisions/decision-log.md",
+                                 "projects/{project}/08-evidence-decisions/decisions"], purpose: governance}
+  conflicts:            {paths: ["projects/{project}/00-governance/source-conflicts-register.md"], purpose: governance}
