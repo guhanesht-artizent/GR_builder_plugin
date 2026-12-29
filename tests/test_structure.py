@@ -261,3 +261,53 @@ def test_extends_and_drop_slots(tmp_path):
     assert "runbook" in st["slots"] and "nfrs" not in st["slots"] and "glossary" in st["slots"]
     assert "test-strategy" not in st["required"] and "glossary" in st["required"]
     assert grlib.open_items_file(tmp_path, "p1").as_posix().endswith("projects/p1/00-governance/open-items-register.md")
+
+
+def _claims_repo(tmp_path, structure_text):
+    import json
+    (tmp_path / ".gr").mkdir(parents=True)
+    (tmp_path / ".gr" / "structure.yaml").write_text(structure_text, encoding="utf-8")
+    (tmp_path / "projects" / "brycer-ahj").mkdir(parents=True)
+    (tmp_path / "ledger").mkdir()
+    claims = [
+        {"id": "CLM-0001", "kind": "rule-claim", "text": "AHJ names are unique.",
+         "citations": ["SRC-001:projects/brycer-ahj/src/src-gr-business__business-rule-ahj.md#rules/BR-1"]},
+        {"id": "CLM-0002", "kind": "rule-claim", "text": "Capacity is defect density.",
+         "citations": ["SRC-009:projects/brycer-ahj/src/src-formula-sheet.md#t/R1"]},
+        {"id": "CLM-0003", "kind": "decision-claim", "text": "DC-35 decided.",
+         "citations": ["SRC-010:projects/brycer-ahj/src/raid.md#t/DC-35"]},
+        {"id": "CLM-0004", "kind": "system-claim", "text": "GET /ahj lists AHJs.", "target": "keep/me.md",
+         "citations": ["SRC-002:x.md#a"]},
+    ]
+    (tmp_path / "ledger" / "claims.jsonl").write_text("".join(json.dumps(c) + "\n" for c in claims), encoding="utf-8")
+    return tmp_path
+
+
+MODULE_STRUCTURE = """id: t
+repeat: {module: [ahj]}
+control: {open_items: ".gr/{project}/oi.md"}
+slots:
+  rules: {paths: ["business/business-rule-{module}.md"], kinds: [rule-claim]}
+  api: {paths: ["architecture/api-{module}.md"], kinds: [system-claim]}
+"""
+
+
+def test_placement_uses_kinds_and_module_not_folder_names(tmp_path):
+    import json
+    import placement
+    repo = _claims_repo(tmp_path, MODULE_STRUCTURE)
+    r = placement.run(repo, write=True)
+    assert r["targets"] == {"business/business-rule-ahj.md": 1, "keep/me.md": 1}
+    assert sum(r["unplaced"].values()) == 2  # formula claim names no module; no slot takes decisions
+    rows = {c["id"]: c for c in map(json.loads, (repo / "ledger/claims.jsonl").read_text(encoding="utf-8").splitlines())}
+    assert rows["CLM-0001"]["target"] == "business/business-rule-ahj.md"
+    assert "target" not in rows["CLM-0002"] and rows["CLM-0004"]["target"] == "keep/me.md"
+
+
+def test_placement_fills_project_and_standard_places_nothing(tmp_path):
+    import placement
+    repo = _claims_repo(tmp_path / "a", "id: t\nextends: lean\n")
+    r = placement.run(repo)
+    assert "projects/brycer-ahj/08-evidence-decisions/decision-log.md" in r["targets"]
+    std = _claims_repo(tmp_path / "b", "id: s\nextends: standard\n")
+    assert set(placement.run(std)["targets"]) == {"keep/me.md"}

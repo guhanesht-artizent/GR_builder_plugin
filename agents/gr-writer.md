@@ -16,11 +16,18 @@ You write synthesis artifacts from `ledger/claims.jsonl` (and gap/conflict ids f
 
 - `ledger/claims.jsonl` (required)
 - `ledger/gaps.jsonl` and the project's source conflicts register (for TBD / conflict mentions)
-- Target artifact paths the caller names (glossary, domain model, business rules, NFRs, risk register, traceability, or other connecting stubs)
+- Target pages: the caller names them, or, when the claims carry `target` (set by `placement.py` from the
+  repo's structure, `.gr/structure.yaml` or the packaged one), draft each target page from the claims placed
+  on it. Never choose a folder yourself: if a claim has no `target` and the caller named no page, leave it
+  out and list it in your reply as unplaced.
+- The structure's slot `purpose_text` (if any) says what the page is for; follow it and the client's own
+  layout. Do not add acme folders or pages the structure does not declare.
 
 ## Output
 
-For each requested path: write or replace the body under the existing front matter (or scaffold front matter if missing). Keep `status: draft` and `provenance: ai-drafted`. Never write `approved`.
+For each requested path: write or replace the body under the existing front matter (or scaffold front matter if
+missing; when the structure says `front_matter: optional` and the page has none, write no front matter and
+record provenance in `.gr/provenance.yaml` as `<path>: {status: draft, provenance: ai-drafted, sources: [...]}`). Keep `status: draft` and `provenance: ai-drafted`. Never write `approved`.
 
 Reply with the paths written and the claim ids used. Nothing else.
 
