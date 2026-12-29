@@ -8,6 +8,11 @@
 Every client-only field (references/client-knowledge.md) is left `TBD` and gets an open item (OI-)
 in a project open-items register, with the accountable role and priority from that table.
 Nothing is invented: all files are draft / stub. No model calls. Deps: PyYAML.
+
+    --structure standard|<packaged id>|PATH/structure.yaml
+A structure with `create: on-content` keeps only the manifests, the plugin control files (moved to the
+structure's control paths) and the pages of its required slots; other pages appear when content arrives.
+The structure is copied to `.gr/structure.yaml` so every later script uses it.
 """
 from __future__ import annotations
 
@@ -105,11 +110,26 @@ def _repo_manifest_lists(text: str, products: list[Product], projects: list[Proj
     return re.sub(r"^products:\n.*?(?=^last_approved_at:)", lambda m: block, text, flags=re.S | re.M)
 
 
-def _client_oi_specs(products: list[Product], projects: list[Project]) -> list[tuple[Project | None, str, str, str, str]]:
-    """(project or None for 'first project', field, item, role, priority)."""
+COMPLIANCE_FIELD = "compliance-applicability"
+
+
+def _client_oi_specs(products: list[Product], projects: list[Project],
+                     regulated: str = "true") -> list[tuple[Project | None, str, str, str, str]]:
+    """(project or None for 'first project', field, item, role, priority).
+    regulated: true asks every field; unknown asks `applies_when: regulated` fields once, as
+    compliance-applicability; false leaves them out (their TBDs then point at that one OI too)."""
     out = []
     first = projects[0]
-    for f in grlib.load_client_only():
+    fields = grlib.load_client_only()
+    if regulated != "true":
+        gated = [f for f in fields if f.get("applies_when") == "regulated"]
+        fields = [f for f in fields if f.get("applies_when") != "regulated"]
+        if gated:
+            out.append((first, COMPLIANCE_FIELD,
+                        f"{COMPLIANCE_FIELD}: does any regulation apply? Decides {', '.join(f['field'] for f in gated)}"
+                        + (" (client says not regulated; confirm)" if regulated == "false" else ""),
+                        "Privacy/Compliance Lead", "H" if regulated == "unknown" else "L"))
+    for f in fields:
         field, role, prio = f["field"], f["ask_role"], f["priority"]
         if field.startswith("product-manifest."):
             for p in products:
@@ -135,8 +155,80 @@ def _stamp_oi_comments(path: Path, prefix: str, oi_by_field: dict[str, str]) -> 
     path.write_text("\n".join(lines), encoding="utf-8", newline="\n")
 
 
+CONTROL_MOVES = [  # (slot, variable kind) moved from the standard path to the structure's path
+    ("open_items", "project"), ("evidence_index", "project"), ("source_documents", "project"),
+    ("archive", "project"), ("product_evidence_index", "product"), ("product_source_documents", "product"),
+]
+KEEP_ALWAYS = ("README.md", "repo-manifest.yaml", "shared/controlled-vocabularies/", "shared/schemas/")
+
+
+def resolve_structure(spec: str | None) -> Path | None:
+    """None/standard -> None (legacy behaviour); a packaged id or a path -> the structure.yaml file."""
+    if not spec or spec == "standard":
+        return None
+    p = Path(spec)
+    if p.is_file():
+        return p
+    packaged = grlib.STRUCTURES / spec / "structure.yaml"
+    if packaged.is_file():
+        return packaged
+    raise ValueError(f"unknown structure '{spec}' (a packaged id under structures/ or a structure.yaml path)")
+
+
+def _apply_structure(dest: Path, structure: Path, products: list["Product"], projects: list["Project"]) -> int:
+    """Install the structure, move control files to its paths, and drop pages it does not ask for.
+    Returns the number of files removed."""
+    std = dest / ".gr-standard"  # resolve standard paths with an explicit standard structure
+    (dest / ".gr").mkdir(exist_ok=True)
+    old = {}
+    for slot, kind in CONTROL_MOVES:
+        for v in (projects if kind == "project" else products):
+            old[(slot, v.slug)] = grlib.slot_patterns(std, slot, **{kind: v.slug})[0]
+    (dest / ".gr" / "structure.yaml").write_text(structure.read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
+    grlib._structure_cache.clear()
+    st = grlib.load_structure(dest)
+    if st.get("create", "stub") != "on-content":
+        moved_only = True
+    else:
+        moved_only = False
+        if st.get("required", "template") == "template":
+            raise ValueError("create: on-content needs `required:` to list slots, not `template`")
+    keep: set[str] = set()
+    for slot, kind in CONTROL_MOVES:
+        for v in (projects if kind == "project" else products):
+            src = dest / old[(slot, v.slug)]
+            new_rel = grlib.slot_patterns(dest, slot, **{kind: v.slug})[0]
+            dst = dest / new_rel
+            keep.add(new_rel)
+            if src.exists() and src.resolve() != dst.resolve():
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.move(str(src), str(dst))
+    if moved_only:
+        return 0
+    req = grlib.required_patterns(dest) or []
+    import fnmatch
+    removed = 0
+    for f in sorted(dest.rglob("*"), reverse=True):
+        if not f.is_file():
+            continue
+        rel = grlib.posix(f.relative_to(dest))
+        if rel.startswith(".gr/") or rel.startswith(KEEP_ALWAYS) or rel.endswith("manifest.yaml"):
+            continue
+        if any(rel == k or rel.startswith(k.rstrip("/") + "/") for k in keep):
+            continue
+        if any(fnmatch.fnmatch(rel, p) or fnmatch.fnmatch(rel, p.rstrip("/") + "/*") for p in req):
+            continue
+        f.unlink()
+        removed += 1
+    for d in sorted((p for p in dest.rglob("*") if p.is_dir()), key=lambda p: -len(p.parts)):
+        if not any(d.iterdir()) and not grlib.posix(d.relative_to(dest)).startswith(".gr"):
+            d.rmdir()
+    return removed
+
+
 def scaffold(dest: Path, repo_id: str, repo_name: str, baseline: str,
-             products: list[Product], projects: list[Project]) -> dict:
+             products: list[Product], projects: list[Project], structure: Path | None = None,
+             regulated: str | None = None) -> dict:
     if not products or not projects:
         raise ValueError("at least one product and one project are required")
     slugs = {p.slug for p in products}
@@ -189,14 +281,23 @@ def scaffold(dest: Path, repo_id: str, repo_name: str, baseline: str,
     # ---- open items for every client-only field
     oi_by_field: dict[str, str] = {}
     created: list[dict] = []
-    for proj, field, item, role, prio in _client_oi_specs(products, projects):
-        reg = dest / "projects" / proj.slug / "00-governance" / "open-items-register.md"
+    if regulated is None:
+        st = grlib.load_yaml(structure.read_text(encoding="utf-8")) if structure else {}
+        regulated = str((st or {}).get("regulated_default", "true")).lower()
+    if regulated not in ("true", "false", "unknown"):
+        raise ValueError(f"regulated must be true, false or unknown, not {regulated!r}")
+    gated = [f["field"] for f in grlib.load_client_only() if f.get("applies_when") == "regulated"]
+    for proj, field, item, role, prio in _client_oi_specs(products, projects, regulated):
+        reg = grlib.open_items_file(dest, proj.slug)
         oid = grlib.add_open_item(
             reg, f"Client-only field: {item}",
             "Client-only; never inferred from code or another client. Stays TBD until a client document, decision or answers source states it.",
             role, prio)
         key = field if field.startswith(("project-manifest.", "product-manifest.", "repo-manifest.")) else field
         oi_by_field.setdefault(key, oid)
+        if field == COMPLIANCE_FIELD:
+            for g in gated:
+                oi_by_field.setdefault(g, oid)
         created.append({"id": oid, "field": item, "register": f"projects/{proj.slug}", "role": role, "priority": prio})
     _stamp_oi_comments(dest / "repo-manifest.yaml", "repo-manifest", oi_by_field)
     for p in products:
@@ -214,8 +315,13 @@ def scaffold(dest: Path, repo_id: str, repo_name: str, baseline: str,
                 m = re.match(r"Client-only field: (project-manifest\.\S+)", oi["item"])
                 if m:
                     local[m.group(1)] = oi["id"]
+                elif oi["item"].startswith(f"Client-only field: {COMPLIANCE_FIELD}"):
+                    for g in gated:
+                        if g.startswith("project-manifest."):
+                            local.setdefault(g, oi["id"])
         _stamp_oi_comments(dest / "projects" / j.slug / "project-manifest.yaml", "project-manifest", local)
-    return {"files": files, "open_items": created, "dest": str(dest)}
+    removed = _apply_structure(dest, structure, products, projects) if structure else 0
+    return {"files": files - removed, "open_items": created, "dest": str(dest), "removed": removed}
 
 
 def _parse_kv(spec: str, n: int, what: str) -> list[str]:
@@ -233,11 +339,15 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--baseline", default=f"{dt.date.today().year}.1", help="global baseline version, YYYY.N")
     ap.add_argument("--product", action="append", default=[], metavar="ID:slug:Name")
     ap.add_argument("--project", action="append", default=[], metavar="ID:slug:Name:product-slug")
+    ap.add_argument("--structure", help="standard (default), a packaged structure id, or a structure.yaml path")
+    ap.add_argument("--regulated", choices=["true", "false", "unknown"],
+                    help="is the client regulated? default: the structure's regulated_default (standard: true)")
     args = ap.parse_args(argv)
     try:
         products = [Product(*_parse_kv(s, 3, "product")) for s in args.product]
         projects = [Project(*_parse_kv(s, 4, "project")) for s in args.project]
-        res = scaffold(Path(args.dest), args.id, args.name, args.baseline, products, projects)
+        res = scaffold(Path(args.dest), args.id, args.name, args.baseline, products, projects,
+                       resolve_structure(args.structure), args.regulated)
     except ValueError as e:
         print(f"scaffold: {e}", file=sys.stderr)
         return 1

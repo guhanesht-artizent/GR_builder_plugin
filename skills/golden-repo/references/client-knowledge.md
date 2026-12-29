@@ -23,21 +23,24 @@ Machine-readable form for scripts (gaps, V5). Keep in step with the table:
 ```yaml
 client_only_fields:
   - {field: project-manifest.customer,                     ask_role: Product Owner,           priority: M}
-  - {field: project-manifest.risk_tier,                    ask_role: Security Lead,           priority: H}
+  - {field: project-manifest.risk_tier,                    ask_role: Security Lead,           priority: H, applies_when: regulated}
   - {field: project-manifest.deployment_profile,           ask_role: Solution Architect,      priority: H}
   - {field: repo-manifest.approved_deployment_profiles,    ask_role: Solution Architect,      priority: H}
   - {field: product-manifest.approved_deployment_profiles, ask_role: Solution Architect,      priority: H}
   - {field: role-owners,                                   ask_role: Golden Repo Steward,     priority: H}
   - {field: project-manifest.authoritative_systems,        ask_role: Delivery Lead,           priority: H}
-  - {field: regulatory-scope,                              ask_role: Privacy/Compliance Lead, priority: H}
+  - {field: regulatory-scope,                              ask_role: Privacy/Compliance Lead, priority: H, applies_when: regulated}
   - {field: kpi-targets,                                   ask_role: Product Owner,           priority: M}
-  - {field: retention,                                     ask_role: Privacy/Compliance Lead, priority: M}
-  - {field: risk-appetite,                                 ask_role: Security Lead,           priority: H}
-  - {field: security-baseline,                             ask_role: Security Lead,           priority: H}
-  - {field: policy-index,                                  ask_role: Golden Repo Steward,     priority: M}
+  - {field: retention,                                     ask_role: Privacy/Compliance Lead, priority: M, applies_when: regulated}
+  - {field: risk-appetite,                                 ask_role: Security Lead,           priority: H, applies_when: regulated}
+  - {field: security-baseline,                             ask_role: Security Lead,           priority: H, applies_when: regulated}
+  - {field: policy-index,                                  ask_role: Golden Repo Steward,     priority: M, applies_when: regulated}
 ```
 
 Rules:
+- `applies_when: regulated` fields are asked one by one only when the client is regulated (`gr-profile.yaml`
+  `regulated: true`, or the standard structure). When regulation is `unknown` they are asked once, as
+  `compliance-applicability`; when `false` they are not asked.
 - `TBD` without a matching `OI-` fails V5.
 - A stub file (`provenance: stub`) for one of these stays a stub until a client source arrives; the writer must not draft its content.
 - In the sample, a value decided in a meeting with no document (e.g. deployment profile via ADR-001) is accepted only once a `decision` input records it; until then it is "decided, approval record pending" and keeps its OI open.

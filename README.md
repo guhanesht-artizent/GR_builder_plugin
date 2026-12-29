@@ -113,6 +113,31 @@ Optional anytime: `/gr-readiness` (score only). Plugin quality: `/gr-eval`.
 
 ---
 
+## Choosing the GR structure
+
+Every GR follows a **structure**: a `structure.yaml` that names the pages (slots) the GR has, which are required,
+and where the plugin keeps its own files (open items, source documents, evidence index, archive). Plugin scripts
+look pages up by slot name, so the same commands work whatever the layout.
+
+| Structure | Use when | Start with |
+|---|---|---|
+| `standard` | Regulated client, or no documentation habit: full governed tree, every page a stub | `/gr-init ...` (default) |
+| `lean` | Unregulated product team: 11 required pages, others appear when content arrives, compliance asked once | `/gr-init ... --structure lean` |
+| Bring your own | The client already has a doc layout (Brycer v0.6) | `/gr-structure --from <their folder>`, review, then `/gr-init ... --structure <file>` |
+| Your own, from a pack | Small changes to a pack | a file with `extends: lean`, `drop_slots: [...]`, extra `slots:` |
+
+- The GR's structure is `.gr/structure.yaml`, else `structure:` in `gr-profile.yaml`, else `standard`.
+- `create: on-content` creates a page only when it has content; `required:` lists the pages that must exist.
+- `--regulated true|false|unknown` on `/gr-init`: unless `true`, the six compliance fields become one
+  `compliance-applicability` open item.
+- `placement.py` gives each claim a target page from the slots' `kinds`; `/gr-synthesize` drafts those pages.
+- Move an existing GR to another structure with
+  `python skills/golden-repo/scripts/structure_migrate.py --repo <gr> --to lean|standard|<file> [--apply]`:
+  pages move by slot name, links are rewritten, pages the target has no slot for go to `.gr/unplaced/`,
+  nothing is deleted. Without `--apply` it only prints the plan.
+
+Design: [docs/design/client-specific-gr-structure.md](docs/design/client-specific-gr-structure.md).
+
 ## Command cheat sheet
 
 Replace paths with yours. Examples use a repo at `../pilots/my-client-golden`.
@@ -120,6 +145,7 @@ Replace paths with yours. Examples use a repo at `../pilots/my-client-golden`.
 | Command | What it does | Example |
 |---|---|---|
 | `/gr-init` | Scaffold GR tree; client fields stay `TBD` + open items | `/gr-init --dest ../pilots/acme-lending-golden --id GR-ACME-001 --name "Acme Lending Pilot" --product PRD-ACME-001:acme-lending:Acme Lending API --project PRJ-ACME-001:acme-onboarding:Acme Onboarding:acme-lending` |
+| `/gr-structure` | Propose a structure from the client's own docs (bring your own) | `/gr-structure --from "../Brycer-client-sources/Golden Repository - BRYCER" --out structure.proposed.yaml` |
 | `/gr-intake` | Lint, hash, store, register inputs; pin code | `/gr-intake --repo ../pilots/acme-lending-golden path/to/brd.md path/to/decision.md` |
 | `/gr-explore` | Slice inputs → explorers → claims/gaps ledger | `/gr-explore --repo ../pilots/acme-lending-golden --project acme-onboarding` |
 | `/gr-decisions` | Decision notes → decision records | `/gr-decisions --repo ../pilots/acme-lending-golden --project acme-onboarding` |

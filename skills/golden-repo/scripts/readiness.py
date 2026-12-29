@@ -19,8 +19,6 @@ import grlib  # noqa: E402
 import validate  # noqa: E402
 
 MET, PARTLY, NOT = "met", "partly", "not met"
-GOV_FILES = ["golden-repo-charter.md", "taxonomy.md", "artifact-status-model.md", "governance-model.md"]
-RETENTION_FILES = ["retention-and-disposal.md"]
 TBD_CHECK_KEYS = ["risk_tier", "deployment_profile"]
 
 
@@ -53,18 +51,18 @@ def _manifests(repo: Path, project: str | None) -> list[tuple[str, dict]]:
 
 
 def item_1(repo, project, manifests):
-    files = [repo / "global" / "00-control-plane" / f for f in GOV_FILES]
+    files = grlib.slot_paths(repo, "governance")
     present = [f for f in files if f.is_file()]
     approved = [f.name for f in present if (_md(f).data or {}).get("status") == "approved"]
     if not present:
-        return NOT, "no charter, taxonomy, status model or governance model in global/00-control-plane/"
+        return NOT, "no charter, taxonomy, status model or governance model (governance slot)"
     if approved and len(approved) == len(files):
         return MET, f"all {len(files)} control-plane files approved"
     return PARTLY, f"{len(present)} of {len(files)} drafted; {len(approved)} approved (owners unassigned, OI-001)"
 
 
 def item_2(repo, project, manifests):
-    files = _md_files(repo / "global")
+    files = [f for d in grlib.slot_paths(repo, "global-baseline") for f in _md_files(d)]
     stubs = [f for f in files if _is_stub(f)]
     if not files:
         return NOT, "no global/ baseline files"
@@ -143,7 +141,7 @@ def item_8(repo, project, manifests):
 def item_9(repo, project, manifests):
     ai, missing = 0, []
     for f in [f for p in grlib.project_dirs(repo) if not project or p.name == project for f in _md_files(p)] + \
-            _md_files(repo / "global"):
+            [f for d in grlib.slot_paths(repo, "global-baseline") for f in _md_files(d)]:
         fm = _md(f)
         if not isinstance(fm.data, dict) or fm.data.get("provenance") not in ("ai-drafted", "derived-from-code"):
             continue
@@ -158,8 +156,8 @@ def item_9(repo, project, manifests):
 
 
 def item_10(repo, project, manifests):
-    drafted = [repo / "global" / "00-control-plane" / "exception-process.md"]
-    drafted += [f for p in grlib.project_dirs(repo) for f in _md_files(p / "07-release-operations")]
+    drafted = grlib.slot_paths(repo, "exception-process")
+    drafted += [f for d in grlib.slot_paths(repo, "release") for f in _md_files(d)]
     live = [f for f in drafted if f.is_file() and not _is_stub(f)]
     if live:
         return PARTLY, f"{len(live)} process files drafted; release content still missing (OI-026), branch controls not configured (OI-012)"
@@ -167,7 +165,7 @@ def item_10(repo, project, manifests):
 
 
 def item_11(repo, project, manifests):
-    files = [repo / "global" / "00-control-plane" / f for f in RETENTION_FILES]
+    files = grlib.slot_paths(repo, "retention")
     files += [f for p in grlib.project_dirs(repo) if not project or p.name == project
               for f in _md_files(p) if "retention" in f.name]
     live = [f for f in files if f.is_file() and not _is_stub(f)]

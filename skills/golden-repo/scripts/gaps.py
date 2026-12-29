@@ -21,6 +21,7 @@ mention in the file). No model calls. Stdlib + PyYAML only.
 from __future__ import annotations
 
 import argparse
+import fnmatch
 import json
 import re
 import sys
@@ -43,7 +44,6 @@ STUB_CONCEPTS = {
     "security-control-baseline": "security-baseline",
     "policy-index": "policy-index",
 }
-REGISTER_REL = "00-governance/open-items-register.md"
 
 
 def _priority_for(field: str) -> str:
@@ -91,6 +91,9 @@ def _stub_gaps(repo: Path, project: Path) -> list[dict]:
     template page the builder fills from sources, so with a gr-profile.yaml it goes to the delivery team."""
     out = []
     template_party = gap_triage.load_profile(repo)["template_stubs"]
+    # create: on-content -> only required pages may stand empty; anything else is not a gap until content arrives
+    lazy = grlib.load_structure(repo).get("create", "stub") == "on-content"
+    required = grlib.required_patterns(repo) or [] if lazy else []
     for f in grlib.walk_files(project):
         if f.suffix != ".md" or "source-documents" in f.parts or f.name.upper() == "README.MD":
             continue
@@ -101,6 +104,8 @@ def _stub_gaps(repo: Path, project: Path) -> list[dict]:
         if not isinstance(fm.data, dict):
             continue
         if not grlib.is_stub(fm):
+            continue
+        if lazy and not any(fnmatch.fnmatch(grlib.posix(f.relative_to(repo)), p) for p in required):
             continue
         field = STUB_CONCEPTS.get(f.stem) or grlib.posix(f.relative_to(project))
         # the banner names its own open item ("Awaiting source (OI-024)."); other OI mentions are not its gap
@@ -270,7 +275,7 @@ def find_gaps(repo: Path, project: Path) -> list[dict]:
 
 def _existing_oi_by_field(project: Path) -> dict[str, str]:
     """Map gap field → OI id already present in the register (from prior Gap GAP-N: field rows)."""
-    reg = project / REGISTER_REL
+    reg = grlib.open_items_file(project.parent.parent, project.name)
     out: dict[str, str] = {}
     text, _ = grlib.read_text(reg)
     if not text:
@@ -289,7 +294,7 @@ def _existing_oi_by_field(project: Path) -> dict[str, str]:
 
 def register_open_items(repo: Path, project: Path, gaps: list[dict]) -> int:
     """Give every gap without an open item a new OI row. Reuses existing OI for the same field."""
-    reg = project / REGISTER_REL
+    reg = grlib.open_items_file(repo, project.name)
     if not reg.is_file():
         raise ValueError(f"no open-items register at {grlib.posix(reg.relative_to(repo))}")
     existing = _existing_oi_by_field(project)

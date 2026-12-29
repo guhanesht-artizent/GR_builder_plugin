@@ -168,7 +168,7 @@ def pin(golden: Path, source: str, commit: str | None = None, ref: str | None = 
             reg_files = grlib.register_files(golden)
             target = None
             if project:
-                target = golden / "projects" / project / "00-governance" / "open-items-register.md"
+                target = grlib.open_items_file(golden, project)
             elif len(reg_files) == 1:
                 target = reg_files[0]
             if target is None or not target.is_file():
