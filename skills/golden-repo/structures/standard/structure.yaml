@@ -4,6 +4,10 @@
 id: standard
 version: 1
 template: templates/repo        # page templates (scaffold.py copies this tree)
+required: template              # every file of the template tree must exist (V1); or a list of slot names
+front_matter: required          # required | optional (client pages without YAML front matter)
+content_roots: [global, products, projects, shared]
+# id_scheme: {FEAT: Feature, ...}  # optional: item-ID prefixes checked in content tables (warn)
 
 # Plugin plumbing: every structure must define these.
 control:

@@ -340,6 +340,29 @@ def slot_paths(root: Path, name: str, **vars: str | None) -> list[Path]:
     return out
 
 
+def required_patterns(root: Path) -> list[str] | None:
+    """Repo-relative patterns of required pages; None means "every file of the template tree" (standard)."""
+    st = load_structure(root)
+    if st.get("required", "template") == "template":
+        return None
+    names = list(st.get("required") or [])
+    names += [n for n, e in (st.get("slots") or {}).items() if isinstance(e, dict) and e.get("required")]
+    return [p for n in dict.fromkeys(names) for p in slot_patterns(root, n)]
+
+
+def declared_patterns(root: Path) -> list[str]:
+    """Patterns of every slot and control path, for the undeclared-page check."""
+    st = load_structure(root)
+    names = list(st.get("control") or {}) + list(st.get("slots") or {})
+    return [p for n in names for p in slot_patterns(root, n)]
+
+
+def id_scheme(root: Path) -> dict[str, str]:
+    """Item ID prefixes a structure declares ({} = no check)."""
+    data = load_structure(root).get("id_scheme")
+    return {str(k): str(v) for k, v in data.items()} if isinstance(data, dict) else {}
+
+
 def fact_patterns(root: Path, field: str, **vars: str | None) -> list[str]:
     """Path patterns of every slot that holds the client-only fact `field`."""
     slots = load_structure(root).get("slots") or {}

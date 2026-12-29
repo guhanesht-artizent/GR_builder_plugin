@@ -38,8 +38,29 @@ def _template_slugs(ctx: Ctx) -> tuple[list[str], list[str]]:
     return prods, projs
 
 
+def _match(rel: str, pat: str) -> bool:
+    import fnmatch
+    return fnmatch.fnmatch(rel, pat) or fnmatch.fnmatch(rel, pat.rstrip("/") + "/*") or rel.startswith(pat.rstrip("/") + "/")
+
+
+def check_declared(ctx: Ctx) -> list[Finding]:
+    """Custom structures: required slots exist; pages outside every slot are reported (warn)."""
+    out: list[Finding] = []
+    for pat in grlib.required_patterns(ctx.root) or []:
+        hits = list(ctx.root.glob(pat)) if "*" in pat else [ctx.root / pat] if (ctx.root / pat).exists() else []
+        if not hits:
+            out.append(_f("block", "missing-file", pat, 1, "required by the structure but missing"))
+    declared = grlib.declared_patterns(ctx.root)
+    for m in ctx.artifact_md:
+        if not any(_match(m.rel, p) for p in declared):
+            out.append(_f("warn", "undeclared-page", m.rel, 1, "page is not in any slot of the structure"))
+    return out
+
+
 def check_tree(ctx: Ctx) -> list[Finding]:
     out: list[Finding] = []
+    if grlib.required_patterns(ctx.root) is not None:
+        return check_declared(ctx)
     tpl = grlib.TEMPLATES / "repo"
     prods, projs = _template_slugs(ctx)
     for slug in prods:
@@ -86,11 +107,13 @@ def check_schemas(ctx: Ctx) -> list[Finding]:
         for where, msg in schema_errors(ctx.validator(schema), data):
             out.append(_f("block", "schema", rel, 1, f"{schema}: {where}: {msg}"))
     av = ctx.validator("artifact-front-matter")
+    fm_policy = grlib.load_structure(ctx.root).get("front_matter", "required")
     for m in ctx.artifact_md:
         if m.rel.startswith("shared/templates/"):
             continue
         if not m.fm.present:
-            out.append(_f("block", "no-front-matter", m.rel, 1, "markdown artifact has no YAML front matter"))
+            if fm_policy != "optional":
+                out.append(_f("block", "no-front-matter", m.rel, 1, "markdown artifact has no YAML front matter"))
         elif m.fm.error:
             out.append(_f("block", "bad-front-matter", m.rel, 1, m.fm.error))
         elif not isinstance(m.fm.data, dict):
@@ -176,4 +199,25 @@ def check_placeholders_and_links(ctx: Ctx) -> list[Finding]:
 def run(ctx: Ctx) -> list[Finding]:
     if not (ctx.root / "repo-manifest.yaml").is_file():
         return [_f("block", "not-a-golden-repo", "repo-manifest.yaml", 1, "no repo-manifest.yaml at the repo root")]
-    return check_tree(ctx) + check_schemas(ctx) + check_unique_ids(ctx) + check_placeholders_and_links(ctx)
+    return (check_tree(ctx) + check_schemas(ctx) + check_unique_ids(ctx) + check_placeholders_and_links(ctx)
+            + check_id_scheme(ctx))
+
+
+ITEM_ID_RE = re.compile(r"^([A-Z][A-Z0-9]{0,11})-[A-Z0-9]")
+
+
+def check_id_scheme(ctx: Ctx) -> list[Finding]:
+    """Item IDs in the first column of content tables must use a prefix the structure declares (warn)."""
+    scheme = grlib.id_scheme(ctx.root)
+    if not scheme:
+        return []
+    out: list[Finding] = []
+    for m in ctx.artifact_md:
+        _, tables = grlib.scan_markdown(m.text)
+        for t in tables:
+            for line, cells in t.rows:
+                mm = ITEM_ID_RE.match(cells[0].strip("` *")) if cells else None
+                if mm and mm.group(1) not in scheme:
+                    out.append(_f("warn", "unknown-id-prefix", m.rel, line,
+                                  f"ID prefix {mm.group(1)}- is not in the structure's id_scheme"))
+    return out

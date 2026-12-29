@@ -93,7 +93,8 @@ class Ctx:
 
     @cached_property
     def artifact_md(self) -> list[MdFile]:
-        return [m for m in self.md_files if m.rel.split("/")[0] in ARTIFACT_ROOTS]
+        roots = set(grlib.load_structure(self.root).get("content_roots") or ARTIFACT_ROOTS)
+        return [m for m in self.md_files if m.rel.split("/")[0] in roots]
 
     @cached_property
     def open_items(self) -> list[dict]:

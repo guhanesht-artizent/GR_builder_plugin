@@ -65,3 +65,49 @@ def test_profile_selects_packaged_structure_and_bad_structure_fails(tmp_path):
     (tmp_path / ".gr" / "structure.yaml").write_text("id: broken\n", encoding="utf-8")
     with pytest.raises(ValueError):
         grlib.load_structure(tmp_path)
+
+
+BRYCER_LIKE = """id: brycer-like
+required: [overview, business-rules]
+front_matter: optional
+content_roots: [README.md, business, architecture]
+id_scheme: {BR: Business rule, GAP: Open question}
+control:
+  open_items: ".gr/{project}/open-items.md"
+  source_documents: ".gr/{project}/sources"
+  product_source_documents: ".gr/products/{product}/sources"
+  archive: ".gr/{project}/archive"
+  evidence_index: {path: ".gr/{project}/evidence.md", heading: Sources}
+  product_evidence_index: {path: ".gr/products/{product}/evidence.md", heading: Sources}
+slots:
+  overview: {paths: [README.md]}
+  business-rules: {paths: ["business/business-rule-*.md"]}
+  api: {paths: ["architecture/api-*.md"]}
+"""
+
+
+def _v1(root):
+    from validators import v1_structure
+    from validators.common import Ctx
+    ctx = Ctx(root, offline=True)
+    return {(f.code, f.path, f.severity) for f in v1_structure.check_tree(ctx) + v1_structure.check_schemas(ctx)
+            + v1_structure.check_id_scheme(ctx)}
+
+
+def test_custom_structure_validation(tmp_path):
+    root = tmp_path
+    (root / ".gr").mkdir()
+    (root / ".gr" / "structure.yaml").write_text(BRYCER_LIKE, encoding="utf-8")
+    (root / "business").mkdir()
+    (root / "business" / "business-rule-ahj.md").write_text(
+        "# Rules\n\n| ID | Rule |\n| --- | --- |\n| BR-AHJ-01 | x |\n| XYZ-01 | y |\n", encoding="utf-8")
+    (root / "business" / "notes.md").write_text("# Notes\n", encoding="utf-8")
+    found = _v1(root)
+    # README.md is required and missing; no template-tree blocks; no front-matter blocks
+    assert ("missing-file", "README.md", "block") in found
+    assert not any(c == "missing-file" and p != "README.md" for c, p, _ in found)
+    assert not any(c == "no-front-matter" for c, _, _ in found)
+    assert ("undeclared-page", "business/notes.md", "warn") in found
+    assert ("unknown-id-prefix", "business/business-rule-ahj.md", "warn") in found
+    (root / "README.md").write_text("# GR\n", encoding="utf-8")
+    assert not any(s == "block" for _, _, s in _v1(root))
